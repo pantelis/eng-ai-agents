@@ -278,30 +278,16 @@ notebooks:
   notebook: mdp/policy-evaluation/index.ipynb
   code_cells: 4
   environment: torch.dev.gpu
-  description: null
+  description: 
   last_executed: 2026-04-09
   duration_seconds: 26.5
 - source: aiml-common/lectures/mdp/dynamic-programming-algorithms/value-iteration/index.ipynb
   notebook: mdp/dynamic-programming-algorithms/value-iteration/index.ipynb
-  code_cells: 0
+  code_cells: 11
   environment: torch.dev.gpu
   description: Value iteration for the maze problem
   last_executed: 2026-09-19
   duration_seconds: 0.9
-- source: aiml-common/lectures/mdp/dynamic-programming-algorithms/value-iteration/gridworld-demo/index.ipynb
-  notebook: mdp/dynamic-programming-algorithms/value-iteration/gridworld-demo/index.ipynb
-  code_cells: 4
-  environment: torch.dev.gpu
-  description: null
-  last_executed: 2026-04-09
-  duration_seconds: 1.4
-- source: aiml-common/lectures/mdp/dynamic-programming-algorithms/policy-iteration/gridworld-demo/index.ipynb
-  notebook: mdp/dynamic-programming-algorithms/policy-iteration/gridworld-demo/index.ipynb
-  code_cells: 4
-  environment: torch.dev.gpu
-  description: null
-  last_executed: 2026-04-09
-  duration_seconds: 1.7
 - source: aiml-common/lectures/nlp/transformers/gpt-from-scratch/gpt-from-scratch.ipynb
   notebook: nlp/transformers/gpt-from-scratch/gpt-from-scratch.ipynb
   code_cells: 34
@@ -373,25 +359,11 @@ notebooks:
   code_cells: 23
   environment: torch.dev.gpu
   description: GRPO full training - Qwen3-VL-2B visual reasoning (5% of lmms-lab/multimodal-open-r1-8k)
-- source: aiml-common/lectures/mdp/mdp-workshop/cleaning-robot/deterministic-mdp/deterministic-mdp.ipynb
-  notebook: mdp/mdp-workshop/cleaning-robot/deterministic-mdp/deterministic-mdp.ipynb
-  code_cells: 1
-  environment: torch.dev.gpu
-  description: Deterministic MDP example - cleaning robot workshop
-  last_executed: 2026-04-15
-  duration_seconds: 2.2
-- source: aiml-common/lectures/mdp/mdp-workshop/cleaning-robot/stochastic-mdp/stochastic-mdp.ipynb
-  notebook: mdp/mdp-workshop/cleaning-robot/stochastic-mdp/stochastic-mdp.ipynb
-  code_cells: 3
-  environment: torch.dev.gpu
-  description: Stochastic MDP example - cleaning robot workshop
-  last_executed: 2026-04-15
-  duration_seconds: 2.5
 - source: aiml-common/lectures/mdp/bellman-optimality-backup/mdp-tree-expansion/mdp-tree-expansion.ipynb
   notebook: mdp/bellman-optimality-backup/mdp-tree-expansion/mdp-tree-expansion.ipynb
-  code_cells: 8
+  code_cells: 7
   environment: torch.dev.gpu
-  description: MDP lookahead tree expansion and Bellman backup — port of the JSX lecture widget
+  description: The recycling robot solved with Bellman optimality and drawn as a lookahead tree
   last_executed: 2026-04-19
   duration_seconds: 3.8
 - source: aiml-common/lectures/reinforcement-learning/policy-based-algorithms/reinforce/reinforce-cartpole/reinforce-cartpole.ipynb
@@ -1067,3 +1039,58 @@ notebooks:
   code_cells: 7
   environment: torch.dev.gpu
   description: Aligning a scanned scene with the robot frame
+- source: aiml-common/lectures/mdp/bellman-expectation-backup/index.ipynb
+  notebook: mdp/bellman-expectation-backup/index.ipynb
+  code_cells: 6
+  environment: torch.dev.gpu
+  description: Bellman expectation equations and their backup trees
+- source: aiml-common/lectures/mdp/bellman-optimality-backup/index.ipynb
+  notebook: mdp/bellman-optimality-backup/index.ipynb
+  code_cells: 4
+  environment: torch.dev.gpu
+  description: Bellman optimality equations and the step from prediction to control
+- source: aiml-common/lectures/mdp/policy-improvement/index.ipynb
+  notebook: mdp/policy-improvement/index.ipynb
+  code_cells: 9
+  environment: torch.dev.gpu
+  description: Greedy policy improvement on a three-state MDP
+- source: aiml-common/lectures/mdp/dynamic-programming-algorithms/policy-iteration/index.ipynb
+  notebook: mdp/dynamic-programming-algorithms/policy-iteration/index.ipynb
+  code_cells: 7
+  environment: torch.dev.gpu
+  description: Policy iteration from evaluation and improvement to a gridworld solution
+- source: aiml-common/lectures/mdp/dynamic-programming-algorithms/value-iteration/recycling-robot/index.ipynb
+  notebook: mdp/dynamic-programming-algorithms/value-iteration/recycling-robot/index.ipynb
+  code_cells: 3
+  environment: torch.dev.gpu
+  description: Value iteration on the recycling robot
+- source: aiml-common/lectures/mdp/mdp-workshop/cleaning-robot/index.ipynb
+  notebook: mdp/mdp-workshop/cleaning-robot/index.ipynb
+  code_cells: 7
+  environment: torch.dev.gpu
+  description: Q-value iteration for a cleaning robot with deterministic and noisy moves
+- source: aiml-common/lectures/reinforcement-learning/robot-navigation/navigation-mdp/index.ipynb
+  notebook: reinforcement-learning/robot-navigation/navigation-mdp/index.ipynb
+  code_cells: 15
+  environment: torch.dev.gpu
+  description: TurtleBot3 goal-reaching task written as an MDP with a Monte Carlo value map
+- source: aiml-common/lectures/reinforcement-learning/robot-navigation/q-learning-navigation/index.ipynb
+  notebook: reinforcement-learning/robot-navigation/q-learning-navigation/index.ipynb
+  code_cells: 10
+  environment: torch.dev.gpu
+  description: Tabular Q-learning on a discretized TurtleBot3 navigation task
+- source: aiml-common/lectures/reinforcement-learning/robot-navigation/ddpg-navigation/index.ipynb
+  notebook: reinforcement-learning/robot-navigation/ddpg-navigation/index.ipynb
+  code_cells: 7
+  environment: torch.dev.gpu
+  description: DDPG on TurtleBot3 navigation showing critic overestimation
+- source: aiml-common/lectures/reinforcement-learning/robot-navigation/td3-navigation/index.ipynb
+  notebook: reinforcement-learning/robot-navigation/td3-navigation/index.ipynb
+  code_cells: 10
+  environment: torch.dev.gpu
+  description: TD3 on TurtleBot3 navigation with a reward-weight experiment
+- source: aiml-common/lectures/reinforcement-learning/robot-navigation/navigation-ekf-slam/index.ipynb
+  notebook: reinforcement-learning/robot-navigation/navigation-ekf-slam/index.ipynb
+  code_cells: 18
+  environment: torch.dev.gpu
+  description: Navigation policies driven by an EKF SLAM pose estimate
