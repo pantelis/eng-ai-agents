@@ -1109,3 +1109,8 @@ notebooks:
   code_cells: 8
   environment: torch.dev.gpu
   description: The 4x3 gridworld transition model, reward function and sampled returns
+- source: aiml-common/lectures/reinforcement-learning/robot-navigation/dqn-navigation/index.ipynb
+  notebook: reinforcement-learning/robot-navigation/dqn-navigation/index.ipynb
+  code_cells: 7
+  environment: torch.dev.gpu
+  description: DQN and Double DQN for TurtleBot3 navigation with five steering commands
