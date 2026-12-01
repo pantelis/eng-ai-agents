@@ -1094,3 +1094,8 @@ notebooks:
   code_cells: 18
   environment: torch.dev.gpu
   description: Navigation policies driven by an EKF SLAM pose estimate
+- source: aiml-common/lectures/reinforcement-learning/policy-based-algorithms/PPO/ppo-explained-minimal/ppo_explained_minimal.ipynb
+  notebook: reinforcement-learning/policy-based-algorithms/PPO/ppo-explained-minimal/ppo_explained_minimal.ipynb
+  code_cells: 5
+  environment: torch.dev.gpu
+  description: The PPO ratio and clipping on two small environments.
