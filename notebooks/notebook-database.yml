@@ -1094,3 +1094,18 @@ notebooks:
   code_cells: 18
   environment: torch.dev.gpu
   description: Navigation policies driven by an EKF SLAM pose estimate
+- source: aiml-common/lectures/reinforcement-learning/policy-based-algorithms/PPO/ppo-explained-minimal/ppo_explained_minimal.ipynb
+  notebook: reinforcement-learning/policy-based-algorithms/PPO/ppo-explained-minimal/ppo_explained_minimal.ipynb
+  code_cells: 5
+  environment: torch.dev.gpu
+  description: The PPO ratio and clipping on two small environments.
+- source: aiml-common/lectures/reinforcement-learning/value-based-algorithms/control/dqn/dqn.ipynb
+  notebook: reinforcement-learning/value-based-algorithms/control/dqn/dqn.ipynb
+  code_cells: 4
+  environment: torch.dev.gpu
+  description: DQN on CartPole with replay, target network and Double DQN
+- source: aiml-common/lectures/mdp/mdp-intro/index.ipynb
+  notebook: mdp/mdp-intro/index.ipynb
+  code_cells: 8
+  environment: torch.dev.gpu
+  description: The 4x3 gridworld transition model, reward function and sampled returns
