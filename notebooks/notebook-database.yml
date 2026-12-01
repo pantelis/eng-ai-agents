@@ -43,7 +43,7 @@ notebooks:
   notebook: reinforcement-learning/value-based-algorithms/control/sarsa/gridworld/sarsa_gridworld.ipynb
   code_cells: 4
   environment: torch.dev.gpu
-  description: SARSA algorithm on gridworld with Q-value heatmap visualization
+  description: SARSA on the windy gridworld of Sutton and Barto
   last_executed: 2026-04-19
   duration_seconds: 123.9
 - '---'
@@ -278,7 +278,7 @@ notebooks:
   notebook: mdp/policy-evaluation/index.ipynb
   code_cells: 4
   environment: torch.dev.gpu
-  description: 
+  description: Policy evaluation on the 4x3 gridworld, exact, iterative and with Ray
   last_executed: 2026-04-09
   duration_seconds: 26.5
 - source: aiml-common/lectures/mdp/dynamic-programming-algorithms/value-iteration/index.ipynb
@@ -414,7 +414,7 @@ notebooks:
   notebook: reinforcement-learning/value-based-algorithms/control/q-learning/sarsa-vs-q-learning/sarsa_vs_q_learning.ipynb
   code_cells: 5
   environment: torch.dev.gpu
-  description: SARSA vs Q-learning on CliffWalking-v1 (Sutton and Barto Example 6.6)
+  description: SARSA, Expected SARSA and Q-learning on the cliff, and maximization bias
 - source: aiml-common/lectures/ml-math/probability/gaussians/gaussians.ipynb
   notebook: ml-math/probability/gaussians/gaussians.ipynb
   code_cells: 3
