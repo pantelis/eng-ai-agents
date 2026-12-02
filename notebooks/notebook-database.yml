@@ -1134,3 +1134,13 @@ notebooks:
   code_cells: 10
   environment: torch.dev.gpu
   description: GRPO for a VLA token policy on the ClawGrab task
+- source: aiml-common/lectures/vla/generative-action-heads/index.ipynb
+  notebook: vla/generative-action-heads/index.ipynb
+  code_cells: 13
+  environment: torch.dev.gpu
+  description: Regression, tokens, CVAE, diffusion and flow-matching action heads on bimodal claw-machine demonstrations
+- source: aiml-common/lectures/vla/ppo-vla/index.ipynb
+  notebook: vla/ppo-vla/index.ipynb
+  code_cells: 16
+  environment: torch.dev.gpu
+  description: PPO design choices for a VLA token policy on the ClawGrab task
