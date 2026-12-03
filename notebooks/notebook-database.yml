@@ -1064,11 +1064,11 @@ notebooks:
   code_cells: 3
   environment: torch.dev.gpu
   description: Value iteration on the recycling robot
-- source: aiml-common/lectures/mdp/mdp-workshop/cleaning-robot/index.ipynb
-  notebook: mdp/mdp-workshop/cleaning-robot/index.ipynb
-  code_cells: 7
+- source: aiml-common/lectures/mdp/dynamic-programming-algorithms/value-iteration/q-value-iteration/index.ipynb
+  notebook: mdp/dynamic-programming-algorithms/value-iteration/q-value-iteration/index.ipynb
+  code_cells: 8
   environment: torch.dev.gpu
-  description: Q-value iteration for a cleaning robot with deterministic and noisy moves
+  description: q-value iteration on the 4x3 gridworld with deterministic and noisy moves
 - source: aiml-common/lectures/reinforcement-learning/robot-navigation/navigation-mdp/index.ipynb
   notebook: reinforcement-learning/robot-navigation/navigation-mdp/index.ipynb
   code_cells: 15
