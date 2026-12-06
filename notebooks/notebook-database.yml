@@ -368,11 +368,11 @@ notebooks:
   duration_seconds: 3.8
 - source: aiml-common/lectures/reinforcement-learning/policy-based-algorithms/reinforce/reinforce-cartpole/reinforce-cartpole.ipynb
   notebook: reinforcement-learning/policy-based-algorithms/reinforce/reinforce-cartpole/reinforce-cartpole.ipynb
-  code_cells: 4
+  code_cells: 7
   environment: torch.dev.gpu
-  description: REINFORCE policy gradient on CartPole-v1 with learning-curve SVG
-  last_executed: 2026-04-20
-  duration_seconds: 21.9
+  description: REINFORCE on CartPole-v1 with a Rerun recording
+  last_executed: 2026-12-06
+  duration_seconds: 28.4
 - source: aiml-common/lectures/reasoning/grpo-math-reasoning/grpo-math-reasoning.ipynb
   notebook: reasoning/grpo-math-reasoning/grpo-math-reasoning.ipynb
   code_cells: 7
@@ -380,9 +380,9 @@ notebooks:
   description: GRPO fine-tuning of Qwen2.5-1.5B-Instruct for math reasoning with granular format rewards
 - source: aiml-common/lectures/reinforcement-learning/policy-based-algorithms/reinforce/policy-gradient-simple-example/policy-gradient-simple-example.ipynb
   notebook: reinforcement-learning/policy-based-algorithms/reinforce/policy-gradient-simple-example/policy-gradient-simple-example.ipynb
-  code_cells: 4
+  code_cells: 12
   environment: torch.dev.gpu
-  description: REINFORCE policy gradient, simple one- and two-parameter Bernoulli illustration
+  description: Policy gradient minimal examples, score-function estimator on a two-action problem
 - source: aiml-common/lectures/diffusion/ddpm/ddpm_mog_tutorial.ipynb
   notebook: diffusion/ddpm/ddpm_mog_tutorial.ipynb
   code_cells: 10
@@ -1144,3 +1144,13 @@ notebooks:
   code_cells: 16
   environment: torch.dev.gpu
   description: PPO design choices for a VLA token policy on the ClawGrab task
+- source: aiml-common/lectures/reinforcement-learning/policy-based-algorithms/reinforce/reinforce-mdp/reinforce-mdp.ipynb
+  notebook: reinforcement-learning/policy-based-algorithms/reinforce/reinforce-mdp/reinforce-mdp.ipynb
+  code_cells: 8
+  environment: torch.dev.gpu
+  description: REINFORCE in small MDPs, delayed rewards, credit assignment and reward-to-go
+- source: aiml-common/lectures/reinforcement-learning/policy-based-algorithms/reinforce/baselines/baselines.ipynb
+  notebook: reinforcement-learning/policy-based-algorithms/reinforce/baselines/baselines.ipynb
+  code_cells: 6
+  environment: torch.dev.gpu
+  description: Baselines for REINFORCE, optimal baseline and a value baseline on CartPole
