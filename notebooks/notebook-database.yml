@@ -813,6 +813,18 @@ notebooks:
   code_cells: 10
   environment: torch.dev.gpu
   description: Nonholonomic wheeled robots, the differential-drive model, slip on ice and wheel odometry
+- '---'
+- source: aiml-common/lectures/kinematics/ar4-forward-inverse-kinematics/index.ipynb
+  notebook: kinematics/ar4-forward-inverse-kinematics/index.ipynb
+  code_cells: 11
+  environment: torch.dev.gpu
+  description: 'Denavit-Hartenberg forward and inverse kinematics of the AR4 arm.'
+- '---'
+- source: aiml-common/lectures/kinematics/ar4-kinematics-lab/index.ipynb
+  notebook: kinematics/ar4-kinematics-lab/index.ipynb
+  code_cells: 8
+  environment: torch.dev.gpu
+  description: 'AR4 kinematics from its URDF, compared with the Denavit-Hartenberg model.'
 - source: aiml-common/lectures/sensor-models/imu/index.ipynb
   notebook: sensor-models/imu/index.ipynb
   code_cells: 6
