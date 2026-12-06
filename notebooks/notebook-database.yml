@@ -1,7 +1,7 @@
 notebooks:
 - source: aiml-common/lectures/optimization/maximum-likelihood/marginal_maximum_likelihood.ipynb
   notebook: optimization/maximum-likelihood/marginal_maximum_likelihood.ipynb
-  code_cells: 8
+  code_cells: 7
   environment: torch.dev.gpu
   description: Maximum likelihood estimation for marginal distributions
   last_executed: 2026-02-12
@@ -17,7 +17,7 @@ notebooks:
 - '---'
 - source: aiml-common/lectures/optimization/regularization/index.ipynb
   notebook: optimization/regularization/index.ipynb
-  code_cells: 5
+  code_cells: 4
   environment: torch.dev.gpu
   description: L2 regularization, dropout, and early stopping examples
   last_executed: 2026-02-12
@@ -82,6 +82,24 @@ notebooks:
   colab_deps: matplotlib seaborn scikit-learn scipy plotly
   last_executed: 2026-02-12
   duration_seconds: 27.5
+- '---'
+- source: aiml-common/lectures/dim-reduction/low-rank-gaussians/index.ipynb
+  notebook: dim-reduction/low-rank-gaussians/index.ipynb
+  code_cells: 2
+  environment: torch.dev.gpu
+  description: 'Covariance geometry, low-rank structure and the idea behind LoRA.'
+- '---'
+- source: aiml-common/lectures/dim-reduction/pca/3d-pca/index.ipynb
+  notebook: dim-reduction/pca/3d-pca/index.ipynb
+  code_cells: 10
+  environment: torch.dev.gpu
+  description: 'PCA of three-dimensional Gaussian data, computed with the SVD.'
+- '---'
+- source: aiml-common/lectures/dim-reduction/pca/pca-workshop/index.ipynb
+  notebook: dim-reduction/pca/pca-workshop/index.ipynb
+  code_cells: 15
+  environment: torch.dev.gpu
+  description: 'PCA for visualization, noise filtering and eigenfaces.'
 - '---'
 - source: aiml-common/projects/cv/sports-analytics/basketball/basketball_ai_how_to_detect_track_and_identify_basketball_players.ipynb
   notebook: projects/cv/sports-analytics/basketball/basketball_ai_how_to_detect_track_and_identify_basketball_players.ipynb
@@ -533,6 +551,12 @@ notebooks:
   description: Layer normalization compared with batch normalization
   last_executed: 2026-09-19
   duration_seconds: 1.0
+- '---'
+- source: aiml-common/lectures/optimization/whitening/index.ipynb
+  notebook: optimization/whitening/index.ipynb
+  code_cells: 6
+  environment: torch.dev.gpu
+  description: 'Decorrelation and whitening of input data.'
 - source: aiml-common/lectures/sensor-models/cameras/pinhole-model.ipynb
   notebook: sensor-models/cameras/pinhole-model.ipynb
   code_cells: 0
@@ -1154,3 +1178,9 @@ notebooks:
   code_cells: 6
   environment: torch.dev.gpu
   description: Baselines for REINFORCE, optimal baseline and a value baseline on CartPole
+- '---'
+- source: aiml-common/lectures/dnn/backprop-intro/index.ipynb
+  notebook: dnn/backprop-intro/index.ipynb
+  code_cells: 3
+  environment: torch.dev.gpu
+  description: 'Backpropagation on a computational graph.'
