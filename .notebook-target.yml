@@ -12,3 +12,8 @@ source_prefix_strip:
   - "aiml-common/lectures/"
   - "aiml-common/"
 colab_base_url: https://colab.research.google.com/github/pantelis/eng-ai-agents/blob/main/notebooks
+# Published notebooks link their images and other referenced files here, so
+# they render in Colab, which does not resolve relative paths.
+raw_base_url: https://raw.githubusercontent.com/pantelis/eng-ai-agents/main/notebooks
+# Site-only interactive figures become links to the page on this site.
+site_base_url: https://aegean.ai

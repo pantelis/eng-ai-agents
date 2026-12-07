@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 540"
+     font-family="'IBM Plex Mono', ui-monospace, monospace">
+  <defs>
+    <marker id="fpn-arr" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+      <path d="M0,0 L9,3.5 L0,7 z" fill="#546e7a"/>
+    </marker>
+  </defs>
+  <rect width="860" height="540" fill="#0b0f17" rx="10"/>
+  <text x="125" y="28" font-size="11" fill="#8b95a8" text-anchor="middle">Backbone {C2..C5}</text>
+  <text x="435" y="28" font-size="11" fill="#8b95a8" text-anchor="middle">Top-down merge (d=256)</text>
+  <text x="720" y="28" font-size="11" fill="#8b95a8" text-anchor="middle">Pyramid {P2..P6}</text>
+  <rect x="40" y="44" width="170" height="60" rx="6" fill="#1a1f2b" stroke="#3d4a6a"/>
+  <text x="125" y="70" font-size="12" fill="#cdd6e4" text-anchor="middle">C5</text>
+  <text x="125" y="86" font-size="9" fill="#8b95a8" text-anchor="middle">512×7×7</text>
+  <rect x="40" y="154" width="170" height="60" rx="6" fill="#1a1f2b" stroke="#3d4a6a"/>
+  <text x="125" y="180" font-size="12" fill="#cdd6e4" text-anchor="middle">C4</text>
+  <text x="125" y="196" font-size="9" fill="#8b95a8" text-anchor="middle">256×14×14</text>
+  <rect x="40" y="264" width="170" height="60" rx="6" fill="#1a1f2b" stroke="#3d4a6a"/>
+  <text x="125" y="290" font-size="12" fill="#cdd6e4" text-anchor="middle">C3</text>
+  <text x="125" y="306" font-size="9" fill="#8b95a8" text-anchor="middle">128×28×28</text>
+  <rect x="40" y="374" width="170" height="60" rx="6" fill="#1a1f2b" stroke="#3d4a6a"/>
+  <text x="125" y="400" font-size="12" fill="#cdd6e4" text-anchor="middle">C2</text>
+  <text x="125" y="416" font-size="9" fill="#8b95a8" text-anchor="middle">64×56×56</text>
+  <rect x="350" y="44" width="170" height="60" rx="6" fill="#1a1f2b" stroke="#6dd4a0" stroke-width="1.5"/>
+  <text x="435" y="70" font-size="12" fill="#cdd6e4" text-anchor="middle">M5</text>
+  <text x="435" y="86" font-size="9" fill="#8b95a8" text-anchor="middle">256×7×7</text>
+  <rect x="350" y="154" width="170" height="60" rx="6" fill="#1a1f2b" stroke="#6dd4a0" stroke-width="1.5"/>
+  <text x="435" y="180" font-size="12" fill="#cdd6e4" text-anchor="middle">M4</text>
+  <text x="435" y="196" font-size="9" fill="#8b95a8" text-anchor="middle">256×14×14</text>
+  <rect x="350" y="264" width="170" height="60" rx="6" fill="#1a1f2b" stroke="#6dd4a0" stroke-width="1.5"/>
+  <text x="435" y="290" font-size="12" fill="#cdd6e4" text-anchor="middle">M3</text>
+  <text x="435" y="306" font-size="9" fill="#8b95a8" text-anchor="middle">256×28×28</text>
+  <rect x="350" y="374" width="170" height="60" rx="6" fill="#1a1f2b" stroke="#6dd4a0" stroke-width="1.5"/>
+  <text x="435" y="400" font-size="12" fill="#cdd6e4" text-anchor="middle">M2</text>
+  <text x="435" y="416" font-size="9" fill="#8b95a8" text-anchor="middle">256×56×56</text>
+  <rect x="660" y="44" width="120" height="60" rx="6" fill="#1a1f2b" stroke="#5ea9f7" stroke-width="1.5"/>
+  <text x="720" y="78" font-size="13" fill="#cdd6e4" text-anchor="middle">P5</text>
+  <rect x="660" y="154" width="120" height="60" rx="6" fill="#1a1f2b" stroke="#5ea9f7" stroke-width="1.5"/>
+  <text x="720" y="188" font-size="13" fill="#cdd6e4" text-anchor="middle">P4</text>
+  <rect x="660" y="264" width="120" height="60" rx="6" fill="#1a1f2b" stroke="#5ea9f7" stroke-width="1.5"/>
+  <text x="720" y="298" font-size="13" fill="#cdd6e4" text-anchor="middle">P3</text>
+  <rect x="660" y="374" width="120" height="60" rx="6" fill="#1a1f2b" stroke="#5ea9f7" stroke-width="1.5"/>
+  <text x="720" y="408" font-size="13" fill="#cdd6e4" text-anchor="middle">P2</text>
+  <rect x="660" y="450" width="120" height="60" rx="6" fill="#141820" stroke="#5ea9f7" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="720" y="484" font-size="13" fill="#cdd6e4" text-anchor="middle">P6</text>
+  <line x1="210" y1="74" x2="348" y2="74" stroke="#546e7a" stroke-width="1.5" marker-end="url(#fpn-arr)"/>
+  <line x1="210" y1="184" x2="348" y2="184" stroke="#546e7a" stroke-width="1.5" marker-end="url(#fpn-arr)"/>
+  <line x1="210" y1="294" x2="348" y2="294" stroke="#546e7a" stroke-width="1.5" marker-end="url(#fpn-arr)"/>
+  <line x1="210" y1="404" x2="348" y2="404" stroke="#546e7a" stroke-width="1.5" marker-end="url(#fpn-arr)"/>
+  <line x1="520" y1="74" x2="658" y2="74" stroke="#546e7a" stroke-width="1.5" marker-end="url(#fpn-arr)"/>
+  <line x1="520" y1="184" x2="658" y2="184" stroke="#546e7a" stroke-width="1.5" marker-end="url(#fpn-arr)"/>
+  <line x1="520" y1="294" x2="658" y2="294" stroke="#546e7a" stroke-width="1.5" marker-end="url(#fpn-arr)"/>
+  <line x1="520" y1="404" x2="658" y2="404" stroke="#546e7a" stroke-width="1.5" marker-end="url(#fpn-arr)"/>
+  <line x1="435" y1="104" x2="435" y2="151" stroke="#546e7a" stroke-width="1.5" marker-end="url(#fpn-arr)"/>
+  <line x1="435" y1="214" x2="435" y2="261" stroke="#546e7a" stroke-width="1.5" marker-end="url(#fpn-arr)"/>
+  <line x1="435" y1="324" x2="435" y2="371" stroke="#546e7a" stroke-width="1.5" marker-end="url(#fpn-arr)"/>
+  <polyline points="780,74 822,74 822,480 782,480" fill="none" stroke="#546e7a" stroke-width="1.5" marker-end="url(#fpn-arr)"/>
+  <rect x="262" y="60" width="34" height="14" fill="#0b0f17"/>
+  <text x="279" y="71" font-size="9" fill="#8b95a8" text-anchor="middle">1×1</text>
+  <rect x="262" y="170" width="34" height="14" fill="#0b0f17"/>
+  <text x="279" y="181" font-size="9" fill="#8b95a8" text-anchor="middle">1×1</text>
+  <rect x="262" y="280" width="34" height="14" fill="#0b0f17"/>
+  <text x="279" y="291" font-size="9" fill="#8b95a8" text-anchor="middle">1×1</text>
+  <rect x="262" y="390" width="34" height="14" fill="#0b0f17"/>
+  <text x="279" y="401" font-size="9" fill="#8b95a8" text-anchor="middle">1×1</text>
+  <rect x="572" y="60" width="34" height="14" fill="#0b0f17"/>
+  <text x="589" y="71" font-size="9" fill="#8b95a8" text-anchor="middle">3×3</text>
+  <rect x="572" y="170" width="34" height="14" fill="#0b0f17"/>
+  <text x="589" y="181" font-size="9" fill="#8b95a8" text-anchor="middle">3×3</text>
+  <rect x="572" y="280" width="34" height="14" fill="#0b0f17"/>
+  <text x="589" y="291" font-size="9" fill="#8b95a8" text-anchor="middle">3×3</text>
+  <rect x="572" y="390" width="34" height="14" fill="#0b0f17"/>
+  <text x="589" y="401" font-size="9" fill="#8b95a8" text-anchor="middle">3×3</text>
+  <rect x="442" y="120" width="48" height="14" fill="#0b0f17"/>
+  <text x="466" y="131" font-size="9" fill="#6dd4a0" text-anchor="middle">↑×2 ⊕</text>
+  <rect x="442" y="230" width="48" height="14" fill="#0b0f17"/>
+  <text x="466" y="241" font-size="9" fill="#6dd4a0" text-anchor="middle">↑×2 ⊕</text>
+  <rect x="442" y="340" width="48" height="14" fill="#0b0f17"/>
+  <text x="466" y="351" font-size="9" fill="#6dd4a0" text-anchor="middle">↑×2 ⊕</text>
+  <rect x="790" y="250" width="56" height="14" fill="#0b0f17"/>
+  <text x="818" y="261" font-size="9" fill="#8b95a8" text-anchor="middle">3×3 s2</text>
+</svg>
