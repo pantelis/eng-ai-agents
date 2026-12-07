@@ -25,7 +25,7 @@ notebooks:
 - '---'
 - source: aiml-common/lectures/transfer-learning/transfer_learning_tutorial.ipynb
   notebook: transfer-learning/transfer_learning_tutorial.ipynb
-  code_cells: 14
+  code_cells: 13
   environment: torch.dev.gpu
   description: Transfer learning tutorial with PyTorch (finetuning and feature extraction)
   last_executed: 2026-02-12
@@ -92,7 +92,7 @@ notebooks:
 - '---'
 - source: aiml-common/lectures/scene-understanding/object-detection/yolo/pytorch/01_coco_dataloader/01_coco_dataloader.ipynb
   notebook: scene-understanding/object-detection/yolo/pytorch/01_coco_dataloader/01_coco_dataloader.ipynb
-  code_cells: 14
+  code_cells: 13
   environment: torch.dev.gpu
   description: COCO data loading, letterbox resizing, mosaic augmentation, and multi-scale
     target encoding for anchor-free detection
@@ -102,7 +102,7 @@ notebooks:
 - '---'
 - source: aiml-common/lectures/scene-understanding/object-detection/yolo/pytorch/02_backbone/02_backbone.ipynb
   notebook: scene-understanding/object-detection/yolo/pytorch/02_backbone/02_backbone.ipynb
-  code_cells: 10
+  code_cells: 9
   environment: torch.dev.gpu
   description: Conv-BN-SiLU blocks, Bottleneck, C3k2 (CSP), SPPF, and the full backbone
     producing P3/P4/P5 features
@@ -111,7 +111,7 @@ notebooks:
 - '---'
 - source: aiml-common/lectures/scene-understanding/object-detection/yolo/pytorch/03_neck_and_head/03_neck_and_head.ipynb
   notebook: scene-understanding/object-detection/yolo/pytorch/03_neck_and_head/03_neck_and_head.ipynb
-  code_cells: 11
+  code_cells: 10
   environment: torch.dev.gpu
   description: FPN top-down and PAN bottom-up feature aggregation, C2PSA attention,
     decoupled anchor-free head with DFL
@@ -120,7 +120,7 @@ notebooks:
 - '---'
 - source: aiml-common/lectures/scene-understanding/object-detection/yolo/pytorch/04_loss_and_training/04_loss_and_training.ipynb
   notebook: scene-understanding/object-detection/yolo/pytorch/04_loss_and_training/04_loss_and_training.ipynb
-  code_cells: 11
+  code_cells: 10
   environment: torch.dev.gpu
   description: IoU variants (GIoU/DIoU/CIoU), Task-Aligned Learning, BCE + CIoU +
     DFL composite loss, training loop
@@ -130,7 +130,7 @@ notebooks:
 - '---'
 - source: aiml-common/lectures/scene-understanding/object-detection/yolo/pytorch/05_inference_and_evaluation/05_inference_and_evaluation.ipynb
   notebook: scene-understanding/object-detection/yolo/pytorch/05_inference_and_evaluation/05_inference_and_evaluation.ipynb
-  code_cells: 13
+  code_cells: 12
   environment: torch.dev.gpu
   description: Prediction decoding, NMS from scratch, COCO mAP evaluation, Grad-CAM
     visualization
@@ -249,6 +249,18 @@ notebooks:
   description: Pure-NumPy NMS implementation example
   last_executed: 2026-03-03
   duration_seconds: 1.0
+- '---'
+- source: aiml-common/lectures/scene-understanding/semantic-segmentation/maskrcnn/pytorch/maskrcnn_inspect_data/maskrcnn_inspect_data.ipynb
+  notebook: scene-understanding/semantic-segmentation/maskrcnn/pytorch/maskrcnn_inspect_data/maskrcnn_inspect_data.ipynb
+  code_cells: 20
+  environment: torch.dev.gpu
+  description: 'How COCO images, masks and anchors become Mask R-CNN inputs.'
+- '---'
+- source: aiml-common/lectures/scene-understanding/semantic-segmentation/maskrcnn/pytorch/maskrcnn_inspect_model/maskrcnn_inspect_model.ipynb
+  notebook: scene-understanding/semantic-segmentation/maskrcnn/pytorch/maskrcnn_inspect_model/maskrcnn_inspect_model.ipynb
+  code_cells: 31
+  environment: torch.dev.gpu
+  description: 'Proposals, refinement, NMS, masks and weights of a COCO model.'
 - source: aiml-common/assignments/topics/hpo/torchvision-frcnn/torchvision-frcnn-hpo.ipynb
   notebook: assignments/topics/hpo/torchvision-frcnn/torchvision-frcnn-hpo.ipynb
   code_cells: 21
@@ -557,7 +569,7 @@ notebooks:
   notebook: 3d-reconstruction/images-and-geometry/index.ipynb
   environment: torch.dev.gpu
   description: MIT Foundations of CV ch38, representing images and geometry with homogeneous coordinates, warps and SIREN
-  code_cells: 24
+  code_cells: 20
   last_executed: 2026-09-30
   duration_seconds: 123.6
 - source: aiml-common/lectures/3d-reconstruction/homographies/index.ipynb
@@ -869,6 +881,12 @@ notebooks:
   description: From a LIDAR datasheet to a probabilistic model of each range reading
   last_executed: 2026-11-08
   duration_seconds: 2.8
+- '---'
+- source: aiml-common/lectures/sensor-models/homogeneous-coordinates/index.ipynb
+  notebook: sensor-models/homogeneous-coordinates/index.ipynb
+  code_cells: 6
+  environment: torch.dev.gpu
+  description: 'How one extra coordinate turns rotation and translation into a single matrix.'
 - source: aiml-common/lectures/rse/amcl/index.ipynb
   notebook: rse/amcl/index.ipynb
   code_cells: 11
@@ -892,7 +910,7 @@ notebooks:
   duration_seconds: 3.7
 - source: aiml-common/lectures/robust-estimation/least-squares-outliers/index.ipynb
   notebook: robust-estimation/least-squares-outliers/index.ipynb
-  code_cells: 21
+  code_cells: 23
   environment: torch.dev.gpu
   description: The least squares baseline, leverage, robust losses and the inlier and outlier mixture
   last_executed: 2026-11-12
@@ -932,6 +950,12 @@ notebooks:
   description: Visual token counts and POPE object hallucination for SmolVLM2
   last_executed: 2026-11-12
   duration_seconds: 297.6
+- '---'
+- source: aiml-common/lectures/vlm/llava/vlm-llava-tutorial.ipynb
+  notebook: vlm/llava/vlm-llava-tutorial.ipynb
+  code_cells: 5
+  environment: torch.dev.gpu
+  description: 'The architecture and training of the LLaVA models.'
 - source: aiml-common/lectures/nlp/transformers/cross-attention-position-encoding/index.ipynb
   notebook: nlp/transformers/cross-attention-position-encoding/index.ipynb
   code_cells: 8
