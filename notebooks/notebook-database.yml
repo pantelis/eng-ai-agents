@@ -306,7 +306,7 @@ notebooks:
   duration_seconds: 245.7
 - source: aiml-common/lectures/mdp/policy-evaluation/index.ipynb
   notebook: mdp/policy-evaluation/index.ipynb
-  code_cells: 4
+  code_cells: 9
   environment: torch.dev.gpu
   description: Policy evaluation on the 4x3 gridworld, exact, iterative and with Ray
   last_executed: 2026-04-09

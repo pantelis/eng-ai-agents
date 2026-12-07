@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 300" width="940" height="300" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#374151"/></marker></defs>
+<rect x="1" y="1" width="938" height="298" rx="18" fill="#ffffff" stroke="#d1d5db"/>
+<text x="28" y="93" font-size="15" text-anchor="start" font-weight="bold" fill="#1f2937">post-LN</text>
+<text x="28" y="111" font-size="12" text-anchor="start" font-weight="normal" fill="#6b7280">original transformer</text>
+<path d="M 150 95 L 188 95" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#head)"/>
+<rect x="190" y="72.0" width="120" height="46" rx="7" fill="#fde2c4" stroke="#d9822b" stroke-width="1.5"/>
+<text x="250.0" y="91" font-size="14" text-anchor="middle" font-weight="normal" fill="#1f2937">multi-head</text>
+<text x="250.0" y="108" font-size="14" text-anchor="middle" font-weight="normal" fill="#1f2937">attention</text>
+<path d="M 310 95 L 350 95" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#head)"/>
+<circle cx="362" cy="95" r="10" fill="#ffffff" stroke="#374151" stroke-width="1.4"/>
+<path d="M 356.5 95 L 367.5 95" fill="none" stroke="#374151" stroke-width="1.5"/>
+<path d="M 362 89.5 L 362 100.5" fill="none" stroke="#374151" stroke-width="1.5"/>
+<path d="M 168 95 L 168 47 L 362 47 L 362 83" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#head)"/>
+<path d="M 372 95 L 410 95" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#head)"/>
+<rect x="412" y="72.0" width="100" height="46" rx="7" fill="#e5e7eb" stroke="#6b7280" stroke-width="1.5"/>
+<text x="462.0" y="100" font-size="14" text-anchor="middle" font-weight="normal" fill="#1f2937">LayerNorm</text>
+<path d="M 512 95 L 552 95" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#head)"/>
+<rect x="554" y="72.0" width="90" height="46" rx="7" fill="#dbe8f7" stroke="#4f86c6" stroke-width="1.5"/>
+<text x="599.0" y="100" font-size="14" text-anchor="middle" font-weight="normal" fill="#1f2937">MLP</text>
+<path d="M 644 95 L 684 95" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#head)"/>
+<circle cx="696" cy="95" r="10" fill="#ffffff" stroke="#374151" stroke-width="1.4"/>
+<path d="M 690.5 95 L 701.5 95" fill="none" stroke="#374151" stroke-width="1.5"/>
+<path d="M 696 89.5 L 696 100.5" fill="none" stroke="#374151" stroke-width="1.5"/>
+<path d="M 532 95 L 532 47 L 696 47 L 696 83" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#head)"/>
+<path d="M 706 95 L 744 95" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#head)"/>
+<rect x="746" y="72.0" width="100" height="46" rx="7" fill="#e5e7eb" stroke="#6b7280" stroke-width="1.5"/>
+<text x="796.0" y="100" font-size="14" text-anchor="middle" font-weight="normal" fill="#1f2937">LayerNorm</text>
+<path d="M 846 95 L 886 95" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#head)"/>
+<text x="28" y="223" font-size="15" text-anchor="start" font-weight="bold" fill="#1f2937">pre-LN</text>
+<text x="28" y="241" font-size="12" text-anchor="start" font-weight="normal" fill="#6b7280">GPT-2 and later</text>
+<path d="M 150 225 L 188 225" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#head)"/>
+<rect x="190" y="202.0" width="100" height="46" rx="7" fill="#e5e7eb" stroke="#6b7280" stroke-width="1.5"/>
+<text x="240.0" y="230" font-size="14" text-anchor="middle" font-weight="normal" fill="#1f2937">LayerNorm</text>
+<path d="M 290 225 L 330 225" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#head)"/>
+<rect x="332" y="202.0" width="120" height="46" rx="7" fill="#fde2c4" stroke="#d9822b" stroke-width="1.5"/>
+<text x="392.0" y="221" font-size="14" text-anchor="middle" font-weight="normal" fill="#1f2937">multi-head</text>
+<text x="392.0" y="238" font-size="14" text-anchor="middle" font-weight="normal" fill="#1f2937">attention</text>
+<path d="M 452 225 L 492 225" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#head)"/>
+<circle cx="504" cy="225" r="10" fill="#ffffff" stroke="#374151" stroke-width="1.4"/>
+<path d="M 498.5 225 L 509.5 225" fill="none" stroke="#374151" stroke-width="1.5"/>
+<path d="M 504 219.5 L 504 230.5" fill="none" stroke="#374151" stroke-width="1.5"/>
+<path d="M 168 225 L 168 177 L 504 177 L 504 213" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#head)"/>
+<path d="M 514 225 L 552 225" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#head)"/>
+<rect x="554" y="202.0" width="100" height="46" rx="7" fill="#e5e7eb" stroke="#6b7280" stroke-width="1.5"/>
+<text x="604.0" y="230" font-size="14" text-anchor="middle" font-weight="normal" fill="#1f2937">LayerNorm</text>
+<path d="M 654 225 L 694 225" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#head)"/>
+<rect x="696" y="202.0" width="90" height="46" rx="7" fill="#dbe8f7" stroke="#4f86c6" stroke-width="1.5"/>
+<text x="741.0" y="230" font-size="14" text-anchor="middle" font-weight="normal" fill="#1f2937">MLP</text>
+<path d="M 786 225 L 826 225" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#head)"/>
+<circle cx="838" cy="225" r="10" fill="#ffffff" stroke="#374151" stroke-width="1.4"/>
+<path d="M 832.5 225 L 843.5 225" fill="none" stroke="#374151" stroke-width="1.5"/>
+<path d="M 838 219.5 L 838 230.5" fill="none" stroke="#374151" stroke-width="1.5"/>
+<path d="M 532 225 L 532 177 L 838 177 L 838 213" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#head)"/>
+<path d="M 848 225 L 886 225" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#head)"/>
+</svg>
