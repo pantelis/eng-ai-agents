@@ -33,7 +33,7 @@ notebooks:
 - '---'
 - source: aiml-common/lectures/reinforcement-learning/value-based-algorithms/prediction/td-vs-mc-mrp/td-vs-mc-mrp.ipynb
   notebook: reinforcement-learning/value-based-algorithms/prediction/td-vs-mc-mrp/td-vs-mc-mrp.ipynb
-  code_cells: 3
+  code_cells: 10
   environment: torch.dev.gpu
   description: Monte Carlo vs TD(0) comparison on Random Walk MRP (Sutton & Barto Example 6.2)
   last_executed: 2026-02-12
@@ -313,7 +313,7 @@ notebooks:
   duration_seconds: 26.5
 - source: aiml-common/lectures/mdp/dynamic-programming-algorithms/value-iteration/index.ipynb
   notebook: mdp/dynamic-programming-algorithms/value-iteration/index.ipynb
-  code_cells: 11
+  code_cells: 6
   environment: torch.dev.gpu
   description: Value iteration for the maze problem
   last_executed: 2026-09-19
@@ -1160,12 +1160,12 @@ notebooks:
   description: TurtleBot3 goal-reaching task written as an MDP with a Monte Carlo value map
 - source: aiml-common/lectures/reinforcement-learning/robot-navigation/q-learning-navigation/index.ipynb
   notebook: reinforcement-learning/robot-navigation/q-learning-navigation/index.ipynb
-  code_cells: 10
+  code_cells: 9
   environment: torch.dev.gpu
   description: Tabular Q-learning on a discretized TurtleBot3 navigation task
 - source: aiml-common/lectures/reinforcement-learning/robot-navigation/ddpg-navigation/index.ipynb
   notebook: reinforcement-learning/robot-navigation/ddpg-navigation/index.ipynb
-  code_cells: 7
+  code_cells: 8
   environment: torch.dev.gpu
   description: DDPG on TurtleBot3 navigation showing critic overestimation
 - source: aiml-common/lectures/reinforcement-learning/robot-navigation/td3-navigation/index.ipynb
@@ -1190,7 +1190,7 @@ notebooks:
   description: DQN on CartPole with replay, target network and Double DQN
 - source: aiml-common/lectures/mdp/mdp-intro/index.ipynb
   notebook: mdp/mdp-intro/index.ipynb
-  code_cells: 8
+  code_cells: 12
   environment: torch.dev.gpu
   description: The 4x3 gridworld transition model, reward function and sampled returns
 - source: aiml-common/lectures/reinforcement-learning/robot-navigation/dqn-navigation/index.ipynb
