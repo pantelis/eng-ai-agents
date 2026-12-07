@@ -404,7 +404,7 @@ notebooks:
   duration_seconds: 9.7
 - source: aiml-common/lectures/diffusion/ddim/ddim_mog_tutorial.ipynb
   notebook: diffusion/ddim/ddim_mog_tutorial.ipynb
-  code_cells: 12
+  code_cells: 13
   environment: torch.dev.gpu
   description: 
 - source: aiml-common/lectures/diffusion/brownian-motion/brownian_motion.ipynb
@@ -419,7 +419,7 @@ notebooks:
   description: 
 - source: aiml-common/lectures/diffusion/score-based/score-mog-example/score_mog_example.ipynb
   notebook: diffusion/score-based/score-mog-example/score_mog_example.ipynb
-  code_cells: 11
+  code_cells: 13
   environment: torch.dev.gpu
   description: 
 - source: aiml-common/lectures/reinforcement-learning/value-based-algorithms/control/q-learning/sarsa-vs-q-learning/sarsa_vs_q_learning.ipynb
@@ -1022,7 +1022,7 @@ notebooks:
   description: The feed-forward block of a transformer
 - source: aiml-common/lectures/optimal-transport/maps-and-couplings/index.ipynb
   notebook: optimal-transport/maps-and-couplings/index.ipynb
-  code_cells: 26
+  code_cells: 27
   environment: torch.dev.gpu
   description: Monge maps, Kantorovich couplings and Wasserstein distance on a 1D mixture
 - source: aiml-common/lectures/optimal-transport/dynamic-transport/index.ipynb
@@ -1030,6 +1030,12 @@ notebooks:
   code_cells: 18
   environment: torch.dev.gpu
   description: Displacement interpolation, the continuity equation and the Benamou-Brenier formula in 1D
+- '---'
+- source: aiml-common/lectures/optimal-transport/kl-to-wasserstein/index.ipynb
+  notebook: optimal-transport/kl-to-wasserstein/index.ipynb
+  code_cells: 8
+  environment: torch.dev.gpu
+  description: 'Why KL misjudges distance between densities, and what W2 measures.'
 - source: aiml-common/lectures/flow-matching/mog-1d/index.ipynb
   notebook: flow-matching/mog-1d/index.ipynb
   code_cells: 30
@@ -1045,6 +1051,12 @@ notebooks:
   code_cells: 23
   environment: torch.dev.gpu
   description: Diffusion as a Wasserstein gradient flow and the JKO scheme
+- '---'
+- source: aiml-common/lectures/diffusion/score-based/index.ipynb
+  notebook: diffusion/score-based/index.ipynb
+  code_cells: 27
+  environment: torch.dev.gpu
+  description: 'Estimating the score from samples and generating new samples with it.'
 - source: aiml-common/lectures/normalizing-flows/index.ipynb
   notebook: normalizing-flows/index.ipynb
   code_cells: 9
