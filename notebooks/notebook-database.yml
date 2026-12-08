@@ -1244,3 +1244,8 @@ notebooks:
   code_cells: 3
   environment: torch.dev.gpu
   description: 'Backpropagation on a computational graph.'
+- source: aiml-common/lectures/mdp/pomdp-intro/index.ipynb
+  notebook: mdp/pomdp-intro/index.ipynb
+  code_cells: 8
+  environment: torch.dev.gpu
+  description: 'Belief updates and belief-space planning for a robot in a 4x4 room.'
