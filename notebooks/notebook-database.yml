@@ -1200,7 +1200,7 @@ notebooks:
   description: DQN and Double DQN for TurtleBot3 navigation with five steering commands
 - source: aiml-common/lectures/vla/bc-vs-rl/index.ipynb
   notebook: vla/bc-vs-rl/index.ipynb
-  code_cells: 14
+  code_cells: 10
   environment: torch.dev.gpu
   description: Behavioral cloning and PPO on a minimal VLA in the ClawGrab task
 - source: aiml-common/lectures/vla/action-representations/index.ipynb
@@ -1244,3 +1244,8 @@ notebooks:
   code_cells: 3
   environment: torch.dev.gpu
   description: 'Backpropagation on a computational graph.'
+- source: aiml-common/lectures/vla/minivla/index.ipynb
+  notebook: vla/minivla/index.ipynb
+  code_cells: 11
+  environment: torch.dev.gpu
+  description: MiniVLA cloned on the ClawGrab task, covariate shift and DAgger
