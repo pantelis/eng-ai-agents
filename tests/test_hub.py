@@ -167,6 +167,51 @@ def test_download_other_http_errors_propagate(monkeypatch, status):
         hub._download("aegean-ai/x", "v1", "dataset")
 
 
+def _not_found(cls, status):
+    import httpx
+
+    request = httpx.Request("GET", "https://huggingface.co/x")
+    return cls("denied", response=httpx.Response(status, request=request))
+
+
+def test_download_gated_repo_propagates(monkeypatch):
+    import huggingface_hub
+    from huggingface_hub.errors import GatedRepoError
+
+    def boom(*args, **kwargs):
+        raise _not_found(GatedRepoError, 403)
+
+    monkeypatch.setattr(huggingface_hub, "snapshot_download", boom)
+    with pytest.raises(GatedRepoError):
+        hub._download("aegean-ai/x", "v1", "model")
+
+
+def test_download_401_with_a_token_propagates(monkeypatch):
+    import huggingface_hub
+    from huggingface_hub.errors import RepositoryNotFoundError
+
+    def boom(*args, **kwargs):
+        raise _not_found(RepositoryNotFoundError, 401)
+
+    monkeypatch.setattr(huggingface_hub, "snapshot_download", boom)
+    monkeypatch.setattr(hub, "_has_token", lambda: True)
+    with pytest.raises(RepositoryNotFoundError):
+        hub._download("aegean-ai/x", "v1", "model")
+
+
+def test_download_401_without_a_token_falls_back(monkeypatch, capsys):
+    import huggingface_hub
+    from huggingface_hub.errors import RepositoryNotFoundError
+
+    def boom(*args, **kwargs):
+        raise _not_found(RepositoryNotFoundError, 401)
+
+    monkeypatch.setattr(huggingface_hub, "snapshot_download", boom)
+    monkeypatch.setattr(hub, "_has_token", lambda: False)
+    assert hub._download("aegean-ai/x", "v1", "model") is None
+    assert "private" in capsys.readouterr().out
+
+
 class Tiny(torch.nn.Module, PyTorchModelHubMixin):
     def __init__(self, d: int = 4):
         super().__init__()
@@ -390,6 +435,7 @@ class FakeApi:
 
     def upload_folder(self, **kwargs):
         FakeApi.calls.append(("upload_folder", kwargs["repo_id"]))
+        FakeApi.upload_kwargs = kwargs
         return SimpleNamespace(oid="abc123")
 
     def create_tag(self, repo_id, **kwargs):
@@ -403,6 +449,15 @@ def test_publish_tags_the_uploaded_commit(monkeypatch, tmp_path):
     FakeApi.tags, FakeApi.calls = set(), []
     hub._publish(tmp_path, "aegean-ai/m", "v1", "model")
     assert FakeApi.calls[-1] == ("create_tag", {"tag": "v1", "repo_type": "model", "revision": "abc123"})
+
+
+def test_publish_deletes_files_the_new_version_does_not_have(monkeypatch, tmp_path):
+    import huggingface_hub
+
+    monkeypatch.setattr(huggingface_hub, "HfApi", FakeApi)
+    FakeApi.tags, FakeApi.calls = set(), []
+    hub._publish(tmp_path, "aegean-ai/d", "v2", "dataset")
+    assert FakeApi.upload_kwargs["delete_patterns"] == ["*"]
 
 
 def test_publish_refuses_existing_tag(monkeypatch, tmp_path):

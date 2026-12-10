@@ -10,6 +10,7 @@ import os
 import pathlib
 import shutil
 import tempfile
+from http import HTTPStatus
 from typing import TYPE_CHECKING, Callable
 
 if TYPE_CHECKING:
@@ -138,8 +139,10 @@ def _download(repo_id: str, version: str, repo_type: str) -> pathlib.Path | None
         the Hub cannot be reached. A line naming the reason is printed in both cases.
         The Hub counts as unreachable when huggingface_hub raises
         LocalEntryNotFoundError, which it does in offline mode and when a connection
-        fails with no cached copy. Other HTTP errors, such as 401, 403, 429 and 5xx,
-        propagate.
+        fails with no cached copy. Without a token the Hub answers 401 both for a
+        missing repository and for a private one, so that case also returns None.
+        A 401 with a token configured, a gated repository (403) and other HTTP
+        errors, such as 429 and 5xx, propagate.
     """
     from huggingface_hub import snapshot_download
     from huggingface_hub.errors import RepositoryNotFoundError, RevisionNotFoundError
@@ -170,14 +173,38 @@ def _download(repo_id: str, version: str, repo_type: str) -> pathlib.Path | None
     except ImportError:
         pass
 
+    from huggingface_hub.errors import GatedRepoError
+
     try:
         with _quiet():
             return pathlib.Path(snapshot_download(repo_id, repo_type=repo_type, revision=version))
-    except (RepositoryNotFoundError, RevisionNotFoundError):
+    except GatedRepoError:
+        raise
+    except RepositoryNotFoundError as e:
+        status = getattr(getattr(e, "response", None), "status_code", None)
+        unauthorized = status == HTTPStatus.UNAUTHORIZED
+        if unauthorized and _has_token():
+            raise
+        if unauthorized:
+            print(f"{repo_id} {version} was not found on the Hub, or it is private and no token is set.")
+        else:
+            print(f"{repo_id} {version} was not found on the Hub (repository or tag missing).")
+    except RevisionNotFoundError:
         print(f"{repo_id} {version} was not found on the Hub (repository or tag missing).")
     except unreachable:
         print(f"The Hub could not be reached for {repo_id} {version}.")
     return None
+
+
+def _has_token() -> bool:
+    """Tell whether a Hugging Face token is configured.
+
+    Returns:
+        True if huggingface_hub finds a token in HF_TOKEN or the local token file.
+    """
+    from huggingface_hub import get_token
+
+    return get_token() is not None
 
 
 def _tag_exists(repo_id: str, version: str, repo_type: str) -> bool:
@@ -247,7 +274,10 @@ def _publish(local_dir: pathlib.Path, repo_id: str, version: str, repo_type: str
     refs = api.list_repo_refs(repo_id, repo_type=repo_type)
     if any(tag.name == version for tag in refs.tags):
         raise TagExists(f"{repo_id} already has the tag {version}. Choose a new version.")
-    commit = api.upload_folder(folder_path=str(local_dir), repo_id=repo_id, repo_type=repo_type)
+    # Delete remote files the new version does not have, such as shards of an older
+    # version with a different shard count. The upload itself is kept, and so is
+    # .gitattributes, which huggingface_hub never deletes.
+    commit = api.upload_folder(folder_path=str(local_dir), repo_id=repo_id, repo_type=repo_type, delete_patterns=["*"])
     api.create_tag(repo_id, tag=version, repo_type=repo_type, revision=commit.oid)
 
 
