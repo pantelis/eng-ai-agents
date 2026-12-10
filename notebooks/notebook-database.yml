@@ -1249,3 +1249,8 @@ notebooks:
   code_cells: 11
   environment: torch.dev.gpu
   description: MiniVLA cloned on the ClawGrab task, covariate shift and DAgger
+- source: aiml-common/lectures/imitation-learning/behavioral-cloning/index.ipynb
+  notebook: imitation-learning/behavioral-cloning/index.ipynb
+  code_cells: 11
+  environment: torch.dev.gpu
+  description: BC and DAgger on CarRacing-v3 with a PPO expert
