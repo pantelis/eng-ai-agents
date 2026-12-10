@@ -106,7 +106,7 @@ Uses **UV** package manager with constraints from base Docker image (`/etc/pip/c
 
 - **Formatter/Linter**: Ruff (line length: 119)
 - **Type Checker**: MyPy strict mode
-- **Python**: 3.11-3.12.3
+- **Python**: 3.11 or newer
 
 Key ruff rules enabled: E, W, F, I, C, N, UP, B, A, S, T20, SIM, ARG, PTH, PL, RUF
 
