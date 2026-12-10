@@ -64,6 +64,7 @@ def fake_hub(tmp_path, monkeypatch):
         download.repos.append(repo_id)
 
     download.published = []
+    download.store_dir = tmp_path / "store"
     download.repos = []
     download.fail_publish = False
     download.deny_repo = False
@@ -181,6 +182,109 @@ def test_model_roundtrip_keeps_weights_and_metrics(fake_hub, monkeypatch):
     assert torch.equal(m0.lin.weight, m1.lin.weight)
     assert metrics == {"loss": 0.25, "hist": [[1, 0.5]]} and isinstance(metrics["loss"], float)
     assert not m1.training
+
+
+def test_model_card_summarizes_long_metrics(fake_hub, monkeypatch):
+    monkeypatch.setenv("AEGEAN_TRAIN", "1")
+    metrics = {"loss": 0.25, "history": [[i, 0.5, 0.6] for i in range(100)], "per_run": {"a": 1, "b": 2}}
+    hub.load_or_train_model("aegean-ai/card", "v1", Tiny, lambda: (Tiny(), metrics), {})
+    card = (fake_hub.store_dir / "aegean-ai__card" / "v1" / "README.md").read_text()
+    assert "| loss | 0.25 |" in card
+    assert "| history | list of 100 values |" in card
+    assert "| per_run | dict of 2 entries |" in card
+    assert "0.6" not in card
+
+
+PAGE = "https://aegean.ai/aiml-common/lectures/vla/ppo-vla"
+
+
+def test_model_card_links_page_and_lists_config(fake_hub, monkeypatch):
+    monkeypatch.setenv("AEGEAN_TRAIN", "1")
+    config = {"gamma": 0.99, "start": "aegean-ai/bc@v1", "history_fields": ["iteration", "delivery"]}
+    hub.load_or_train_model(
+        "aegean-ai/c", "v1", Tiny, lambda: (Tiny(), {"loss": 0.25}), config, card="A policy.", page=PAGE
+    )
+    card = (fake_hub.store_dir / "aegean-ai__c" / "v1" / "README.md").read_text()
+    assert card.startswith("---\nlicense: apache-2.0\n---\n")
+    assert "A policy." in card
+    assert f"[{PAGE}]({PAGE})" in card
+    assert "| gamma | 0.99 |" in card
+    assert "| start | aegean-ai/bc@v1 |" in card
+    assert "| history_fields | iteration, delivery |" in card
+    assert "| loss | 0.25 |" in card
+
+
+def test_model_card_tabulates_history_with_its_fields():
+    metrics = {"history": [[0, float("nan")], [10, 0.63281], [20, 5.5e-08]]}
+    card = hub.model_card("x", {"history_fields": ["iteration", "delivery"]}, metrics)
+    assert "| iteration | delivery |" in card
+    assert "| 0 | n/a |" in card
+    assert "| 10 | 0.633 |" in card
+    assert "| 20 | 5.5e-08 |" in card
+    assert "list of" not in card
+
+
+def test_model_card_history_fields_argument_names_columns():
+    metrics = {"history": [[95779, 0.72, 0.464]]}
+    card = hub.model_card("x", {}, metrics, history_fields=["samples", "chute", "random"])
+    assert "| samples | chute | random |" in card
+    assert "| 95779 | 0.72 | 0.464 |" in card
+
+
+def test_model_card_rounds_scalar_metrics():
+    card = hub.model_card("x", {}, {"loss": 1.2607122831808117, "seconds": 105.94694018363953})
+    assert "| loss | 1.26 |" in card and "| seconds | 106 |" in card
+
+
+def test_model_card_without_fields_summarizes_history():
+    card = hub.model_card("x", {}, {"history": [[1, 2, 3]] * 4})
+    assert "| history | list of 4 values |" in card
+
+
+def test_dataset_card_links_page_and_lists_config(fake_hub, monkeypatch):
+    import datasets
+
+    monkeypatch.setenv("AEGEAN_TRAIN", "1")
+
+    def build():
+        return datasets.Dataset.from_dict({"a": [1, 2]})
+
+    hub.load_or_build_dataset("aegean-ai/d", "v1", build, {"seed": 1}, card="Demos.", page=PAGE)
+    card = (fake_hub.store_dir / "aegean-ai__d" / "v1" / "README.md").read_text()
+    assert card.startswith("---\nlicense: cc-by-4.0\n---\n")
+    assert "Demos." in card and f"[{PAGE}]({PAGE})" in card
+    assert "| seed | 1 |" in card
+
+
+def test_refresh_card_rewrites_readme_without_a_new_tag(fake_hub, monkeypatch):
+    monkeypatch.setenv("AEGEAN_TRAIN", "1")
+    config = {"history_fields": ["iteration", "delivery"]}
+    metrics = {"history": [[1, 0.5]]}
+    hub.load_or_train_model("aegean-ai/r", "v1", Tiny, lambda: (Tiny(), metrics), config)
+    uploads = []
+    monkeypatch.setattr(
+        hub, "_upload_card", lambda repo_id, repo_type, text: uploads.append((repo_id, repo_type, text))
+    )
+    text = hub.refresh_card("aegean-ai/r", "v1", "model", "Refreshed.", page=PAGE)
+    assert uploads == [("aegean-ai/r", "model", text)]
+    assert "Refreshed." in text and "| 1 | 0.5 |" in text and PAGE in text
+    assert fake_hub.published == [("aegean-ai/r", "v1")]
+
+
+def test_refresh_card_for_dataset_uses_dataset_card(fake_hub, monkeypatch):
+    import datasets
+
+    monkeypatch.setenv("AEGEAN_TRAIN", "1")
+    hub.load_or_build_dataset("aegean-ai/d", "v1", lambda: datasets.Dataset.from_dict({"a": [1]}), {"seed": 1})
+    monkeypatch.setattr(hub, "_upload_card", lambda *a: None)
+    text = hub.refresh_card("aegean-ai/d", "v1", "dataset", "Demos.", page=PAGE)
+    assert "cc-by-4.0" in text and "| seed | 1 |" in text and "## Metrics" not in text
+
+
+def test_refresh_card_missing_tag_raises(fake_hub, monkeypatch):
+    monkeypatch.setattr(hub, "_upload_card", lambda *a: None)
+    with pytest.raises(RuntimeError):
+        hub.refresh_card("aegean-ai/none", "v1", "model", "x")
 
 
 def test_model_load_missing_trains_without_publishing(fake_hub, monkeypatch):

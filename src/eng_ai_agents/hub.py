@@ -5,6 +5,7 @@ from __future__ import annotations
 import contextlib
 import io
 import json
+import math
 import os
 import pathlib
 import shutil
@@ -491,6 +492,189 @@ def _numel(value) -> int:
     return int(size) if isinstance(size, int) else 0
 
 
+def _card_value(value) -> str:
+    """Format one metric for the model card table without dumping long contents.
+
+    Args:
+        value: A plain JSON value from the metrics dictionary.
+
+    Returns:
+        A list as "list of N values", a dictionary as "dict of N entries", and any
+        other value as a table cell (floats with three significant digits).
+    """
+    if isinstance(value, list):
+        return f"list of {len(value)} values"
+    if isinstance(value, dict):
+        return f"dict of {len(value)} entries"
+    return _cell(value)
+
+
+def _cell(value) -> str:
+    """Format one value for a card table cell.
+
+    Args:
+        value: A plain JSON value.
+
+    Returns:
+        "n/a" for NaN, a float with three significant digits, a list joined by
+        commas, and any other value as its string form.
+    """
+    if isinstance(value, float):
+        return "n/a" if math.isnan(value) else f"{value:.3g}"
+    if isinstance(value, list):
+        return ", ".join(_cell(v) for v in value)
+    return str(value)
+
+
+def _table(header: list[str], rows: list[list[str]]) -> str:
+    """Write a markdown table.
+
+    Args:
+        header: The column names.
+        rows: The cells of each row, already formatted as strings.
+
+    Returns:
+        The table as markdown lines joined by newlines.
+    """
+    lines = ["| " + " | ".join(header) + " |", "|" + "---|" * len(header)]
+    lines += ["| " + " | ".join(row) + " |" for row in rows]
+    return "\n".join(lines)
+
+
+def _card_head(license_id: str, text: str, page: str, config: dict) -> str:
+    """Write the part shared by model and dataset cards.
+
+    Args:
+        license_id: The license identifier for the card metadata.
+        text: The description written by the page.
+        page: The URL of the book page that trains and uses the artifact, or "".
+        config: The configuration stored beside the artifact.
+
+    Returns:
+        The metadata block, the description, the page link and the configuration table.
+    """
+    parts = [f"---\nlicense: {license_id}\n---", text]
+    if page:
+        parts.append(f"Book page: [{page}]({page})")
+    if config:
+        rows = [[key, _cell(value)] for key, value in sorted(config.items())]
+        parts.append("## Configuration\n\n" + _table(["key", "value"], rows))
+    return "\n\n".join(part for part in parts if part)
+
+
+def model_card(
+    text: str, config: dict, metrics: dict, *, page: str = "", history_fields: list[str] | None = None
+) -> str:
+    """Write the README of a model repository.
+
+    A metric named "history" whose rows all have one value per history field is
+    written as its own table. The field names come from history_fields, or else
+    from the "history_fields" entry of config. Other lists and dictionaries are
+    summarized by their length.
+
+    Args:
+        text: The description written by the page.
+        config: The configuration the model was trained with.
+        metrics: The metrics stored beside the model, as plain JSON values.
+        page: The URL of the book page that trains and uses the model, or "".
+        history_fields: Column names for the history rows, overriding config.
+
+    Returns:
+        The card as markdown.
+    """
+    fields = history_fields or config.get("history_fields")
+    history = metrics.get("history")
+    tabulate = bool(fields) and isinstance(history, list) and bool(history)
+    tabulate = tabulate and all(isinstance(row, list) and len(row) == len(fields) for row in history)
+    scalars = [[key, _card_value(value)] for key, value in metrics.items() if not (tabulate and key == "history")]
+    parts = [_card_head("apache-2.0", text, page, config)]
+    if metrics:
+        body = _table(["metric", "value"], scalars) if scalars else ""
+        if tabulate:
+            body += ("\n\n" if body else "") + "Training history:\n\n"
+            body += _table(list(fields), [[_cell(v) for v in row] for row in history])
+        parts.append("## Metrics\n\n" + body)
+    return "\n\n".join(parts) + "\n"
+
+
+def dataset_card(text: str, config: dict, *, page: str = "") -> str:
+    """Write the README of a dataset repository.
+
+    Args:
+        text: The description written by the page.
+        config: The configuration the dataset was built with.
+        page: The URL of the book page that builds and uses the dataset, or "".
+
+    Returns:
+        The card as markdown.
+    """
+    return _card_head("cc-by-4.0", text, page, config) + "\n"
+
+
+def _upload_card(repo_id: str, repo_type: str, text: str) -> None:
+    """Upload a README to the main branch of a Hub repository. Tags are not moved.
+
+    Args:
+        repo_id: The Hub repository id, such as "aegean-ai/name".
+        repo_type: Either "dataset" or "model".
+        text: The new README content.
+
+    Returns:
+        None.
+    """
+    from huggingface_hub import HfApi
+
+    HfApi().upload_file(
+        path_or_fileobj=text.encode(),
+        path_in_repo="README.md",
+        repo_id=repo_id,
+        repo_type=repo_type,
+        commit_message="Update the card",
+    )
+
+
+def refresh_card(
+    repo_id: str,
+    version: str,
+    repo_type: str,
+    text: str,
+    *,
+    page: str = "",
+    history_fields: list[str] | None = None,
+) -> str:
+    """Rewrite the card of a published artifact from its stored configuration and metrics.
+
+    The new README goes to the main branch. The tag keeps pointing at the
+    published revision, so the weights, data, configuration and metrics that
+    pages load do not change.
+
+    Args:
+        repo_id: The Hub repository id, such as "aegean-ai/name".
+        version: The tag whose configuration and metrics the card describes.
+        repo_type: Either "dataset" or "model".
+        text: The description written by the page.
+        page: The URL of the book page that uses the artifact, or "".
+        history_fields: Column names for a model's history rows, overriding config.
+
+    Returns:
+        The uploaded card.
+
+    Raises:
+        RuntimeError: If the tagged revision cannot be downloaded.
+    """
+    folder = _download(repo_id, version, repo_type)
+    if folder is None:
+        raise RuntimeError(f"{repo_id} {version} could not be downloaded.")
+    config = json.loads((folder / CONFIG_FILE).read_text())
+    if repo_type == "dataset":
+        card = dataset_card(text, config, page=page)
+    else:
+        metrics = json.loads((folder / "metrics.json").read_text())
+        card = model_card(text, config, metrics, page=page, history_fields=history_fields)
+    _upload_card(repo_id, repo_type, card)
+    return card
+
+
 def _metrics_or_keep(model: torch.nn.Module, metrics: dict) -> dict:
     """Normalize metrics, saving the model to a kept folder first if that fails.
 
@@ -520,6 +704,8 @@ def load_or_build_dataset(
     build: Callable[[], datasets.Dataset],
     config: dict,
     card: str = "",
+    *,
+    page: str = "",
 ) -> datasets.Dataset:
     """Load a published dataset, or build it and optionally publish it.
 
@@ -536,7 +722,8 @@ def load_or_build_dataset(
         version: The tag identifying the published dataset.
         build: Builds the dataset when it cannot be loaded.
         config: The configuration the dataset is built with, stored beside the data.
-        card: Text appended to the repository README.
+        card: The description at the top of the repository README.
+        page: The URL of the book page that builds and uses the dataset, linked from the README.
 
     Returns:
         The dataset.
@@ -572,7 +759,7 @@ def load_or_build_dataset(
         (root / "data").mkdir()
         _write_parquet(ds, root / "data")
         (root / CONFIG_FILE).write_text(json.dumps(_normalize(config), indent=2))
-        (root / "README.md").write_text(f"---\nlicense: cc-by-4.0\n---\n\n{card}\n")
+        (root / "README.md").write_text(dataset_card(card, _normalize(config), page=page))
 
     _save_and_publish(write, repo_id, version, "dataset")
     return ds
@@ -586,6 +773,8 @@ def load_or_train_model(
     config: dict,
     card: str = "",
     device: str | torch.device = "cpu",
+    *,
+    page: str = "",
 ) -> tuple[torch.nn.Module, dict]:
     """Load a published model, or train it and optionally publish it.
 
@@ -604,8 +793,9 @@ def load_or_train_model(
         train: Trains the model. Returns the model and a metrics dictionary whose
             values are JSON-serializable or numpy or torch scalars.
         config: The configuration the model is trained with, stored beside the weights.
-        card: Text added to the repository README, above the metrics table.
+        card: The description at the top of the repository README.
         device: The device the returned model is placed on.
+        page: The URL of the book page that trains and uses the model, linked from the README.
 
     Returns:
         The model in eval mode on device, and the metrics dictionary as plain JSON values.
@@ -638,16 +828,13 @@ def load_or_train_model(
         return read(folder)
     model, metrics = train()
     metrics = _metrics_or_keep(model, metrics)
-    rows = "\n".join(f"| {key} | {value} |" for key, value in metrics.items())
 
     def write(root: pathlib.Path) -> None:
         """Write the weights, the configuration, the metrics and the card into root."""
         model.save_pretrained(str(root))
         (root / CONFIG_FILE).write_text(json.dumps(_normalize(config), indent=2))
         (root / "metrics.json").write_text(json.dumps(metrics, indent=2))
-        (root / "README.md").write_text(
-            f"---\nlicense: apache-2.0\n---\n\n{card}\n\n| metric | value |\n|---|---|\n{rows}\n"
-        )
+        (root / "README.md").write_text(model_card(card, _normalize(config), metrics, page=page))
 
     _save_and_publish(write, repo_id, version, "model")
     return model.to(device).eval(), metrics
