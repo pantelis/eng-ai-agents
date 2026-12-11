@@ -39,13 +39,6 @@ notebooks:
   last_executed: 2026-02-12
   duration_seconds: 2.0
 - '---'
-- source: aiml-common/lectures/reinforcement-learning/value-based-algorithms/control/sarsa/gridworld/sarsa_gridworld.ipynb
-  notebook: reinforcement-learning/value-based-algorithms/control/sarsa/gridworld/sarsa_gridworld.ipynb
-  code_cells: 4
-  environment: torch.dev.gpu
-  description: SARSA on the windy gridworld of Sutton and Barto
-  last_executed: 2026-04-19
-  duration_seconds: 123.9
 - '---'
 - source: aiml-common/lectures/cnn/cnn-example-architectures/using_convnets_with_small_datasets.ipynb
   notebook: cnn/cnn-example-architectures/using_convnets_with_small_datasets.ipynb
@@ -440,11 +433,6 @@ notebooks:
   code_cells: 13
   environment: torch.dev.gpu
   description: 
-- source: aiml-common/lectures/reinforcement-learning/value-based-algorithms/control/q-learning/sarsa-vs-q-learning/sarsa_vs_q_learning.ipynb
-  notebook: reinforcement-learning/value-based-algorithms/control/q-learning/sarsa-vs-q-learning/sarsa_vs_q_learning.ipynb
-  code_cells: 5
-  environment: torch.dev.gpu
-  description: SARSA, Expected SARSA and Q-learning on the cliff, and maximization bias
 - source: aiml-common/lectures/ml-math/probability/gaussians/gaussians.ipynb
   notebook: ml-math/probability/gaussians/gaussians.ipynb
   code_cells: 3
@@ -1254,3 +1242,28 @@ notebooks:
   code_cells: 11
   environment: torch.dev.gpu
   description: BC and DAgger on CarRacing-v3 with a PPO expert
+- source: aiml-common/lectures/reinforcement-learning/value-based-algorithms/prediction/monte-carlo/index.ipynb
+  notebook: reinforcement-learning/value-based-algorithms/prediction/monte-carlo/index.ipynb
+  code_cells: 14
+  environment: torch.dev.gpu
+  description: Monte Carlo prediction of state values on the 4x3 gridworld
+- source: aiml-common/lectures/reinforcement-learning/value-based-algorithms/prediction/temporal-difference/index.ipynb
+  notebook: reinforcement-learning/value-based-algorithms/prediction/temporal-difference/index.ipynb
+  code_cells: 12
+  environment: torch.dev.gpu
+  description: Temporal-difference prediction with TD(0) on the 4x3 gridworld
+- source: aiml-common/lectures/reinforcement-learning/value-based-algorithms/control/greedy-monte-carlo/index.ipynb
+  notebook: reinforcement-learning/value-based-algorithms/control/greedy-monte-carlo/index.ipynb
+  code_cells: 13
+  environment: torch.dev.gpu
+  description: Monte Carlo control with epsilon-greedy policies and exploring starts on the 4x3 gridworld
+- source: aiml-common/lectures/reinforcement-learning/value-based-algorithms/control/sarsa/index.ipynb
+  notebook: reinforcement-learning/value-based-algorithms/control/sarsa/index.ipynb
+  code_cells: 13
+  environment: torch.dev.gpu
+  description: SARSA on the 4x3 gridworld and on the windy gridworld
+- source: aiml-common/lectures/reinforcement-learning/value-based-algorithms/control/q-learning/index.ipynb
+  notebook: reinforcement-learning/value-based-algorithms/control/q-learning/index.ipynb
+  code_cells: 15
+  environment: torch.dev.gpu
+  description: Q-learning on the 4x3 gridworld, cliff walking and maximization bias
