@@ -1037,7 +1037,7 @@ notebooks:
   notebook: nlp/nmt/nmt-metrics/index.ipynb
   code_cells: 8
   environment: torch.dev.gpu
-  description: 'The BLEU score for machine translation.'
+  description: Build the BLEU score from clipped n-gram precision and the brevity penalty
 - '---'
 - source: aiml-common/lectures/rnn/time-series-forecasting/index.ipynb
   notebook: rnn/time-series-forecasting/index.ipynb
