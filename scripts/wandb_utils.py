@@ -104,11 +104,17 @@ def log_notebook_result(
     run.summary["plotly_count"] = counts.get("plotly", 0)
     run.summary["html_table_count"] = counts.get("html_table", 0)
 
-    # Upload PNG images
+    run.summary["svg_count"] = counts.get("svg", 0)
+
+    # Upload images. wandb.Image does not read SVG, so an SVG is logged as
+    # HTML, and only when no PNG of the same figure exists.
     images_dir = output_dir / "images"
     if images_dir.exists():
         for png in sorted(images_dir.glob("*.png")):
             run.log({png.stem: wandb.Image(str(png))})
+        for svg in sorted(images_dir.glob("*.svg")):
+            if not svg.with_suffix(".png").exists():
+                run.log({svg.stem: wandb.Html(svg.read_text())})
 
     # Upload Plotly HTML files as artifacts
     html_files = list(images_dir.glob("*.html")) if images_dir.exists() else []

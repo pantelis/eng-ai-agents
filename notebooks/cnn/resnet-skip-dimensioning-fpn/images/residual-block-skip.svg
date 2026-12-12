@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 220"
+     font-family="'IBM Plex Mono', ui-monospace, monospace">
+  <defs>
+    <marker id="rb-arr" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+      <path d="M0,0 L9,3.5 L0,7 z" fill="#546e7a"/>
+    </marker>
+  </defs>
+  <rect width="1160" height="220" fill="#0b0f17" rx="10"/>
+  <rect x="24" y="46" width="124" height="48" rx="6" fill="#1a1f2b" stroke="#3d4a6a"/>
+  <text x="86" y="66" font-size="12" fill="#cdd6e4" text-anchor="middle">x</text>
+  <text x="86" y="82" font-size="9" fill="#8b95a8" text-anchor="middle">[B, Cᵢₙ, H, W]</text>
+  <rect x="174" y="46" width="124" height="48" rx="6" fill="#1a1f2b" stroke="#6dd4a0" stroke-width="1.5"/>
+  <text x="236" y="66" font-size="11" fill="#cdd6e4" text-anchor="middle">Conv 3×3</text>
+  <text x="236" y="82" font-size="9" fill="#8b95a8" text-anchor="middle">stride s</text>
+  <rect x="324" y="46" width="124" height="48" rx="6" fill="#1a1f2b" stroke="#3d4a6a"/>
+  <text x="386" y="74" font-size="11" fill="#cdd6e4" text-anchor="middle">BN + ReLU</text>
+  <rect x="474" y="46" width="124" height="48" rx="6" fill="#1a1f2b" stroke="#6dd4a0" stroke-width="1.5"/>
+  <text x="536" y="66" font-size="11" fill="#cdd6e4" text-anchor="middle">Conv 3×3</text>
+  <text x="536" y="82" font-size="9" fill="#8b95a8" text-anchor="middle">stride 1</text>
+  <rect x="624" y="46" width="100" height="48" rx="6" fill="#1a1f2b" stroke="#3d4a6a"/>
+  <text x="674" y="74" font-size="11" fill="#cdd6e4" text-anchor="middle">BN</text>
+  <circle cx="770" cy="70" r="20" fill="#1a1f2b" stroke="#5ea9f7" stroke-width="1.5"/>
+  <text x="770" y="75" font-size="15" fill="#cdd6e4" text-anchor="middle">⊕</text>
+  <rect x="824" y="46" width="90" height="48" rx="6" fill="#1a1f2b" stroke="#3d4a6a"/>
+  <text x="869" y="74" font-size="11" fill="#cdd6e4" text-anchor="middle">ReLU</text>
+  <rect x="940" y="46" width="190" height="48" rx="6" fill="#1a1f2b" stroke="#3d4a6a"/>
+  <text x="1035" y="66" font-size="12" fill="#cdd6e4" text-anchor="middle">y</text>
+  <text x="1035" y="82" font-size="9" fill="#8b95a8" text-anchor="middle">[B, Cₒᵤₜ, H/s, W/s]</text>
+  <rect x="474" y="150" width="124" height="46" rx="6" fill="#1a1f2b" stroke="#3d4a6a"/>
+  <text x="536" y="178" font-size="11" fill="#cdd6e4" text-anchor="middle">Identity</text>
+  <rect x="624" y="150" width="170" height="46" rx="6" fill="#1a1f2b" stroke="#6dd4a0" stroke-width="1.5"/>
+  <text x="709" y="170" font-size="11" fill="#cdd6e4" text-anchor="middle">1×1 Conv, stride s</text>
+  <text x="709" y="186" font-size="9" fill="#8b95a8" text-anchor="middle">Option B</text>
+  <line x1="148" y1="70" x2="170" y2="70" stroke="#546e7a" stroke-width="1.5" marker-end="url(#rb-arr)"/>
+  <line x1="298" y1="70" x2="320" y2="70" stroke="#546e7a" stroke-width="1.5" marker-end="url(#rb-arr)"/>
+  <line x1="448" y1="70" x2="470" y2="70" stroke="#546e7a" stroke-width="1.5" marker-end="url(#rb-arr)"/>
+  <line x1="598" y1="70" x2="620" y2="70" stroke="#546e7a" stroke-width="1.5" marker-end="url(#rb-arr)"/>
+  <line x1="724" y1="70" x2="746" y2="70" stroke="#546e7a" stroke-width="1.5" marker-end="url(#rb-arr)"/>
+  <line x1="790" y1="70" x2="820" y2="70" stroke="#546e7a" stroke-width="1.5" marker-end="url(#rb-arr)"/>
+  <line x1="914" y1="70" x2="936" y2="70" stroke="#546e7a" stroke-width="1.5" marker-end="url(#rb-arr)"/>
+  <line x1="86" y1="94" x2="520" y2="150" stroke="#546e7a" stroke-width="1.5" marker-end="url(#rb-arr)"/>
+  <line x1="100" y1="94" x2="690" y2="150" stroke="#546e7a" stroke-width="1.5" marker-end="url(#rb-arr)"/>
+  <line x1="552" y1="150" x2="758" y2="92" stroke="#546e7a" stroke-width="1.5" marker-end="url(#rb-arr)"/>
+  <line x1="715" y1="150" x2="776" y2="92" stroke="#546e7a" stroke-width="1.5" marker-end="url(#rb-arr)"/>
+  <rect x="250" y="110" width="118" height="15" fill="#0b0f17"/>
+  <text x="309" y="122" font-size="10" fill="#8b95a8" text-anchor="middle">Cᵢₙ=Cₒᵤₜ, s=1</text>
+  <rect x="392" y="128" width="34" height="15" fill="#0b0f17"/>
+  <text x="409" y="140" font-size="10" fill="#8b95a8" text-anchor="middle">else</text>
+</svg>

@@ -35,6 +35,11 @@ def _save_png(data: str, path: Path) -> None:
     path.write_bytes(image_bytes)
 
 
+def _save_svg(data: str | list[str], path: Path) -> None:
+    """Write an SVG output, which notebooks store as text, to path."""
+    path.write_text("".join(data) if isinstance(data, list) else data)
+
+
 def _save_plotly_html(data: dict, path: Path) -> None:
     """Write a self-contained Plotly HTML file from plotly JSON data."""
     plotly_json = json.dumps(data)
@@ -73,7 +78,7 @@ def extract_artifacts(executed_nb_path: Path, output_dir: Path) -> dict:
     with open(executed_nb_path) as f:
         nb = json.load(f)
 
-    counts = {"png": 0, "plotly": 0, "html_table": 0}
+    counts = {"png": 0, "svg": 0, "plotly": 0, "html_table": 0}
 
     for cell_idx, cell in enumerate(nb.get("cells", [])):
         if cell.get("cell_type") != "code":
@@ -89,16 +94,20 @@ def extract_artifacts(executed_nb_path: Path, output_dir: Path) -> dict:
         for output in cell.get("outputs", []):
             out_data = output.get("data", {})
 
-            # Extract PNG images
-            if "image/png" in out_data:
+            # Extract static images. One output can carry both a PNG and an
+            # SVG of the same figure; both are saved under one name.
+            if "image/png" in out_data or "image/svg+xml" in out_data:
                 plot_idx += 1
                 if title and plot_idx == 1:
                     name = f"cell_{cell_idx}_{title}"
                 else:
                     name = f"cell_{cell_idx}_plot_{plot_idx}"
-                png_path = images_dir / f"{name}.png"
-                _save_png(out_data["image/png"], png_path)
-                counts["png"] += 1
+                if "image/png" in out_data:
+                    _save_png(out_data["image/png"], images_dir / f"{name}.png")
+                    counts["png"] += 1
+                if "image/svg+xml" in out_data:
+                    _save_svg(out_data["image/svg+xml"], images_dir / f"{name}.svg")
+                    counts["svg"] += 1
 
             # Extract Plotly interactive charts
             if "application/vnd.plotly.v1+json" in out_data:
@@ -145,7 +154,7 @@ def main() -> None:
 
     total = sum(counts.values())
     if total > 0:
-        print(f"  Extracted {counts['png']} PNG image(s), {counts['plotly']} Plotly chart(s), {counts['html_table']} HTML table(s)")
+        print(f"  Extracted {counts['png']} PNG image(s), {counts['svg']} SVG image(s), {counts['plotly']} Plotly chart(s), {counts['html_table']} HTML table(s)")
     else:
         print("  No artifacts found in notebook outputs")
 

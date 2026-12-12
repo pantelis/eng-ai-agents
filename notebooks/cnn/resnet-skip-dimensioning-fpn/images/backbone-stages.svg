@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1290 170"
+     font-family="'IBM Plex Mono', ui-monospace, monospace">
+  <defs>
+    <marker id="bb-arr" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+      <path d="M0,0 L9,3.5 L0,7 z" fill="#546e7a"/>
+    </marker>
+  </defs>
+  <rect width="1290" height="170" fill="#0b0f17" rx="10"/>
+  <rect x="24" y="52" width="160" height="66" rx="6" fill="#1a1f2b" stroke="#3d4a6a"/>
+  <text x="104" y="80" font-size="12" fill="#cdd6e4" text-anchor="middle">Image</text>
+  <text x="104" y="98" font-size="10" fill="#8b95a8" text-anchor="middle">3×224×224</text>
+  <rect x="224" y="52" width="160" height="66" rx="6" fill="#1a1f2b" stroke="#3d4a6a"/>
+  <text x="304" y="76" font-size="12" fill="#cdd6e4" text-anchor="middle">Stem</text>
+  <text x="304" y="92" font-size="9" fill="#8b95a8" text-anchor="middle">Conv7 s2 + MaxPool s2</text>
+  <text x="304" y="106" font-size="9" fill="#8b95a8" text-anchor="middle">64×56×56</text>
+  <rect x="424" y="52" width="160" height="66" rx="6" fill="#1a1f2b" stroke="#6dd4a0" stroke-width="1.5"/>
+  <text x="504" y="76" font-size="12" fill="#cdd6e4" text-anchor="middle">Stage 1</text>
+  <text x="504" y="92" font-size="9" fill="#8b95a8" text-anchor="middle">64×56×56</text>
+  <text x="504" y="106" font-size="9" fill="#6dd4a0" text-anchor="middle">→ C2 stride 4</text>
+  <rect x="624" y="52" width="160" height="66" rx="6" fill="#1a1f2b" stroke="#6dd4a0" stroke-width="1.5"/>
+  <text x="704" y="76" font-size="12" fill="#cdd6e4" text-anchor="middle">Stage 2</text>
+  <text x="704" y="92" font-size="9" fill="#8b95a8" text-anchor="middle">128×28×28</text>
+  <text x="704" y="106" font-size="9" fill="#6dd4a0" text-anchor="middle">→ C3 stride 8</text>
+  <rect x="824" y="52" width="160" height="66" rx="6" fill="#1a1f2b" stroke="#6dd4a0" stroke-width="1.5"/>
+  <text x="904" y="76" font-size="12" fill="#cdd6e4" text-anchor="middle">Stage 3</text>
+  <text x="904" y="92" font-size="9" fill="#8b95a8" text-anchor="middle">256×14×14</text>
+  <text x="904" y="106" font-size="9" fill="#6dd4a0" text-anchor="middle">→ C4 stride 16</text>
+  <rect x="1024" y="52" width="160" height="66" rx="6" fill="#1a1f2b" stroke="#6dd4a0" stroke-width="1.5"/>
+  <text x="1104" y="76" font-size="12" fill="#cdd6e4" text-anchor="middle">Stage 4</text>
+  <text x="1104" y="92" font-size="9" fill="#8b95a8" text-anchor="middle">512×7×7</text>
+  <text x="1104" y="106" font-size="9" fill="#6dd4a0" text-anchor="middle">→ C5 stride 32</text>
+  <line x1="184" y1="85" x2="222" y2="85" stroke="#546e7a" stroke-width="1.5" marker-end="url(#bb-arr)"/>
+  <line x1="384" y1="85" x2="422" y2="85" stroke="#546e7a" stroke-width="1.5" marker-end="url(#bb-arr)"/>
+  <line x1="584" y1="85" x2="622" y2="85" stroke="#546e7a" stroke-width="1.5" marker-end="url(#bb-arr)"/>
+  <line x1="784" y1="85" x2="822" y2="85" stroke="#546e7a" stroke-width="1.5" marker-end="url(#bb-arr)"/>
+  <line x1="984" y1="85" x2="1022" y2="85" stroke="#546e7a" stroke-width="1.5" marker-end="url(#bb-arr)"/>
+  <rect x="586" y="36" width="60" height="15" fill="#0b0f17"/>
+  <text x="616" y="48" font-size="9" fill="#8b95a8" text-anchor="middle">stride 2</text>
+  <rect x="786" y="36" width="60" height="15" fill="#0b0f17"/>
+  <text x="816" y="48" font-size="9" fill="#8b95a8" text-anchor="middle">stride 2</text>
+  <rect x="986" y="36" width="60" height="15" fill="#0b0f17"/>
+  <text x="1016" y="48" font-size="9" fill="#8b95a8" text-anchor="middle">stride 2</text>
+</svg>
