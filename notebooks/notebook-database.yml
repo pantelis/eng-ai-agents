@@ -80,19 +80,19 @@ notebooks:
   notebook: dim-reduction/low-rank-gaussians/index.ipynb
   code_cells: 2
   environment: torch.dev.gpu
-  description: 'Covariance geometry, low-rank structure and the idea behind LoRA.'
+  description: 'Low-rank covariance geometry and a NumPy LoRA layer'
 - '---'
 - source: aiml-common/lectures/dim-reduction/pca/3d-pca/index.ipynb
   notebook: dim-reduction/pca/3d-pca/index.ipynb
   code_cells: 10
   environment: torch.dev.gpu
-  description: 'PCA of three-dimensional Gaussian data, computed with the SVD.'
+  description: 'PCA of three-dimensional Gaussian data computed with the SVD'
 - '---'
 - source: aiml-common/lectures/dim-reduction/pca/pca-workshop/index.ipynb
   notebook: dim-reduction/pca/pca-workshop/index.ipynb
   code_cells: 15
   environment: torch.dev.gpu
-  description: 'PCA for visualization, noise filtering and eigenfaces.'
+  description: 'PCA for visualization, noise filtering and eigenfaces'
 - '---'
 - source: aiml-common/projects/cv/sports-analytics/basketball/basketball_ai_how_to_detect_track_and_identify_basketball_players.ipynb
   notebook: projects/cv/sports-analytics/basketball/basketball_ai_how_to_detect_track_and_identify_basketball_players.ipynb
@@ -285,12 +285,12 @@ notebooks:
     factor
   last_executed: 2026-04-01
   duration_seconds: 2.3
-- source: aiml-common/lectures/imitation-learning/behavioral-cloning/behavioral-cloning.ipynb
+- source: aiml-common/lectures/imitation-learning/behavioral-cloning/index.ipynb
   notebook: imitation-learning/behavioral-cloning/behavioral-cloning.ipynb
   code_cells: 12
   environment: torch.dev.gpu
   description: "BC with CarRacing-v3 \u2014 PPO training metrics callback and plots"
-- source: aiml-common/lectures/vlm/clip/zero-shot/clip_zero_shot.ipynb
+- source: aiml-common/lectures/vlm/clip/zero-shot/index.ipynb
   notebook: vlm/clip/zero-shot/clip_zero_shot.ipynb
   code_cells: 7
   environment: torch.dev.gpu
@@ -556,7 +556,7 @@ notebooks:
   notebook: optimization/whitening/index.ipynb
   code_cells: 6
   environment: torch.dev.gpu
-  description: 'Decorrelation and whitening of input data.'
+  description: 'Mean subtraction, decorrelation and whitening of synthetic data'
 - source: aiml-common/lectures/sensor-models/cameras/pinhole-model.ipynb
   notebook: sensor-models/cameras/pinhole-model.ipynb
   code_cells: 0
@@ -979,7 +979,7 @@ notebooks:
   notebook: vlm/llava/vlm-llava-tutorial.ipynb
   code_cells: 5
   environment: torch.dev.gpu
-  description: 'The architecture and training of the LLaVA models.'
+  description: 'LLaVA family architecture, training, and inference'
 - source: aiml-common/lectures/nlp/transformers/cross-attention-position-encoding/index.ipynb
   notebook: nlp/transformers/cross-attention-position-encoding/index.ipynb
   code_cells: 8
@@ -1231,7 +1231,7 @@ notebooks:
   notebook: dnn/backprop-intro/index.ipynb
   code_cells: 3
   environment: torch.dev.gpu
-  description: 'Backpropagation on a computational graph.'
+  description: 'Backpropagation on a scalar computational graph checked against autograd'
 - source: aiml-common/lectures/vla/minivla/index.ipynb
   notebook: vla/minivla/index.ipynb
   code_cells: 11
