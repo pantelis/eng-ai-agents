@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 270" width="940" height="270" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#374151"/></marker></defs>
+<rect x="1" y="1" width="938" height="268" rx="18" fill="#ffffff" stroke="#d1d5db"/>
+<rect x="22" y="106" width="90" height="69" rx="5" fill="#ffffff" stroke="#374151" stroke-width="1"/>
+<circle cx="35.5" cy="119.5" r="8" fill="#3d556e"/>
+<circle cx="56.5" cy="119.5" r="8" fill="#3d556e"/>
+<circle cx="77.5" cy="119.5" r="8" fill="#3d556e"/>
+<circle cx="98.5" cy="119.5" r="8" fill="#3d556e"/>
+<circle cx="35.5" cy="140.5" r="8" fill="#3d556e"/>
+<circle cx="56.5" cy="140.5" r="8" fill="#3d556e"/>
+<circle cx="77.5" cy="140.5" r="8" fill="#3d556e"/>
+<circle cx="98.5" cy="140.5" r="8" fill="#3d556e"/>
+<circle cx="35.5" cy="161.5" r="8" fill="#3d556e"/>
+<circle cx="56.5" cy="161.5" r="8" fill="#3d556e"/>
+<circle cx="77.5" cy="161.5" r="8" fill="#3d556e"/>
+<circle cx="98.5" cy="161.5" r="8" fill="#3d556e"/>
+<text x="67.0" y="94" font-size="18" text-anchor="middle" font-weight="normal" fill="#1f2937"><tspan font-style="italic">X</tspan></text>
+<text x="67.0" y="196" font-size="14" text-anchor="middle" font-weight="normal" fill="#6b7280"><tspan font-style="italic">T</tspan> × <tspan font-style="italic">d</tspan></text>
+<circle cx="134" cy="140" r="12" fill="#ffffff" stroke="#374151" stroke-width="1.5"/>
+<text x="134" y="145" font-size="17" text-anchor="middle" font-weight="normal" fill="#1f2937">×</text>
+<rect x="156" y="95" width="69" height="90" rx="5" fill="#ffffff" stroke="#374151" stroke-width="1"/>
+<circle cx="169.5" cy="108.5" r="8" fill="#3d556e"/>
+<circle cx="190.5" cy="108.5" r="8" fill="#3d556e"/>
+<circle cx="211.5" cy="108.5" r="8" fill="#3d556e"/>
+<circle cx="169.5" cy="129.5" r="8" fill="#3d556e"/>
+<circle cx="190.5" cy="129.5" r="8" fill="#3d556e"/>
+<circle cx="211.5" cy="129.5" r="8" fill="#3d556e"/>
+<circle cx="169.5" cy="150.5" r="8" fill="#3d556e"/>
+<circle cx="190.5" cy="150.5" r="8" fill="#3d556e"/>
+<circle cx="211.5" cy="150.5" r="8" fill="#3d556e"/>
+<circle cx="169.5" cy="171.5" r="8" fill="#3d556e"/>
+<circle cx="190.5" cy="171.5" r="8" fill="#3d556e"/>
+<circle cx="211.5" cy="171.5" r="8" fill="#3d556e"/>
+<text x="190.5" y="83" font-size="18" text-anchor="middle" font-weight="normal" fill="#1f2937"><tspan font-style="italic">X</tspan><tspan font-size="12.6" dy="-7.2" font-style="italic">T</tspan><tspan font-size="18" dy="7.2">​</tspan></text>
+<text x="190.5" y="207" font-size="14" text-anchor="middle" font-weight="normal" fill="#6b7280"><tspan font-style="italic">d</tspan> × <tspan font-style="italic">T</tspan></text>
+<path d="M 233 140 L 263 140" fill="none" stroke="#374151" stroke-width="1.6" marker-end="url(#head)"/>
+<rect x="269" y="83" width="114" height="114" fill="#e8f4f8" stroke="#374151" stroke-width="1"/>
+<line x1="307" y1="83" x2="307" y2="197" stroke="#374151" stroke-width="0.6"/>
+<line x1="269" y1="121" x2="383" y2="121" stroke="#374151" stroke-width="0.6"/>
+<line x1="345" y1="83" x2="345" y2="197" stroke="#374151" stroke-width="0.6"/>
+<line x1="269" y1="159" x2="383" y2="159" stroke="#374151" stroke-width="0.6"/>
+<text x="288.0" y="107.0" font-size="15" text-anchor="middle" font-weight="normal" fill="#1f2937"><tspan font-style="italic">s</tspan><tspan font-size="10.5" dy="4.5" font-style="italic">11</tspan><tspan font-size="15" dy="-4.5">​</tspan></text>
+<text x="326.0" y="107.0" font-size="15" text-anchor="middle" font-weight="normal" fill="#1f2937"><tspan font-style="italic">s</tspan><tspan font-size="10.5" dy="4.5" font-style="italic">12</tspan><tspan font-size="15" dy="-4.5">​</tspan></text>
+<text x="364.0" y="107.0" font-size="15" text-anchor="middle" font-weight="normal" fill="#1f2937"><tspan font-style="italic">s</tspan><tspan font-size="10.5" dy="4.5" font-style="italic">13</tspan><tspan font-size="15" dy="-4.5">​</tspan></text>
+<text x="288.0" y="145.0" font-size="15" text-anchor="middle" font-weight="normal" fill="#1f2937"><tspan font-style="italic">s</tspan><tspan font-size="10.5" dy="4.5" font-style="italic">21</tspan><tspan font-size="15" dy="-4.5">​</tspan></text>
+<text x="326.0" y="145.0" font-size="15" text-anchor="middle" font-weight="normal" fill="#1f2937"><tspan font-style="italic">s</tspan><tspan font-size="10.5" dy="4.5" font-style="italic">22</tspan><tspan font-size="15" dy="-4.5">​</tspan></text>
+<text x="364.0" y="145.0" font-size="15" text-anchor="middle" font-weight="normal" fill="#1f2937"><tspan font-style="italic">s</tspan><tspan font-size="10.5" dy="4.5" font-style="italic">23</tspan><tspan font-size="15" dy="-4.5">​</tspan></text>
+<text x="288.0" y="183.0" font-size="15" text-anchor="middle" font-weight="normal" fill="#1f2937"><tspan font-style="italic">s</tspan><tspan font-size="10.5" dy="4.5" font-style="italic">31</tspan><tspan font-size="15" dy="-4.5">​</tspan></text>
+<text x="326.0" y="183.0" font-size="15" text-anchor="middle" font-weight="normal" fill="#1f2937"><tspan font-style="italic">s</tspan><tspan font-size="10.5" dy="4.5" font-style="italic">32</tspan><tspan font-size="15" dy="-4.5">​</tspan></text>
+<text x="364.0" y="183.0" font-size="15" text-anchor="middle" font-weight="normal" fill="#1f2937"><tspan font-style="italic">s</tspan><tspan font-size="10.5" dy="4.5" font-style="italic">33</tspan><tspan font-size="15" dy="-4.5">​</tspan></text>
+<text x="326.0" y="71" font-size="18" text-anchor="middle" font-weight="normal" fill="#1f2937">scores <tspan font-style="italic">S</tspan></text>
+<text x="326.0" y="219" font-size="14" text-anchor="middle" font-weight="normal" fill="#6b7280"><tspan font-style="italic">T</tspan> × <tspan font-style="italic">T</tspan></text>
+<path d="M 391 140 L 417 140" fill="none" stroke="#374151" stroke-width="1.6" marker-end="url(#head)"/>
+<rect x="421" y="100" width="84" height="80" rx="6" fill="#f3f4f6" stroke="#374151" stroke-width="1.2"/>
+<text x="463" y="136" font-size="15" text-anchor="middle" font-weight="normal" fill="#1f2937">softmax</text>
+<text x="463" y="156" font-size="12" text-anchor="middle" font-weight="normal" fill="#6b7280">each row</text>
+<path d="M 509 140 L 535 140" fill="none" stroke="#374151" stroke-width="1.6" marker-end="url(#head)"/>
+<rect x="539" y="83" width="114" height="114" fill="#fde7d9" stroke="#374151" stroke-width="1"/>
+<line x1="577" y1="83" x2="577" y2="197" stroke="#374151" stroke-width="0.6"/>
+<line x1="539" y1="121" x2="653" y2="121" stroke="#374151" stroke-width="0.6"/>
+<line x1="615" y1="83" x2="615" y2="197" stroke="#374151" stroke-width="0.6"/>
+<line x1="539" y1="159" x2="653" y2="159" stroke="#374151" stroke-width="0.6"/>
+<text x="558.0" y="107.0" font-size="15" text-anchor="middle" font-weight="normal" fill="#1f2937"><tspan font-style="italic">α</tspan><tspan font-size="10.5" dy="4.5" font-style="italic">11</tspan><tspan font-size="15" dy="-4.5">​</tspan></text>
+<text x="596.0" y="107.0" font-size="15" text-anchor="middle" font-weight="normal" fill="#1f2937"><tspan font-style="italic">α</tspan><tspan font-size="10.5" dy="4.5" font-style="italic">12</tspan><tspan font-size="15" dy="-4.5">​</tspan></text>
+<text x="634.0" y="107.0" font-size="15" text-anchor="middle" font-weight="normal" fill="#1f2937"><tspan font-style="italic">α</tspan><tspan font-size="10.5" dy="4.5" font-style="italic">13</tspan><tspan font-size="15" dy="-4.5">​</tspan></text>
+<text x="558.0" y="145.0" font-size="15" text-anchor="middle" font-weight="normal" fill="#1f2937"><tspan font-style="italic">α</tspan><tspan font-size="10.5" dy="4.5" font-style="italic">21</tspan><tspan font-size="15" dy="-4.5">​</tspan></text>
+<text x="596.0" y="145.0" font-size="15" text-anchor="middle" font-weight="normal" fill="#1f2937"><tspan font-style="italic">α</tspan><tspan font-size="10.5" dy="4.5" font-style="italic">22</tspan><tspan font-size="15" dy="-4.5">​</tspan></text>
+<text x="634.0" y="145.0" font-size="15" text-anchor="middle" font-weight="normal" fill="#1f2937"><tspan font-style="italic">α</tspan><tspan font-size="10.5" dy="4.5" font-style="italic">23</tspan><tspan font-size="15" dy="-4.5">​</tspan></text>
+<text x="558.0" y="183.0" font-size="15" text-anchor="middle" font-weight="normal" fill="#1f2937"><tspan font-style="italic">α</tspan><tspan font-size="10.5" dy="4.5" font-style="italic">31</tspan><tspan font-size="15" dy="-4.5">​</tspan></text>
+<text x="596.0" y="183.0" font-size="15" text-anchor="middle" font-weight="normal" fill="#1f2937"><tspan font-style="italic">α</tspan><tspan font-size="10.5" dy="4.5" font-style="italic">32</tspan><tspan font-size="15" dy="-4.5">​</tspan></text>
+<text x="634.0" y="183.0" font-size="15" text-anchor="middle" font-weight="normal" fill="#1f2937"><tspan font-style="italic">α</tspan><tspan font-size="10.5" dy="4.5" font-style="italic">33</tspan><tspan font-size="15" dy="-4.5">​</tspan></text>
+<text x="596.0" y="71" font-size="18" text-anchor="middle" font-weight="normal" fill="#1f2937">weights <tspan font-style="italic">A</tspan></text>
+<text x="596.0" y="219" font-size="14" text-anchor="middle" font-weight="normal" fill="#6b7280"><tspan font-style="italic">T</tspan> × <tspan font-style="italic">T</tspan></text>
+<circle cx="675" cy="140" r="12" fill="#ffffff" stroke="#374151" stroke-width="1.5"/>
+<text x="675" y="145" font-size="17" text-anchor="middle" font-weight="normal" fill="#1f2937">×</text>
+<rect x="697" y="106" width="90" height="69" rx="5" fill="#ffffff" stroke="#374151" stroke-width="1"/>
+<circle cx="710.5" cy="119.5" r="8" fill="#3d556e"/>
+<circle cx="731.5" cy="119.5" r="8" fill="#3d556e"/>
+<circle cx="752.5" cy="119.5" r="8" fill="#3d556e"/>
+<circle cx="773.5" cy="119.5" r="8" fill="#3d556e"/>
+<circle cx="710.5" cy="140.5" r="8" fill="#3d556e"/>
+<circle cx="731.5" cy="140.5" r="8" fill="#3d556e"/>
+<circle cx="752.5" cy="140.5" r="8" fill="#3d556e"/>
+<circle cx="773.5" cy="140.5" r="8" fill="#3d556e"/>
+<circle cx="710.5" cy="161.5" r="8" fill="#3d556e"/>
+<circle cx="731.5" cy="161.5" r="8" fill="#3d556e"/>
+<circle cx="752.5" cy="161.5" r="8" fill="#3d556e"/>
+<circle cx="773.5" cy="161.5" r="8" fill="#3d556e"/>
+<text x="742.0" y="94" font-size="18" text-anchor="middle" font-weight="normal" fill="#1f2937"><tspan font-style="italic">X</tspan></text>
+<text x="742.0" y="196" font-size="14" text-anchor="middle" font-weight="normal" fill="#6b7280"><tspan font-style="italic">T</tspan> × <tspan font-style="italic">d</tspan></text>
+<path d="M 795 140 L 821 140" fill="none" stroke="#374151" stroke-width="1.6" marker-end="url(#head)"/>
+<rect x="825" y="106" width="90" height="69" rx="5" fill="#ffffff" stroke="#374151" stroke-width="1"/>
+<circle cx="838.5" cy="119.5" r="8" fill="#e3b505"/>
+<circle cx="859.5" cy="119.5" r="8" fill="#e3b505"/>
+<circle cx="880.5" cy="119.5" r="8" fill="#e3b505"/>
+<circle cx="901.5" cy="119.5" r="8" fill="#e3b505"/>
+<circle cx="838.5" cy="140.5" r="8" fill="#2bb3c0"/>
+<circle cx="859.5" cy="140.5" r="8" fill="#2bb3c0"/>
+<circle cx="880.5" cy="140.5" r="8" fill="#2bb3c0"/>
+<circle cx="901.5" cy="140.5" r="8" fill="#2bb3c0"/>
+<circle cx="838.5" cy="161.5" r="8" fill="#7cb342"/>
+<circle cx="859.5" cy="161.5" r="8" fill="#7cb342"/>
+<circle cx="880.5" cy="161.5" r="8" fill="#7cb342"/>
+<circle cx="901.5" cy="161.5" r="8" fill="#7cb342"/>
+<text x="870.0" y="94" font-size="18" text-anchor="middle" font-weight="normal" fill="#1f2937"><tspan font-style="italic">X̂</tspan></text>
+<text x="870.0" y="196" font-size="14" text-anchor="middle" font-weight="normal" fill="#6b7280"><tspan font-style="italic">T</tspan> × <tspan font-style="italic">d</tspan></text>
+<text x="470.0" y="248" font-size="14" text-anchor="middle" font-weight="normal" fill="#6b7280">Each row of <tspan font-style="italic">X̂</tspan> is a weighted average of all the rows of <tspan font-style="italic">X</tspan>, with the weights in the same row of <tspan font-style="italic">A</tspan>.</text>
+</svg>

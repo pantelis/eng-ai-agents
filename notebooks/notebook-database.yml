@@ -1,7 +1,7 @@
 notebooks:
 - source: aiml-common/lectures/optimization/maximum-likelihood/marginal_maximum_likelihood.ipynb
   notebook: optimization/maximum-likelihood/marginal_maximum_likelihood.ipynb
-  code_cells: 8
+  code_cells: 7
   environment: torch.dev.gpu
   description: Maximum likelihood estimation for marginal distributions
   last_executed: 2026-02-12
@@ -17,7 +17,7 @@ notebooks:
 - '---'
 - source: aiml-common/lectures/optimization/regularization/index.ipynb
   notebook: optimization/regularization/index.ipynb
-  code_cells: 5
+  code_cells: 4
   environment: torch.dev.gpu
   description: L2 regularization, dropout, and early stopping examples
   last_executed: 2026-02-12
@@ -25,7 +25,7 @@ notebooks:
 - '---'
 - source: aiml-common/lectures/transfer-learning/transfer_learning_tutorial.ipynb
   notebook: transfer-learning/transfer_learning_tutorial.ipynb
-  code_cells: 14
+  code_cells: 13
   environment: torch.dev.gpu
   description: Transfer learning tutorial with PyTorch (finetuning and feature extraction)
   last_executed: 2026-02-12
@@ -33,19 +33,12 @@ notebooks:
 - '---'
 - source: aiml-common/lectures/reinforcement-learning/value-based-algorithms/prediction/td-vs-mc-mrp/td-vs-mc-mrp.ipynb
   notebook: reinforcement-learning/value-based-algorithms/prediction/td-vs-mc-mrp/td-vs-mc-mrp.ipynb
-  code_cells: 3
+  code_cells: 10
   environment: torch.dev.gpu
   description: Monte Carlo vs TD(0) comparison on Random Walk MRP (Sutton & Barto Example 6.2)
   last_executed: 2026-02-12
   duration_seconds: 2.0
 - '---'
-- source: aiml-common/lectures/reinforcement-learning/value-based-algorithms/control/sarsa/gridworld/sarsa_gridworld.ipynb
-  notebook: reinforcement-learning/value-based-algorithms/control/sarsa/gridworld/sarsa_gridworld.ipynb
-  code_cells: 4
-  environment: torch.dev.gpu
-  description: SARSA algorithm on gridworld with Q-value heatmap visualization
-  last_executed: 2026-04-19
-  duration_seconds: 123.9
 - '---'
 - source: aiml-common/lectures/cnn/cnn-example-architectures/using_convnets_with_small_datasets.ipynb
   notebook: cnn/cnn-example-architectures/using_convnets_with_small_datasets.ipynb
@@ -83,6 +76,24 @@ notebooks:
   last_executed: 2026-02-12
   duration_seconds: 27.5
 - '---'
+- source: aiml-common/lectures/dim-reduction/low-rank-gaussians/index.ipynb
+  notebook: dim-reduction/low-rank-gaussians/index.ipynb
+  code_cells: 2
+  environment: torch.dev.gpu
+  description: 'Covariance geometry, low-rank structure and the idea behind LoRA.'
+- '---'
+- source: aiml-common/lectures/dim-reduction/pca/3d-pca/index.ipynb
+  notebook: dim-reduction/pca/3d-pca/index.ipynb
+  code_cells: 10
+  environment: torch.dev.gpu
+  description: 'PCA of three-dimensional Gaussian data, computed with the SVD.'
+- '---'
+- source: aiml-common/lectures/dim-reduction/pca/pca-workshop/index.ipynb
+  notebook: dim-reduction/pca/pca-workshop/index.ipynb
+  code_cells: 15
+  environment: torch.dev.gpu
+  description: 'PCA for visualization, noise filtering and eigenfaces.'
+- '---'
 - source: aiml-common/projects/cv/sports-analytics/basketball/basketball_ai_how_to_detect_track_and_identify_basketball_players.ipynb
   notebook: projects/cv/sports-analytics/basketball/basketball_ai_how_to_detect_track_and_identify_basketball_players.ipynb
   code_cells: 58
@@ -92,7 +103,7 @@ notebooks:
 - '---'
 - source: aiml-common/lectures/scene-understanding/object-detection/yolo/pytorch/01_coco_dataloader/01_coco_dataloader.ipynb
   notebook: scene-understanding/object-detection/yolo/pytorch/01_coco_dataloader/01_coco_dataloader.ipynb
-  code_cells: 14
+  code_cells: 13
   environment: torch.dev.gpu
   description: COCO data loading, letterbox resizing, mosaic augmentation, and multi-scale
     target encoding for anchor-free detection
@@ -102,7 +113,7 @@ notebooks:
 - '---'
 - source: aiml-common/lectures/scene-understanding/object-detection/yolo/pytorch/02_backbone/02_backbone.ipynb
   notebook: scene-understanding/object-detection/yolo/pytorch/02_backbone/02_backbone.ipynb
-  code_cells: 10
+  code_cells: 9
   environment: torch.dev.gpu
   description: Conv-BN-SiLU blocks, Bottleneck, C3k2 (CSP), SPPF, and the full backbone
     producing P3/P4/P5 features
@@ -111,7 +122,7 @@ notebooks:
 - '---'
 - source: aiml-common/lectures/scene-understanding/object-detection/yolo/pytorch/03_neck_and_head/03_neck_and_head.ipynb
   notebook: scene-understanding/object-detection/yolo/pytorch/03_neck_and_head/03_neck_and_head.ipynb
-  code_cells: 11
+  code_cells: 10
   environment: torch.dev.gpu
   description: FPN top-down and PAN bottom-up feature aggregation, C2PSA attention,
     decoupled anchor-free head with DFL
@@ -120,7 +131,7 @@ notebooks:
 - '---'
 - source: aiml-common/lectures/scene-understanding/object-detection/yolo/pytorch/04_loss_and_training/04_loss_and_training.ipynb
   notebook: scene-understanding/object-detection/yolo/pytorch/04_loss_and_training/04_loss_and_training.ipynb
-  code_cells: 11
+  code_cells: 10
   environment: torch.dev.gpu
   description: IoU variants (GIoU/DIoU/CIoU), Task-Aligned Learning, BCE + CIoU +
     DFL composite loss, training loop
@@ -130,7 +141,7 @@ notebooks:
 - '---'
 - source: aiml-common/lectures/scene-understanding/object-detection/yolo/pytorch/05_inference_and_evaluation/05_inference_and_evaluation.ipynb
   notebook: scene-understanding/object-detection/yolo/pytorch/05_inference_and_evaluation/05_inference_and_evaluation.ipynb
-  code_cells: 13
+  code_cells: 12
   environment: torch.dev.gpu
   description: Prediction decoding, NMS from scratch, COCO mAP evaluation, Grad-CAM
     visualization
@@ -249,6 +260,18 @@ notebooks:
   description: Pure-NumPy NMS implementation example
   last_executed: 2026-03-03
   duration_seconds: 1.0
+- '---'
+- source: aiml-common/lectures/scene-understanding/semantic-segmentation/maskrcnn/pytorch/maskrcnn_inspect_data/maskrcnn_inspect_data.ipynb
+  notebook: scene-understanding/semantic-segmentation/maskrcnn/pytorch/maskrcnn_inspect_data/maskrcnn_inspect_data.ipynb
+  code_cells: 20
+  environment: torch.dev.gpu
+  description: 'How COCO images, masks and anchors become Mask R-CNN inputs.'
+- '---'
+- source: aiml-common/lectures/scene-understanding/semantic-segmentation/maskrcnn/pytorch/maskrcnn_inspect_model/maskrcnn_inspect_model.ipynb
+  notebook: scene-understanding/semantic-segmentation/maskrcnn/pytorch/maskrcnn_inspect_model/maskrcnn_inspect_model.ipynb
+  code_cells: 31
+  environment: torch.dev.gpu
+  description: 'Proposals, refinement, NMS, masks and weights of a COCO model.'
 - source: aiml-common/assignments/topics/hpo/torchvision-frcnn/torchvision-frcnn-hpo.ipynb
   notebook: assignments/topics/hpo/torchvision-frcnn/torchvision-frcnn-hpo.ipynb
   code_cells: 21
@@ -276,32 +299,18 @@ notebooks:
   duration_seconds: 245.7
 - source: aiml-common/lectures/mdp/policy-evaluation/index.ipynb
   notebook: mdp/policy-evaluation/index.ipynb
-  code_cells: 4
+  code_cells: 9
   environment: torch.dev.gpu
-  description: null
+  description: Policy evaluation on the 4x3 gridworld, exact, iterative and with Ray
   last_executed: 2026-04-09
   duration_seconds: 26.5
 - source: aiml-common/lectures/mdp/dynamic-programming-algorithms/value-iteration/index.ipynb
   notebook: mdp/dynamic-programming-algorithms/value-iteration/index.ipynb
-  code_cells: 0
+  code_cells: 6
   environment: torch.dev.gpu
   description: Value iteration for the maze problem
   last_executed: 2026-09-19
   duration_seconds: 0.9
-- source: aiml-common/lectures/mdp/dynamic-programming-algorithms/value-iteration/gridworld-demo/index.ipynb
-  notebook: mdp/dynamic-programming-algorithms/value-iteration/gridworld-demo/index.ipynb
-  code_cells: 4
-  environment: torch.dev.gpu
-  description: null
-  last_executed: 2026-04-09
-  duration_seconds: 1.4
-- source: aiml-common/lectures/mdp/dynamic-programming-algorithms/policy-iteration/gridworld-demo/index.ipynb
-  notebook: mdp/dynamic-programming-algorithms/policy-iteration/gridworld-demo/index.ipynb
-  code_cells: 4
-  environment: torch.dev.gpu
-  description: null
-  last_executed: 2026-04-09
-  duration_seconds: 1.7
 - source: aiml-common/lectures/nlp/transformers/gpt-from-scratch/gpt-from-scratch.ipynb
   notebook: nlp/transformers/gpt-from-scratch/gpt-from-scratch.ipynb
   code_cells: 34
@@ -315,11 +324,6 @@ notebooks:
   code_cells: 0
   environment: colab
   description: 3D Gaussian Splatting for robot navigation — markdown-only project guide
-- source: aiml-common/projects/robotics/gaussian-splatting/gs-splatting-demo/gs-splatting-demo.ipynb
-  notebook: projects/robotics/gaussian-splatting/gs-splatting-demo/gs-splatting-demo.ipynb
-  code_cells: 7
-  environment: gsplat.dev.gpu
-  description: gsplat 3DGS demo - trains Mip-NeRF 360 garden scene
 - source: aiml-common/projects/robotics/gaussian-splatting/gsplat-ros/gsplat-ros.ipynb
   notebook: projects/robotics/gaussian-splatting/gsplat-ros/gsplat-ros.ipynb
   code_cells: 0
@@ -378,34 +382,20 @@ notebooks:
   code_cells: 23
   environment: torch.dev.gpu
   description: GRPO full training - Qwen3-VL-2B visual reasoning (5% of lmms-lab/multimodal-open-r1-8k)
-- source: aiml-common/lectures/mdp/mdp-workshop/cleaning-robot/deterministic-mdp/deterministic-mdp.ipynb
-  notebook: mdp/mdp-workshop/cleaning-robot/deterministic-mdp/deterministic-mdp.ipynb
-  code_cells: 1
-  environment: torch.dev.gpu
-  description: Deterministic MDP example - cleaning robot workshop
-  last_executed: 2026-04-15
-  duration_seconds: 2.2
-- source: aiml-common/lectures/mdp/mdp-workshop/cleaning-robot/stochastic-mdp/stochastic-mdp.ipynb
-  notebook: mdp/mdp-workshop/cleaning-robot/stochastic-mdp/stochastic-mdp.ipynb
-  code_cells: 3
-  environment: torch.dev.gpu
-  description: Stochastic MDP example - cleaning robot workshop
-  last_executed: 2026-04-15
-  duration_seconds: 2.5
 - source: aiml-common/lectures/mdp/bellman-optimality-backup/mdp-tree-expansion/mdp-tree-expansion.ipynb
   notebook: mdp/bellman-optimality-backup/mdp-tree-expansion/mdp-tree-expansion.ipynb
-  code_cells: 8
+  code_cells: 7
   environment: torch.dev.gpu
-  description: MDP lookahead tree expansion and Bellman backup — port of the JSX lecture widget
+  description: The recycling robot solved with Bellman optimality and drawn as a lookahead tree
   last_executed: 2026-04-19
   duration_seconds: 3.8
 - source: aiml-common/lectures/reinforcement-learning/policy-based-algorithms/reinforce/reinforce-cartpole/reinforce-cartpole.ipynb
   notebook: reinforcement-learning/policy-based-algorithms/reinforce/reinforce-cartpole/reinforce-cartpole.ipynb
-  code_cells: 4
+  code_cells: 7
   environment: torch.dev.gpu
-  description: REINFORCE policy gradient on CartPole-v1 with learning-curve SVG
-  last_executed: 2026-04-20
-  duration_seconds: 21.9
+  description: REINFORCE on CartPole-v1 with a Rerun recording
+  last_executed: 2026-12-06
+  duration_seconds: 28.4
 - source: aiml-common/lectures/reasoning/grpo-math-reasoning/grpo-math-reasoning.ipynb
   notebook: reasoning/grpo-math-reasoning/grpo-math-reasoning.ipynb
   code_cells: 7
@@ -413,9 +403,9 @@ notebooks:
   description: GRPO fine-tuning of Qwen2.5-1.5B-Instruct for math reasoning with granular format rewards
 - source: aiml-common/lectures/reinforcement-learning/policy-based-algorithms/reinforce/policy-gradient-simple-example/policy-gradient-simple-example.ipynb
   notebook: reinforcement-learning/policy-based-algorithms/reinforce/policy-gradient-simple-example/policy-gradient-simple-example.ipynb
-  code_cells: 4
+  code_cells: 12
   environment: torch.dev.gpu
-  description: REINFORCE policy gradient, simple one- and two-parameter Bernoulli illustration
+  description: Policy gradient minimal examples, score-function estimator on a two-action problem
 - source: aiml-common/lectures/diffusion/ddpm/ddpm_mog_tutorial.ipynb
   notebook: diffusion/ddpm/ddpm_mog_tutorial.ipynb
   code_cells: 10
@@ -425,7 +415,7 @@ notebooks:
   duration_seconds: 9.7
 - source: aiml-common/lectures/diffusion/ddim/ddim_mog_tutorial.ipynb
   notebook: diffusion/ddim/ddim_mog_tutorial.ipynb
-  code_cells: 12
+  code_cells: 13
   environment: torch.dev.gpu
   description: 
 - source: aiml-common/lectures/diffusion/brownian-motion/brownian_motion.ipynb
@@ -440,14 +430,9 @@ notebooks:
   description: 
 - source: aiml-common/lectures/diffusion/score-based/score-mog-example/score_mog_example.ipynb
   notebook: diffusion/score-based/score-mog-example/score_mog_example.ipynb
-  code_cells: 11
+  code_cells: 13
   environment: torch.dev.gpu
   description: 
-- source: aiml-common/lectures/reinforcement-learning/value-based-algorithms/control/q-learning/sarsa-vs-q-learning/sarsa_vs_q_learning.ipynb
-  notebook: reinforcement-learning/value-based-algorithms/control/q-learning/sarsa-vs-q-learning/sarsa_vs_q_learning.ipynb
-  code_cells: 5
-  environment: torch.dev.gpu
-  description: SARSA vs Q-learning on CliffWalking-v1 (Sutton and Barto Example 6.6)
 - source: aiml-common/lectures/ml-math/probability/gaussians/gaussians.ipynb
   notebook: ml-math/probability/gaussians/gaussians.ipynb
   code_cells: 3
@@ -566,6 +551,12 @@ notebooks:
   description: Layer normalization compared with batch normalization
   last_executed: 2026-09-19
   duration_seconds: 1.0
+- '---'
+- source: aiml-common/lectures/optimization/whitening/index.ipynb
+  notebook: optimization/whitening/index.ipynb
+  code_cells: 6
+  environment: torch.dev.gpu
+  description: 'Decorrelation and whitening of input data.'
 - source: aiml-common/lectures/sensor-models/cameras/pinhole-model.ipynb
   notebook: sensor-models/cameras/pinhole-model.ipynb
   code_cells: 0
@@ -590,7 +581,7 @@ notebooks:
   notebook: 3d-reconstruction/images-and-geometry/index.ipynb
   environment: torch.dev.gpu
   description: MIT Foundations of CV ch38, representing images and geometry with homogeneous coordinates, warps and SIREN
-  code_cells: 24
+  code_cells: 20
   last_executed: 2026-09-30
   duration_seconds: 123.6
 - source: aiml-common/lectures/3d-reconstruction/homographies/index.ipynb
@@ -846,6 +837,18 @@ notebooks:
   code_cells: 10
   environment: torch.dev.gpu
   description: Nonholonomic wheeled robots, the differential-drive model, slip on ice and wheel odometry
+- '---'
+- source: aiml-common/lectures/kinematics/ar4-forward-inverse-kinematics/index.ipynb
+  notebook: kinematics/ar4-forward-inverse-kinematics/index.ipynb
+  code_cells: 11
+  environment: torch.dev.gpu
+  description: 'Denavit-Hartenberg forward and inverse kinematics of the AR4 arm.'
+- '---'
+- source: aiml-common/lectures/kinematics/ar4-kinematics-lab/index.ipynb
+  notebook: kinematics/ar4-kinematics-lab/index.ipynb
+  code_cells: 8
+  environment: torch.dev.gpu
+  description: 'AR4 kinematics from its URDF, compared with the Denavit-Hartenberg model.'
 - source: aiml-common/lectures/sensor-models/imu/index.ipynb
   notebook: sensor-models/imu/index.ipynb
   code_cells: 6
@@ -902,6 +905,12 @@ notebooks:
   description: From a LIDAR datasheet to a probabilistic model of each range reading
   last_executed: 2026-11-08
   duration_seconds: 2.8
+- '---'
+- source: aiml-common/lectures/sensor-models/homogeneous-coordinates/index.ipynb
+  notebook: sensor-models/homogeneous-coordinates/index.ipynb
+  code_cells: 6
+  environment: torch.dev.gpu
+  description: 'How one extra coordinate turns rotation and translation into a single matrix.'
 - source: aiml-common/lectures/rse/amcl/index.ipynb
   notebook: rse/amcl/index.ipynb
   code_cells: 11
@@ -925,7 +934,7 @@ notebooks:
   duration_seconds: 3.7
 - source: aiml-common/lectures/robust-estimation/least-squares-outliers/index.ipynb
   notebook: robust-estimation/least-squares-outliers/index.ipynb
-  code_cells: 21
+  code_cells: 23
   environment: torch.dev.gpu
   description: The least squares baseline, leverage, robust losses and the inlier and outlier mixture
   last_executed: 2026-11-12
@@ -965,6 +974,12 @@ notebooks:
   description: Visual token counts and POPE object hallucination for SmolVLM2
   last_executed: 2026-11-12
   duration_seconds: 297.6
+- '---'
+- source: aiml-common/lectures/vlm/llava/vlm-llava-tutorial.ipynb
+  notebook: vlm/llava/vlm-llava-tutorial.ipynb
+  code_cells: 5
+  environment: torch.dev.gpu
+  description: 'The architecture and training of the LLaVA models.'
 - source: aiml-common/lectures/nlp/transformers/cross-attention-position-encoding/index.ipynb
   notebook: nlp/transformers/cross-attention-position-encoding/index.ipynb
   code_cells: 8
@@ -999,12 +1014,12 @@ notebooks:
   description: EKF SLAM on a TurtleBot with lidar and D435i landmark front ends
 - source: aiml-common/lectures/nlp/transformers/transformers-intro/index.ipynb
   notebook: nlp/transformers/transformers-intro/index.ipynb
-  code_cells: 3
+  code_cells: 4
   environment: torch.dev.gpu
   description: Simple self-attention and the transformer architecture
 - source: aiml-common/lectures/nlp/transformers/singlehead-self-attention/index.ipynb
   notebook: nlp/transformers/singlehead-self-attention/index.ipynb
-  code_cells: 12
+  code_cells: 13
   environment: torch.dev.gpu
   description: Scaled dot-product self-attention with queries keys and values
 - source: aiml-common/lectures/nlp/transformers/multihead-self-attention/index.ipynb
@@ -1017,9 +1032,21 @@ notebooks:
   code_cells: 3
   environment: torch.dev.gpu
   description: The feed-forward block of a transformer
+- '---'
+- source: aiml-common/lectures/nlp/nmt/nmt-metrics/index.ipynb
+  notebook: nlp/nmt/nmt-metrics/index.ipynb
+  code_cells: 8
+  environment: torch.dev.gpu
+  description: 'The BLEU score for machine translation.'
+- '---'
+- source: aiml-common/lectures/rnn/time-series-forecasting/index.ipynb
+  notebook: rnn/time-series-forecasting/index.ipynb
+  code_cells: 31
+  environment: torch.dev.gpu
+  description: 'Baselines, simple and deep RNNs, LSTM and GRU in PyTorch.'
 - source: aiml-common/lectures/optimal-transport/maps-and-couplings/index.ipynb
   notebook: optimal-transport/maps-and-couplings/index.ipynb
-  code_cells: 26
+  code_cells: 27
   environment: torch.dev.gpu
   description: Monge maps, Kantorovich couplings and Wasserstein distance on a 1D mixture
 - source: aiml-common/lectures/optimal-transport/dynamic-transport/index.ipynb
@@ -1027,6 +1054,12 @@ notebooks:
   code_cells: 18
   environment: torch.dev.gpu
   description: Displacement interpolation, the continuity equation and the Benamou-Brenier formula in 1D
+- '---'
+- source: aiml-common/lectures/optimal-transport/kl-to-wasserstein/index.ipynb
+  notebook: optimal-transport/kl-to-wasserstein/index.ipynb
+  code_cells: 8
+  environment: torch.dev.gpu
+  description: 'Why KL misjudges distance between densities, and what W2 measures.'
 - source: aiml-common/lectures/flow-matching/mog-1d/index.ipynb
   notebook: flow-matching/mog-1d/index.ipynb
   code_cells: 30
@@ -1042,11 +1075,72 @@ notebooks:
   code_cells: 23
   environment: torch.dev.gpu
   description: Diffusion as a Wasserstein gradient flow and the JKO scheme
+- '---'
+- source: aiml-common/lectures/diffusion/score-based/index.ipynb
+  notebook: diffusion/score-based/index.ipynb
+  code_cells: 27
+  environment: torch.dev.gpu
+  description: 'Estimating the score from samples and generating new samples with it.'
 - source: aiml-common/lectures/normalizing-flows/index.ipynb
   notebook: normalizing-flows/index.ipynb
   code_cells: 9
   environment: torch.dev.gpu
   description: Exact densities of generated samples from invertible maps
+- source: aiml-common/lectures/3d-reconstruction/neural-radiance-fields/index.ipynb
+  notebook: 3d-reconstruction/neural-radiance-fields/index.ipynb
+  code_cells: 18
+  environment: torch.dev.gpu
+  description: Neural radiance fields from volume rendering to a fitted scene
+- source: aiml-common/lectures/3d-reconstruction/gaussian-splatting/index.ipynb
+  notebook: 3d-reconstruction/gaussian-splatting/index.ipynb
+  code_cells: 19
+  environment: gsplat.dev.gpu
+  description: Gaussian splatting built from first principles
+- source: aiml-common/lectures/3d-reconstruction/structure-from-motion/index.ipynb
+  notebook: 3d-reconstruction/structure-from-motion/index.ipynb
+  code_cells: 15
+  environment: torch.dev.gpu
+  description: Structure from motion from two views to bundle adjustment
+- source: aiml-common/lectures/3d-reconstruction/colmap/index.ipynb
+  notebook: 3d-reconstruction/colmap/index.ipynb
+  code_cells: 9
+  environment: torch.dev.gpu
+  description: COLMAP structure from motion in practice
+- source: aiml-common/lectures/sim2real/frame-alignment/index.ipynb
+  notebook: sim2real/frame-alignment/index.ipynb
+  code_cells: 7
+  environment: torch.dev.gpu
+  description: Aligning a scanned scene with the robot frame
+- source: aiml-common/lectures/mdp/bellman-expectation-backup/index.ipynb
+  notebook: mdp/bellman-expectation-backup/index.ipynb
+  code_cells: 6
+  environment: torch.dev.gpu
+  description: Bellman expectation equations and their backup trees
+- source: aiml-common/lectures/mdp/bellman-optimality-backup/index.ipynb
+  notebook: mdp/bellman-optimality-backup/index.ipynb
+  code_cells: 4
+  environment: torch.dev.gpu
+  description: Bellman optimality equations and the step from prediction to control
+- source: aiml-common/lectures/mdp/policy-improvement/index.ipynb
+  notebook: mdp/policy-improvement/index.ipynb
+  code_cells: 9
+  environment: torch.dev.gpu
+  description: Greedy policy improvement on a three-state MDP
+- source: aiml-common/lectures/mdp/dynamic-programming-algorithms/policy-iteration/index.ipynb
+  notebook: mdp/dynamic-programming-algorithms/policy-iteration/index.ipynb
+  code_cells: 7
+  environment: torch.dev.gpu
+  description: Policy iteration from evaluation and improvement to a gridworld solution
+- source: aiml-common/lectures/mdp/dynamic-programming-algorithms/value-iteration/recycling-robot/index.ipynb
+  notebook: mdp/dynamic-programming-algorithms/value-iteration/recycling-robot/index.ipynb
+  code_cells: 3
+  environment: torch.dev.gpu
+  description: Value iteration on the recycling robot
+- source: aiml-common/lectures/mdp/dynamic-programming-algorithms/value-iteration/q-value-iteration/index.ipynb
+  notebook: mdp/dynamic-programming-algorithms/value-iteration/q-value-iteration/index.ipynb
+  code_cells: 8
+  environment: torch.dev.gpu
+  description: q-value iteration on the 4x3 gridworld with deterministic and noisy moves
 - source: aiml-common/lectures/reinforcement-learning/robot-navigation/navigation-mdp/index.ipynb
   notebook: reinforcement-learning/robot-navigation/navigation-mdp/index.ipynb
   code_cells: 15
@@ -1054,12 +1148,12 @@ notebooks:
   description: TurtleBot3 goal-reaching task written as an MDP with a Monte Carlo value map
 - source: aiml-common/lectures/reinforcement-learning/robot-navigation/q-learning-navigation/index.ipynb
   notebook: reinforcement-learning/robot-navigation/q-learning-navigation/index.ipynb
-  code_cells: 10
+  code_cells: 9
   environment: torch.dev.gpu
   description: Tabular Q-learning on a discretized TurtleBot3 navigation task
 - source: aiml-common/lectures/reinforcement-learning/robot-navigation/ddpg-navigation/index.ipynb
   notebook: reinforcement-learning/robot-navigation/ddpg-navigation/index.ipynb
-  code_cells: 7
+  code_cells: 8
   environment: torch.dev.gpu
   description: DDPG on TurtleBot3 navigation showing critic overestimation
 - source: aiml-common/lectures/reinforcement-learning/robot-navigation/td3-navigation/index.ipynb
@@ -1067,3 +1161,109 @@ notebooks:
   code_cells: 10
   environment: torch.dev.gpu
   description: TD3 on TurtleBot3 navigation with a reward-weight experiment
+- source: aiml-common/lectures/reinforcement-learning/robot-navigation/navigation-ekf-slam/index.ipynb
+  notebook: reinforcement-learning/robot-navigation/navigation-ekf-slam/index.ipynb
+  code_cells: 18
+  environment: torch.dev.gpu
+  description: Navigation policies driven by an EKF SLAM pose estimate
+- source: aiml-common/lectures/reinforcement-learning/policy-based-algorithms/PPO/ppo-explained-minimal/ppo_explained_minimal.ipynb
+  notebook: reinforcement-learning/policy-based-algorithms/PPO/ppo-explained-minimal/ppo_explained_minimal.ipynb
+  code_cells: 5
+  environment: torch.dev.gpu
+  description: The PPO ratio and clipping on two small environments.
+- source: aiml-common/lectures/reinforcement-learning/value-based-algorithms/control/dqn/dqn.ipynb
+  notebook: reinforcement-learning/value-based-algorithms/control/dqn/dqn.ipynb
+  code_cells: 4
+  environment: torch.dev.gpu
+  description: DQN on CartPole with replay, target network and Double DQN
+- source: aiml-common/lectures/mdp/mdp-intro/index.ipynb
+  notebook: mdp/mdp-intro/index.ipynb
+  code_cells: 12
+  environment: torch.dev.gpu
+  description: The 4x3 gridworld transition model, reward function and sampled returns
+- source: aiml-common/lectures/reinforcement-learning/robot-navigation/dqn-navigation/index.ipynb
+  notebook: reinforcement-learning/robot-navigation/dqn-navigation/index.ipynb
+  code_cells: 7
+  environment: torch.dev.gpu
+  description: DQN and Double DQN for TurtleBot3 navigation with five steering commands
+- source: aiml-common/lectures/vla/bc-vs-rl/index.ipynb
+  notebook: vla/bc-vs-rl/index.ipynb
+  code_cells: 10
+  environment: torch.dev.gpu
+  description: Behavioral cloning and PPO on a minimal VLA in the ClawGrab task
+- source: aiml-common/lectures/vla/action-representations/index.ipynb
+  notebook: vla/action-representations/index.ipynb
+  code_cells: 9
+  environment: torch.dev.gpu
+  description: Robot datasets and discrete action bins on the ClawGrab task
+- source: aiml-common/lectures/vla/action-chunks/index.ipynb
+  notebook: vla/action-chunks/index.ipynb
+  code_cells: 10
+  environment: torch.dev.gpu
+  description: Regression heads and action chunks on the ClawGrab task
+- source: aiml-common/lectures/vla/grpo-vla/index.ipynb
+  notebook: vla/grpo-vla/index.ipynb
+  code_cells: 10
+  environment: torch.dev.gpu
+  description: GRPO for a VLA token policy on the ClawGrab task
+- source: aiml-common/lectures/vla/generative-action-heads/index.ipynb
+  notebook: vla/generative-action-heads/index.ipynb
+  code_cells: 13
+  environment: torch.dev.gpu
+  description: Regression, tokens, CVAE, diffusion and flow-matching action heads on bimodal claw-machine demonstrations
+- source: aiml-common/lectures/vla/ppo-vla/index.ipynb
+  notebook: vla/ppo-vla/index.ipynb
+  code_cells: 16
+  environment: torch.dev.gpu
+  description: PPO design choices for a VLA token policy on the ClawGrab task
+- source: aiml-common/lectures/reinforcement-learning/policy-based-algorithms/reinforce/reinforce-mdp/reinforce-mdp.ipynb
+  notebook: reinforcement-learning/policy-based-algorithms/reinforce/reinforce-mdp/reinforce-mdp.ipynb
+  code_cells: 8
+  environment: torch.dev.gpu
+  description: REINFORCE in small MDPs, delayed rewards, credit assignment and reward-to-go
+- source: aiml-common/lectures/reinforcement-learning/policy-based-algorithms/reinforce/baselines/baselines.ipynb
+  notebook: reinforcement-learning/policy-based-algorithms/reinforce/baselines/baselines.ipynb
+  code_cells: 6
+  environment: torch.dev.gpu
+  description: Baselines for REINFORCE, optimal baseline and a value baseline on CartPole
+- '---'
+- source: aiml-common/lectures/dnn/backprop-intro/index.ipynb
+  notebook: dnn/backprop-intro/index.ipynb
+  code_cells: 3
+  environment: torch.dev.gpu
+  description: 'Backpropagation on a computational graph.'
+- source: aiml-common/lectures/vla/minivla/index.ipynb
+  notebook: vla/minivla/index.ipynb
+  code_cells: 11
+  environment: torch.dev.gpu
+  description: MiniVLA cloned on the ClawGrab task, covariate shift and DAgger
+- source: aiml-common/lectures/imitation-learning/behavioral-cloning/index.ipynb
+  notebook: imitation-learning/behavioral-cloning/index.ipynb
+  code_cells: 11
+  environment: torch.dev.gpu
+  description: BC and DAgger on CarRacing-v3 with a PPO expert
+- source: aiml-common/lectures/reinforcement-learning/value-based-algorithms/prediction/monte-carlo/index.ipynb
+  notebook: reinforcement-learning/value-based-algorithms/prediction/monte-carlo/index.ipynb
+  code_cells: 14
+  environment: torch.dev.gpu
+  description: Monte Carlo prediction of state values on the 4x3 gridworld
+- source: aiml-common/lectures/reinforcement-learning/value-based-algorithms/prediction/temporal-difference/index.ipynb
+  notebook: reinforcement-learning/value-based-algorithms/prediction/temporal-difference/index.ipynb
+  code_cells: 12
+  environment: torch.dev.gpu
+  description: Temporal-difference prediction with TD(0) on the 4x3 gridworld
+- source: aiml-common/lectures/reinforcement-learning/value-based-algorithms/control/greedy-monte-carlo/index.ipynb
+  notebook: reinforcement-learning/value-based-algorithms/control/greedy-monte-carlo/index.ipynb
+  code_cells: 13
+  environment: torch.dev.gpu
+  description: Monte Carlo control with epsilon-greedy policies and exploring starts on the 4x3 gridworld
+- source: aiml-common/lectures/reinforcement-learning/value-based-algorithms/control/sarsa/index.ipynb
+  notebook: reinforcement-learning/value-based-algorithms/control/sarsa/index.ipynb
+  code_cells: 13
+  environment: torch.dev.gpu
+  description: SARSA on the 4x3 gridworld and on the windy gridworld
+- source: aiml-common/lectures/reinforcement-learning/value-based-algorithms/control/q-learning/index.ipynb
+  notebook: reinforcement-learning/value-based-algorithms/control/q-learning/index.ipynb
+  code_cells: 15
+  environment: torch.dev.gpu
+  description: Q-learning on the 4x3 gridworld, cliff walking and maximization bias
