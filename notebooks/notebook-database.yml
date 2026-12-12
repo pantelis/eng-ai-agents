@@ -1037,7 +1037,7 @@ notebooks:
   notebook: nlp/nmt/nmt-metrics/index.ipynb
   code_cells: 8
   environment: torch.dev.gpu
-  description: 'The BLEU score for machine translation.'
+  description: Build the BLEU score from clipped n-gram precision and the brevity penalty
 - '---'
 - source: aiml-common/lectures/rnn/time-series-forecasting/index.ipynb
   notebook: rnn/time-series-forecasting/index.ipynb
@@ -1232,6 +1232,11 @@ notebooks:
   code_cells: 3
   environment: torch.dev.gpu
   description: 'Backpropagation on a scalar computational graph checked against autograd'
+- source: aiml-common/lectures/mdp/pomdp-intro/index.ipynb
+  notebook: mdp/pomdp-intro/index.ipynb
+  code_cells: 8
+  environment: torch.dev.gpu
+  description: 'Belief updates and belief-space planning for a robot in a 4x4 room.'
 - source: aiml-common/lectures/vla/minivla/index.ipynb
   notebook: vla/minivla/index.ipynb
   code_cells: 11
