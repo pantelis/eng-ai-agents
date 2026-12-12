@@ -1,0 +1,248 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 640" width="940" height="640" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#374151"/></marker></defs>
+<rect x="1" y="1" width="938" height="638" rx="18" fill="#ffffff" stroke="#d1d5db"/>
+<rect x="419" y="560" width="102" height="54" rx="4" fill="#ffffff" stroke="#374151" stroke-width="1"/>
+<circle cx="430.0" cy="571.0" r="6" fill="#3d556e"/>
+<circle cx="446.0" cy="571.0" r="6" fill="#3d556e"/>
+<circle cx="462.0" cy="571.0" r="6" fill="#3d556e"/>
+<circle cx="478.0" cy="571.0" r="6" fill="#3d556e"/>
+<circle cx="494.0" cy="571.0" r="6" fill="#3d556e"/>
+<circle cx="510.0" cy="571.0" r="6" fill="#3d556e"/>
+<circle cx="430.0" cy="587.0" r="6" fill="#3d556e"/>
+<circle cx="446.0" cy="587.0" r="6" fill="#3d556e"/>
+<circle cx="462.0" cy="587.0" r="6" fill="#3d556e"/>
+<circle cx="478.0" cy="587.0" r="6" fill="#3d556e"/>
+<circle cx="494.0" cy="587.0" r="6" fill="#3d556e"/>
+<circle cx="510.0" cy="587.0" r="6" fill="#3d556e"/>
+<circle cx="430.0" cy="603.0" r="6" fill="#3d556e"/>
+<circle cx="446.0" cy="603.0" r="6" fill="#3d556e"/>
+<circle cx="462.0" cy="603.0" r="6" fill="#3d556e"/>
+<circle cx="478.0" cy="603.0" r="6" fill="#3d556e"/>
+<circle cx="494.0" cy="603.0" r="6" fill="#3d556e"/>
+<circle cx="510.0" cy="603.0" r="6" fill="#3d556e"/>
+<text x="534" y="585" font-size="17" text-anchor="start" font-weight="normal" fill="#1f2937"><tspan font-style="italic">X</tspan></text>
+<text x="534" y="603" font-size="13" text-anchor="start" font-weight="normal" fill="#6b7280"><tspan font-style="italic">T</tspan> × <tspan font-style="italic">d</tspan></text>
+<path d="M 470 560 L 470 530" fill="none" stroke="#374151" stroke-width="1.5"/>
+<path d="M 165 530 L 775 530" fill="none" stroke="#374151" stroke-width="1.5"/>
+<rect x="20" y="200" width="290" height="312" rx="14" fill="none" stroke="#9ca3af" stroke-width="1.3" stroke-dasharray="6 4"/>
+<text x="32" y="220" font-size="13" text-anchor="start" font-weight="bold" fill="#6b7280">head 1</text>
+<path d="M 165 530 L 165 512" fill="none" stroke="#374151" stroke-width="1.5"/>
+<path d="M 165 512 L 165 500" fill="none" stroke="#374151" stroke-width="1.5"/>
+<path d="M 75 500 L 255 500" fill="none" stroke="#374151" stroke-width="1.5"/>
+<path d="M 75 500 L 75 482" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#head)"/>
+<rect x="41" y="440" width="68" height="40" rx="7" fill="#fdecc8" stroke="#374151" stroke-width="1.2"/>
+<text x="75" y="466" font-size="16" text-anchor="middle" font-weight="normal" fill="#1f2937"><tspan font-style="italic">W</tspan><tspan font-size="11.2" dy="4.8" font-style="italic">1</tspan><tspan font-size="11.2" dx="-7.2" dy="-12.0" font-style="italic">q</tspan><tspan font-size="16" dy="7.2">​</tspan></text>
+<path d="M 75 440 L 75 414" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#head)"/>
+<rect x="58" y="362" width="34" height="48" rx="4" fill="#ffffff" stroke="#374151" stroke-width="1"/>
+<circle cx="68.0" cy="372.0" r="5" fill="#f2b632"/>
+<circle cx="82.0" cy="372.0" r="5" fill="#f2b632"/>
+<circle cx="68.0" cy="386.0" r="5" fill="#f2b632"/>
+<circle cx="82.0" cy="386.0" r="5" fill="#f2b632"/>
+<circle cx="68.0" cy="400.0" r="5" fill="#f2b632"/>
+<circle cx="82.0" cy="400.0" r="5" fill="#f2b632"/>
+<text x="49" y="392" font-size="14" text-anchor="end" font-weight="normal" fill="#1f2937"><tspan font-style="italic">Q</tspan><tspan font-size="9.8" dy="4.2" font-style="italic">1</tspan><tspan font-size="14" dy="-4.2">​</tspan></text>
+<path d="M 75 362 L 75 334" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#head)"/>
+<path d="M 165 500 L 165 482" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#head)"/>
+<rect x="131" y="440" width="68" height="40" rx="7" fill="#dcefd9" stroke="#374151" stroke-width="1.2"/>
+<text x="165" y="466" font-size="16" text-anchor="middle" font-weight="normal" fill="#1f2937"><tspan font-style="italic">W</tspan><tspan font-size="11.2" dy="4.8" font-style="italic">1</tspan><tspan font-size="11.2" dx="-7.2" dy="-12.0" font-style="italic">k</tspan><tspan font-size="16" dy="7.2">​</tspan></text>
+<path d="M 165 440 L 165 414" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#head)"/>
+<rect x="148" y="362" width="34" height="48" rx="4" fill="#ffffff" stroke="#374151" stroke-width="1"/>
+<circle cx="158.0" cy="372.0" r="5" fill="#5fa85a"/>
+<circle cx="172.0" cy="372.0" r="5" fill="#5fa85a"/>
+<circle cx="158.0" cy="386.0" r="5" fill="#5fa85a"/>
+<circle cx="172.0" cy="386.0" r="5" fill="#5fa85a"/>
+<circle cx="158.0" cy="400.0" r="5" fill="#5fa85a"/>
+<circle cx="172.0" cy="400.0" r="5" fill="#5fa85a"/>
+<text x="139" y="392" font-size="14" text-anchor="end" font-weight="normal" fill="#1f2937"><tspan font-style="italic">K</tspan><tspan font-size="9.8" dy="4.2" font-style="italic">1</tspan><tspan font-size="14" dy="-4.2">​</tspan></text>
+<path d="M 165 362 L 165 334" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#head)"/>
+<path d="M 255 500 L 255 482" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#head)"/>
+<rect x="221" y="440" width="68" height="40" rx="7" fill="#dbe8f7" stroke="#374151" stroke-width="1.2"/>
+<text x="255" y="466" font-size="16" text-anchor="middle" font-weight="normal" fill="#1f2937"><tspan font-style="italic">W</tspan><tspan font-size="11.2" dy="4.8" font-style="italic">1</tspan><tspan font-size="11.2" dx="-7.2" dy="-12.0" font-style="italic">v</tspan><tspan font-size="16" dy="7.2">​</tspan></text>
+<path d="M 255 440 L 255 414" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#head)"/>
+<rect x="238" y="362" width="34" height="48" rx="4" fill="#ffffff" stroke="#374151" stroke-width="1"/>
+<circle cx="248.0" cy="372.0" r="5" fill="#4f86c6"/>
+<circle cx="262.0" cy="372.0" r="5" fill="#4f86c6"/>
+<circle cx="248.0" cy="386.0" r="5" fill="#4f86c6"/>
+<circle cx="262.0" cy="386.0" r="5" fill="#4f86c6"/>
+<circle cx="248.0" cy="400.0" r="5" fill="#4f86c6"/>
+<circle cx="262.0" cy="400.0" r="5" fill="#4f86c6"/>
+<text x="229" y="392" font-size="14" text-anchor="end" font-weight="normal" fill="#1f2937"><tspan font-style="italic">V</tspan><tspan font-size="9.8" dy="4.2" font-style="italic">1</tspan><tspan font-size="14" dy="-4.2">​</tspan></text>
+<path d="M 255 362 L 255 334" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#head)"/>
+<rect x="40" y="290" width="250" height="42" rx="7" fill="#fde2c4" stroke="#d9822b" stroke-width="1.6"/>
+<text x="165" y="316" font-size="14" text-anchor="middle" font-weight="normal" fill="#1f2937">scaled dot-product attention</text>
+<path d="M 165 290 L 165 266" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#head)"/>
+<rect x="148" y="214" width="34" height="48" rx="4" fill="#ffffff" stroke="#374151" stroke-width="1"/>
+<circle cx="158.0" cy="224.0" r="5" fill="#e3b505"/>
+<circle cx="172.0" cy="224.0" r="5" fill="#e3b505"/>
+<circle cx="158.0" cy="238.0" r="5" fill="#e3b505"/>
+<circle cx="172.0" cy="238.0" r="5" fill="#e3b505"/>
+<circle cx="158.0" cy="252.0" r="5" fill="#e3b505"/>
+<circle cx="172.0" cy="252.0" r="5" fill="#e3b505"/>
+<text x="189" y="236" font-size="14" text-anchor="start" font-weight="normal" fill="#1f2937">head<tspan font-style="italic"></tspan><tspan font-size="9.8" dy="4.2" font-style="italic">1</tspan><tspan font-size="14" dy="-4.2">​</tspan></text>
+<text x="189" y="254" font-size="12" text-anchor="start" font-weight="normal" fill="#6b7280"><tspan font-style="italic">T</tspan> × <tspan font-style="italic">d</tspan>/<tspan font-style="italic">H</tspan></text>
+<rect x="325" y="200" width="290" height="312" rx="14" fill="none" stroke="#9ca3af" stroke-width="1.3" stroke-dasharray="6 4"/>
+<text x="337" y="220" font-size="13" text-anchor="start" font-weight="bold" fill="#6b7280">head 2</text>
+<path d="M 470 530 L 470 512" fill="none" stroke="#374151" stroke-width="1.5"/>
+<path d="M 470 512 L 470 500" fill="none" stroke="#374151" stroke-width="1.5"/>
+<path d="M 380 500 L 560 500" fill="none" stroke="#374151" stroke-width="1.5"/>
+<path d="M 380 500 L 380 482" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#head)"/>
+<rect x="346" y="440" width="68" height="40" rx="7" fill="#fdecc8" stroke="#374151" stroke-width="1.2"/>
+<text x="380" y="466" font-size="16" text-anchor="middle" font-weight="normal" fill="#1f2937"><tspan font-style="italic">W</tspan><tspan font-size="11.2" dy="4.8" font-style="italic">2</tspan><tspan font-size="11.2" dx="-7.2" dy="-12.0" font-style="italic">q</tspan><tspan font-size="16" dy="7.2">​</tspan></text>
+<path d="M 380 440 L 380 414" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#head)"/>
+<rect x="363" y="362" width="34" height="48" rx="4" fill="#ffffff" stroke="#374151" stroke-width="1"/>
+<circle cx="373.0" cy="372.0" r="5" fill="#f2b632"/>
+<circle cx="387.0" cy="372.0" r="5" fill="#f2b632"/>
+<circle cx="373.0" cy="386.0" r="5" fill="#f2b632"/>
+<circle cx="387.0" cy="386.0" r="5" fill="#f2b632"/>
+<circle cx="373.0" cy="400.0" r="5" fill="#f2b632"/>
+<circle cx="387.0" cy="400.0" r="5" fill="#f2b632"/>
+<text x="354" y="392" font-size="14" text-anchor="end" font-weight="normal" fill="#1f2937"><tspan font-style="italic">Q</tspan><tspan font-size="9.8" dy="4.2" font-style="italic">2</tspan><tspan font-size="14" dy="-4.2">​</tspan></text>
+<path d="M 380 362 L 380 334" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#head)"/>
+<path d="M 470 500 L 470 482" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#head)"/>
+<rect x="436" y="440" width="68" height="40" rx="7" fill="#dcefd9" stroke="#374151" stroke-width="1.2"/>
+<text x="470" y="466" font-size="16" text-anchor="middle" font-weight="normal" fill="#1f2937"><tspan font-style="italic">W</tspan><tspan font-size="11.2" dy="4.8" font-style="italic">2</tspan><tspan font-size="11.2" dx="-7.2" dy="-12.0" font-style="italic">k</tspan><tspan font-size="16" dy="7.2">​</tspan></text>
+<path d="M 470 440 L 470 414" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#head)"/>
+<rect x="453" y="362" width="34" height="48" rx="4" fill="#ffffff" stroke="#374151" stroke-width="1"/>
+<circle cx="463.0" cy="372.0" r="5" fill="#5fa85a"/>
+<circle cx="477.0" cy="372.0" r="5" fill="#5fa85a"/>
+<circle cx="463.0" cy="386.0" r="5" fill="#5fa85a"/>
+<circle cx="477.0" cy="386.0" r="5" fill="#5fa85a"/>
+<circle cx="463.0" cy="400.0" r="5" fill="#5fa85a"/>
+<circle cx="477.0" cy="400.0" r="5" fill="#5fa85a"/>
+<text x="444" y="392" font-size="14" text-anchor="end" font-weight="normal" fill="#1f2937"><tspan font-style="italic">K</tspan><tspan font-size="9.8" dy="4.2" font-style="italic">2</tspan><tspan font-size="14" dy="-4.2">​</tspan></text>
+<path d="M 470 362 L 470 334" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#head)"/>
+<path d="M 560 500 L 560 482" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#head)"/>
+<rect x="526" y="440" width="68" height="40" rx="7" fill="#dbe8f7" stroke="#374151" stroke-width="1.2"/>
+<text x="560" y="466" font-size="16" text-anchor="middle" font-weight="normal" fill="#1f2937"><tspan font-style="italic">W</tspan><tspan font-size="11.2" dy="4.8" font-style="italic">2</tspan><tspan font-size="11.2" dx="-7.2" dy="-12.0" font-style="italic">v</tspan><tspan font-size="16" dy="7.2">​</tspan></text>
+<path d="M 560 440 L 560 414" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#head)"/>
+<rect x="543" y="362" width="34" height="48" rx="4" fill="#ffffff" stroke="#374151" stroke-width="1"/>
+<circle cx="553.0" cy="372.0" r="5" fill="#4f86c6"/>
+<circle cx="567.0" cy="372.0" r="5" fill="#4f86c6"/>
+<circle cx="553.0" cy="386.0" r="5" fill="#4f86c6"/>
+<circle cx="567.0" cy="386.0" r="5" fill="#4f86c6"/>
+<circle cx="553.0" cy="400.0" r="5" fill="#4f86c6"/>
+<circle cx="567.0" cy="400.0" r="5" fill="#4f86c6"/>
+<text x="534" y="392" font-size="14" text-anchor="end" font-weight="normal" fill="#1f2937"><tspan font-style="italic">V</tspan><tspan font-size="9.8" dy="4.2" font-style="italic">2</tspan><tspan font-size="14" dy="-4.2">​</tspan></text>
+<path d="M 560 362 L 560 334" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#head)"/>
+<rect x="345" y="290" width="250" height="42" rx="7" fill="#fde2c4" stroke="#d9822b" stroke-width="1.6"/>
+<text x="470" y="316" font-size="14" text-anchor="middle" font-weight="normal" fill="#1f2937">scaled dot-product attention</text>
+<path d="M 470 290 L 470 266" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#head)"/>
+<rect x="453" y="214" width="34" height="48" rx="4" fill="#ffffff" stroke="#374151" stroke-width="1"/>
+<circle cx="463.0" cy="224.0" r="5" fill="#2bb3c0"/>
+<circle cx="477.0" cy="224.0" r="5" fill="#2bb3c0"/>
+<circle cx="463.0" cy="238.0" r="5" fill="#2bb3c0"/>
+<circle cx="477.0" cy="238.0" r="5" fill="#2bb3c0"/>
+<circle cx="463.0" cy="252.0" r="5" fill="#2bb3c0"/>
+<circle cx="477.0" cy="252.0" r="5" fill="#2bb3c0"/>
+<text x="494" y="236" font-size="14" text-anchor="start" font-weight="normal" fill="#1f2937">head<tspan font-style="italic"></tspan><tspan font-size="9.8" dy="4.2" font-style="italic">2</tspan><tspan font-size="14" dy="-4.2">​</tspan></text>
+<text x="494" y="254" font-size="12" text-anchor="start" font-weight="normal" fill="#6b7280"><tspan font-style="italic">T</tspan> × <tspan font-style="italic">d</tspan>/<tspan font-style="italic">H</tspan></text>
+<rect x="630" y="200" width="290" height="312" rx="14" fill="none" stroke="#9ca3af" stroke-width="1.3" stroke-dasharray="6 4"/>
+<text x="642" y="220" font-size="13" text-anchor="start" font-weight="bold" fill="#6b7280">head 3</text>
+<path d="M 775 530 L 775 512" fill="none" stroke="#374151" stroke-width="1.5"/>
+<path d="M 775 512 L 775 500" fill="none" stroke="#374151" stroke-width="1.5"/>
+<path d="M 685 500 L 865 500" fill="none" stroke="#374151" stroke-width="1.5"/>
+<path d="M 685 500 L 685 482" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#head)"/>
+<rect x="651" y="440" width="68" height="40" rx="7" fill="#fdecc8" stroke="#374151" stroke-width="1.2"/>
+<text x="685" y="466" font-size="16" text-anchor="middle" font-weight="normal" fill="#1f2937"><tspan font-style="italic">W</tspan><tspan font-size="11.2" dy="4.8" font-style="italic">3</tspan><tspan font-size="11.2" dx="-7.2" dy="-12.0" font-style="italic">q</tspan><tspan font-size="16" dy="7.2">​</tspan></text>
+<path d="M 685 440 L 685 414" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#head)"/>
+<rect x="668" y="362" width="34" height="48" rx="4" fill="#ffffff" stroke="#374151" stroke-width="1"/>
+<circle cx="678.0" cy="372.0" r="5" fill="#f2b632"/>
+<circle cx="692.0" cy="372.0" r="5" fill="#f2b632"/>
+<circle cx="678.0" cy="386.0" r="5" fill="#f2b632"/>
+<circle cx="692.0" cy="386.0" r="5" fill="#f2b632"/>
+<circle cx="678.0" cy="400.0" r="5" fill="#f2b632"/>
+<circle cx="692.0" cy="400.0" r="5" fill="#f2b632"/>
+<text x="659" y="392" font-size="14" text-anchor="end" font-weight="normal" fill="#1f2937"><tspan font-style="italic">Q</tspan><tspan font-size="9.8" dy="4.2" font-style="italic">3</tspan><tspan font-size="14" dy="-4.2">​</tspan></text>
+<path d="M 685 362 L 685 334" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#head)"/>
+<path d="M 775 500 L 775 482" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#head)"/>
+<rect x="741" y="440" width="68" height="40" rx="7" fill="#dcefd9" stroke="#374151" stroke-width="1.2"/>
+<text x="775" y="466" font-size="16" text-anchor="middle" font-weight="normal" fill="#1f2937"><tspan font-style="italic">W</tspan><tspan font-size="11.2" dy="4.8" font-style="italic">3</tspan><tspan font-size="11.2" dx="-7.2" dy="-12.0" font-style="italic">k</tspan><tspan font-size="16" dy="7.2">​</tspan></text>
+<path d="M 775 440 L 775 414" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#head)"/>
+<rect x="758" y="362" width="34" height="48" rx="4" fill="#ffffff" stroke="#374151" stroke-width="1"/>
+<circle cx="768.0" cy="372.0" r="5" fill="#5fa85a"/>
+<circle cx="782.0" cy="372.0" r="5" fill="#5fa85a"/>
+<circle cx="768.0" cy="386.0" r="5" fill="#5fa85a"/>
+<circle cx="782.0" cy="386.0" r="5" fill="#5fa85a"/>
+<circle cx="768.0" cy="400.0" r="5" fill="#5fa85a"/>
+<circle cx="782.0" cy="400.0" r="5" fill="#5fa85a"/>
+<text x="749" y="392" font-size="14" text-anchor="end" font-weight="normal" fill="#1f2937"><tspan font-style="italic">K</tspan><tspan font-size="9.8" dy="4.2" font-style="italic">3</tspan><tspan font-size="14" dy="-4.2">​</tspan></text>
+<path d="M 775 362 L 775 334" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#head)"/>
+<path d="M 865 500 L 865 482" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#head)"/>
+<rect x="831" y="440" width="68" height="40" rx="7" fill="#dbe8f7" stroke="#374151" stroke-width="1.2"/>
+<text x="865" y="466" font-size="16" text-anchor="middle" font-weight="normal" fill="#1f2937"><tspan font-style="italic">W</tspan><tspan font-size="11.2" dy="4.8" font-style="italic">3</tspan><tspan font-size="11.2" dx="-7.2" dy="-12.0" font-style="italic">v</tspan><tspan font-size="16" dy="7.2">​</tspan></text>
+<path d="M 865 440 L 865 414" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#head)"/>
+<rect x="848" y="362" width="34" height="48" rx="4" fill="#ffffff" stroke="#374151" stroke-width="1"/>
+<circle cx="858.0" cy="372.0" r="5" fill="#4f86c6"/>
+<circle cx="872.0" cy="372.0" r="5" fill="#4f86c6"/>
+<circle cx="858.0" cy="386.0" r="5" fill="#4f86c6"/>
+<circle cx="872.0" cy="386.0" r="5" fill="#4f86c6"/>
+<circle cx="858.0" cy="400.0" r="5" fill="#4f86c6"/>
+<circle cx="872.0" cy="400.0" r="5" fill="#4f86c6"/>
+<text x="839" y="392" font-size="14" text-anchor="end" font-weight="normal" fill="#1f2937"><tspan font-style="italic">V</tspan><tspan font-size="9.8" dy="4.2" font-style="italic">3</tspan><tspan font-size="14" dy="-4.2">​</tspan></text>
+<path d="M 865 362 L 865 334" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#head)"/>
+<rect x="650" y="290" width="250" height="42" rx="7" fill="#fde2c4" stroke="#d9822b" stroke-width="1.6"/>
+<text x="775" y="316" font-size="14" text-anchor="middle" font-weight="normal" fill="#1f2937">scaled dot-product attention</text>
+<path d="M 775 290 L 775 266" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#head)"/>
+<rect x="758" y="214" width="34" height="48" rx="4" fill="#ffffff" stroke="#374151" stroke-width="1"/>
+<circle cx="768.0" cy="224.0" r="5" fill="#7cb342"/>
+<circle cx="782.0" cy="224.0" r="5" fill="#7cb342"/>
+<circle cx="768.0" cy="238.0" r="5" fill="#7cb342"/>
+<circle cx="782.0" cy="238.0" r="5" fill="#7cb342"/>
+<circle cx="768.0" cy="252.0" r="5" fill="#7cb342"/>
+<circle cx="782.0" cy="252.0" r="5" fill="#7cb342"/>
+<text x="799" y="236" font-size="14" text-anchor="start" font-weight="normal" fill="#1f2937">head<tspan font-style="italic"></tspan><tspan font-size="9.8" dy="4.2" font-style="italic">3</tspan><tspan font-size="14" dy="-4.2">​</tspan></text>
+<text x="799" y="254" font-size="12" text-anchor="start" font-weight="normal" fill="#6b7280"><tspan font-style="italic">T</tspan> × <tspan font-style="italic">d</tspan>/<tspan font-style="italic">H</tspan></text>
+<rect x="418" y="92" width="34" height="48" rx="4" fill="#ffffff" stroke="#374151" stroke-width="1"/>
+<circle cx="428.0" cy="102.0" r="5" fill="#e3b505"/>
+<circle cx="442.0" cy="102.0" r="5" fill="#e3b505"/>
+<circle cx="428.0" cy="116.0" r="5" fill="#e3b505"/>
+<circle cx="442.0" cy="116.0" r="5" fill="#e3b505"/>
+<circle cx="428.0" cy="130.0" r="5" fill="#e3b505"/>
+<circle cx="442.0" cy="130.0" r="5" fill="#e3b505"/>
+<rect x="452" y="92" width="34" height="48" rx="4" fill="#ffffff" stroke="#374151" stroke-width="1"/>
+<circle cx="462.0" cy="102.0" r="5" fill="#2bb3c0"/>
+<circle cx="476.0" cy="102.0" r="5" fill="#2bb3c0"/>
+<circle cx="462.0" cy="116.0" r="5" fill="#2bb3c0"/>
+<circle cx="476.0" cy="116.0" r="5" fill="#2bb3c0"/>
+<circle cx="462.0" cy="130.0" r="5" fill="#2bb3c0"/>
+<circle cx="476.0" cy="130.0" r="5" fill="#2bb3c0"/>
+<rect x="486" y="92" width="34" height="48" rx="4" fill="#ffffff" stroke="#374151" stroke-width="1"/>
+<circle cx="496.0" cy="102.0" r="5" fill="#7cb342"/>
+<circle cx="510.0" cy="102.0" r="5" fill="#7cb342"/>
+<circle cx="496.0" cy="116.0" r="5" fill="#7cb342"/>
+<circle cx="510.0" cy="116.0" r="5" fill="#7cb342"/>
+<circle cx="496.0" cy="130.0" r="5" fill="#7cb342"/>
+<circle cx="510.0" cy="130.0" r="5" fill="#7cb342"/>
+<text x="402" y="118" font-size="14" text-anchor="end" font-weight="normal" fill="#1f2937">concat</text>
+<text x="402" y="136" font-size="12" text-anchor="end" font-weight="normal" fill="#6b7280"><tspan font-style="italic">T</tspan> × <tspan font-style="italic">d</tspan></text>
+<path d="M 165 214 L 165 175 L 435 175 L 435 144" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#head)"/>
+<path d="M 470 214 L 470 175 L 469 175 L 469 144" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#head)"/>
+<path d="M 775 214 L 775 175 L 503 175 L 503 144" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#head)"/>
+<path d="M 520 117 L 558 117" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#head)"/>
+<rect x="560" y="95" width="80" height="44" rx="7" fill="#f3f4f6" stroke="#374151" stroke-width="1.2"/>
+<text x="600" y="122" font-size="17" text-anchor="middle" font-weight="normal" fill="#1f2937"><tspan font-style="italic">W</tspan><tspan font-size="11.9" dy="-6.8" font-style="italic">o</tspan><tspan font-size="17" dy="6.8">​</tspan></text>
+<text x="600" y="158" font-size="12" text-anchor="middle" font-weight="normal" fill="#6b7280"><tspan font-style="italic">d</tspan> × <tspan font-style="italic">d</tspan></text>
+<path d="M 640 117 L 678 117" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#head)"/>
+<rect x="680" y="92" width="102" height="54" rx="4" fill="#ffffff" stroke="#374151" stroke-width="1"/>
+<circle cx="691.0" cy="103.0" r="6" fill="#7a5ea8"/>
+<circle cx="707.0" cy="103.0" r="6" fill="#7a5ea8"/>
+<circle cx="723.0" cy="103.0" r="6" fill="#7a5ea8"/>
+<circle cx="739.0" cy="103.0" r="6" fill="#7a5ea8"/>
+<circle cx="755.0" cy="103.0" r="6" fill="#7a5ea8"/>
+<circle cx="771.0" cy="103.0" r="6" fill="#7a5ea8"/>
+<circle cx="691.0" cy="119.0" r="6" fill="#7a5ea8"/>
+<circle cx="707.0" cy="119.0" r="6" fill="#7a5ea8"/>
+<circle cx="723.0" cy="119.0" r="6" fill="#7a5ea8"/>
+<circle cx="739.0" cy="119.0" r="6" fill="#7a5ea8"/>
+<circle cx="755.0" cy="119.0" r="6" fill="#7a5ea8"/>
+<circle cx="771.0" cy="119.0" r="6" fill="#7a5ea8"/>
+<circle cx="691.0" cy="135.0" r="6" fill="#7a5ea8"/>
+<circle cx="707.0" cy="135.0" r="6" fill="#7a5ea8"/>
+<circle cx="723.0" cy="135.0" r="6" fill="#7a5ea8"/>
+<circle cx="739.0" cy="135.0" r="6" fill="#7a5ea8"/>
+<circle cx="755.0" cy="135.0" r="6" fill="#7a5ea8"/>
+<circle cx="771.0" cy="135.0" r="6" fill="#7a5ea8"/>
+<text x="792" y="112" font-size="17" text-anchor="start" font-weight="normal" fill="#1f2937"><tspan font-style="italic">X̂</tspan></text>
+<text x="792" y="130" font-size="12" text-anchor="start" font-weight="normal" fill="#6b7280"><tspan font-style="italic">T</tspan> × <tspan font-style="italic">d</tspan></text>
+<text x="470" y="40" font-size="14" text-anchor="middle" font-weight="normal" fill="#6b7280">Each head attends with its own projections. The output projection mixes the concatenated heads.</text>
+</svg>

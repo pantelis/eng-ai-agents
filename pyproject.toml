@@ -22,15 +22,17 @@ classifiers = [
     "Programming Language :: Python :: 3.12",
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
 ]
-requires-python = ">=3.11, <3.12.4"
+requires-python = ">=3.11"
 dependencies = [
     "datasets>=3.6.0",
     "filterpy>=1.4.5",
     "foxglove>=0.1.10",
+    "huggingface_hub>=0.30",
     "ipykernel>=6.29.0",
     "jupyterlab>=4.3.4",
     "papermill>=2.6.0",
     "pyyaml>=6.0",
+    "safetensors>=0.4",
     "scipy>=1.17.0",
 ]
 
@@ -88,9 +90,6 @@ dev = [
     "pre-commit>=4.0.0",
 ]
 
-[project.scripts]
-eng-ai-agents-cli = "eng-ai-agents.commands.cli:main"
-
 [tool.uv]
 dev-dependencies = [
     "pytest>=9.0.3",
@@ -105,7 +104,7 @@ dev-dependencies = [
 allow-direct-references = true
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/eng-ai-agents"]
+packages = ["src/eng_ai_agents"]
 
 [tool.hatch.build.targets.sdist]
 include = [
