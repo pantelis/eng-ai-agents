@@ -2,8 +2,9 @@ FROM dromni/nerfstudio:1.1.4
 
 # Upgrade nerfstudio to Blackwell-compatible fork (PR #3653)
 # Adds torch-2.8.0+cu128 / sm_120 support for RTX 50XX / Blackwell GPUs
+# Pinned to the head of its main branch on 2026-12-17, so rebuilds stay reproducible
 RUN pip install --no-cache-dir \
-    git+https://github.com/nicogorlo/nerfstudio.git@main
+    git+https://github.com/nicogorlo/nerfstudio.git@8a04095c99bfe51c4237d65e30d66477a4320e83
 
 # Execution infrastructure (papermill + W&B + HF Hub)
 RUN pip install --no-cache-dir \

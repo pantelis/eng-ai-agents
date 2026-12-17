@@ -1,5 +1,5 @@
 #FROM debian:bookworm-slim as builder
-FROM mcr.microsoft.com/vscode/devcontainers/python:dev-3.11-bookworm
+FROM mcr.microsoft.com/vscode/devcontainers/python:dev-3.12-bookworm
 
 # Build argument for UV extras (cpu or cu128)
 ARG UV_EXTRA=cpu
@@ -85,7 +85,7 @@ RUN mkdir -p /etc/pip
 RUN pip3 list --format=freeze > /etc/pip/constraint.txt
 
 # Install UV with caching
-COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
+COPY --from=ghcr.io/astral-sh/uv:0.13.17 /uv /uvx /bin/
 
 # Install Node.js (required for some Quarto extensions)
 RUN curl -fsSL https://deb.nodesource.com/setup_22.x | bash - \

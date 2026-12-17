@@ -208,13 +208,11 @@ RUN ln -s ~/.Xauthority:ro ~/.Xauthority
 
 # Install uv for modern Python package management (as root)
 USER root
-COPY --from=ghcr.io/astral-sh/uv:latest --chown=${USERNAME}: /uv /uvx /bin/
+COPY --from=ghcr.io/astral-sh/uv:0.13.17 --chown=${USERNAME}: /uv /uvx /bin/
 
 # Copy the constraint file - we respect the existing package versions
 RUN mkdir -p /etc/pip
 RUN pip list --format=freeze > /etc/pip/constraint.txt
-# This is a workaround to avoid issues with fsspec version 2025.5.1 as it conflicts with HF datasets 3.6.0
-RUN sed -i 's/^fsspec==2025\.5\.1$/fsspec==2025.3.0/' /etc/pip/constraint.txt
 
 # Install Node.js (required for some Quarto extensions)
 RUN curl -fsSL https://deb.nodesource.com/setup_22.x | bash - \

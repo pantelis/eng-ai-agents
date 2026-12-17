@@ -155,7 +155,8 @@ def _download(repo_id: str, version: str, repo_type: str) -> pathlib.Path | None
     except ImportError:
         pass
     try:
-        import httpx
+        # httpx2 in huggingface_hub 2.x, httpx in late 1.x releases
+        from huggingface_hub.utils import httpx
 
         unreachable += (httpx.TransportError,)
     except ImportError:

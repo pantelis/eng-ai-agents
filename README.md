@@ -27,7 +27,7 @@ make start                    # Must run inside container (uses uv package manag
 source .venv/bin/activate     # Activate the virtual environment
 ```
 
-**Critical Note:** The `make start` command (and `make venv-recreate`) must be executed from within the devcontainer, not on the host machine. The Makefile uses the `uv` package manager which is only available inside the container and respects container-specific constraints.
+**Critical Note:** The `make start` command (and `make venv-recreate`) must be executed from within the devcontainer, not on the host machine. The Makefile uses the `uv` package manager which is only available inside the container, and it installs the versions pinned in `uv.lock`.
 
 ## Running with Docker Compose (without VS Code)
 
