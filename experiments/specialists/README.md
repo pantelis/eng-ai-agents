@@ -100,3 +100,37 @@ needs for this and explains them.
 A version may be adopted after at least 100 episodes, when its gain is above 2.3 standard errors and it has lost at
 most 10 points on the usual machine since the start. The scripts skip this check. The agent may also start from
 PicoVLA-C, and the scripts start from PicoVLA-D only.
+
+The server plays two episodes before the session starts, so a broken GPU ends the run. The container uses the GPU that Ray
+assigned to the job.
+
+### Results, three seeds
+
+Delivery in percent on the changed machine / the usual machine, as a mean over seeds 0, 1 and 2 with 500 hidden episodes each.
+The agent is Claude Code with Qwen4-35B-A3B.
+
+| Scenario | `unchanged` | Agent | `always_grpo` | `always_randomize` | `random_recipe` | `told` |
+|---|---|---|---|---|---|---|
+| light | 39.5 / 70.1 | 60.7 / 74.4 | 52.2 / 83.7 | 73.8 / 70.7 | 71.4 / 71.7 | 85.7 / 75.7 |
+| position | 3.7 / 70.9 | 43.3 / 66.2 | 8.5 / 85.5 | 59.7 / 71.7 | 11.2 / 77.3 | 86.5 / 45.3 |
+| size | 8.2 / 70.9 | 42.7 / 63.5 | 15.3 / 83.4 | 73.7 / 69.9 | 13.1 / 75.1 | 87.8 / 29.2 |
+| dynamics | 0.0 / 70.1 | 22.7 / 67.4 | 0.1 / 83.9 | 26.3 / 70.4 | 7.4 / 66.2 | 42.5 / 3.3 |
+| nothing | 70.1 | 79.5 | 83.7 | 73.7 | 72.6 | 85.2 |
+
+| Scenario | Agent, seeds 0, 1, 2 |
+|---|---|
+| light | 66.8, 80.0, 35.4 |
+| position | 64.2, 62.6, 3.0 |
+| size | 0.0, 62.4, 65.6 |
+| dynamics | 0.0, 34.4, 33.6 |
+| nothing | 79.4, 77.8, 81.4 |
+
+The agent measured the change correctly in all 15 runs. With a change, it is better than `unchanged` in 9 of 12 runs, and
+better than `always_randomize` in 3, equal in 1 and worse in 8.
+
+- In position 2, size 0 and dynamics 0 the agent submitted the original. It had better versions, but they lost more than
+  10 points on the usual machine.
+- In light 2 the conversation no longer fit the model's context, and the agent ended without a submission. The score is
+  that of its last adopted version.
+- An earlier light 2 run is not counted. All its simulator calls failed, so the agent could not train. The likely cause is
+  that the container used the node's older GPU. That run led to the two checks above.
