@@ -81,6 +81,17 @@ notebooks = [
     "rerun-sdk==0.41.0",
     "kaleido>=1.0.0",
 ]
+# the claw machine and its specialists: eng_ai_agents.specialists
+clawgrab = [
+    "torch>=2.7.0",
+    "numpy>=1.26",
+    "newton[sim]==1.6.0",
+]
+# the agent that trains and swaps specialists: eng_ai_agents.orchestrator
+orchestrator = [
+    "eng-ai-agents[clawgrab]",
+    "mcp>=2.3.0",
+]
 dev = [
     "pytest>=9.0.3",
     "pytest-cov>=5.0.0",

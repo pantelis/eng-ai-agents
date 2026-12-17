@@ -1,0 +1,36 @@
+schema_version = "1.1"
+artifacts = [{ source = "/session", service = "claw" }]
+
+[task]
+name = "aegean-ai/claw-SCENARIO"
+description = "A claw machine may have changed. Find out, and retrain its specialist."
+
+[metadata]
+category = "robotics"
+tags = ["mcp", "gpu", "robotics"]
+
+[verifier]
+environment_mode = "separate"
+timeout_sec = 1800.0
+
+[verifier.env]
+CLAW_SCENARIO = "SCENARIO"
+CLAW_SEED = "${CLAW_SEED}"
+
+[verifier.environment]
+build_timeout_sec = 3600.0
+cpus = 2
+memory_mb = 6144
+
+[agent]
+timeout_sec = 14400.0
+
+[environment]
+build_timeout_sec = 3600.0
+cpus = 1
+memory_mb = 2048
+
+[[environment.mcp_servers]]
+name = "claw"
+transport = "streamable-http"
+url = "http://claw:8000/mcp"
