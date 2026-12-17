@@ -287,7 +287,7 @@ notebooks:
   duration_seconds: 2.3
 - source: aiml-common/lectures/imitation-learning/behavioral-cloning/index.ipynb
   notebook: imitation-learning/behavioral-cloning/behavioral-cloning.ipynb
-  code_cells: 12
+  code_cells: 11
   environment: torch.dev.gpu
   description: "BC with CarRacing-v3 \u2014 PPO training metrics callback and plots"
 - source: aiml-common/lectures/vlm/clip/zero-shot/index.ipynb
@@ -1191,16 +1191,6 @@ notebooks:
   code_cells: 10
   environment: torch.dev.gpu
   description: Behavioral cloning and PPO on a minimal VLA in the ClawGrab task
-- source: aiml-common/lectures/vla/action-representations/index.ipynb
-  notebook: vla/action-representations/index.ipynb
-  code_cells: 9
-  environment: torch.dev.gpu
-  description: Robot datasets and discrete action bins on the ClawGrab task
-- source: aiml-common/lectures/vla/action-chunks/index.ipynb
-  notebook: vla/action-chunks/index.ipynb
-  code_cells: 10
-  environment: torch.dev.gpu
-  description: Regression heads and action chunks on the ClawGrab task
 - source: aiml-common/lectures/vla/grpo-vla/index.ipynb
   notebook: vla/grpo-vla/index.ipynb
   code_cells: 10
@@ -1237,11 +1227,6 @@ notebooks:
   code_cells: 8
   environment: torch.dev.gpu
   description: 'Belief updates and belief-space planning for a robot in a 4x4 room.'
-- source: aiml-common/lectures/vla/minivla/index.ipynb
-  notebook: vla/minivla/index.ipynb
-  code_cells: 11
-  environment: torch.dev.gpu
-  description: MiniVLA cloned on the ClawGrab task, covariate shift and DAgger
 - source: aiml-common/lectures/imitation-learning/behavioral-cloning/index.ipynb
   notebook: imitation-learning/behavioral-cloning/index.ipynb
   code_cells: 11
@@ -1272,3 +1257,23 @@ notebooks:
   code_cells: 15
   environment: torch.dev.gpu
   description: Q-learning on the 4x3 gridworld, cliff walking and maximization bias
+- source: aiml-common/lectures/imitation-learning/distribution-shift/index.ipynb
+  notebook: imitation-learning/distribution-shift/index.ipynb
+  code_cells: 9
+  environment: torch.dev.gpu
+  description: 'Two reasons why a cloned policy meets states it never saw'
+- source: aiml-common/lectures/vla/domain-randomization/index.ipynb
+  notebook: vla/domain-randomization/index.ipynb
+  code_cells: 14
+  environment: torch.dev.gpu
+  description: 'Training a policy on randomized environments and testing how well it generalizes'
+- source: aiml-common/lectures/vla/picovla-c/index.ipynb
+  notebook: vla/picovla-c/index.ipynb
+  code_cells: 18
+  environment: torch.dev.gpu
+  description: 'A flow-matching VLA compared with its discrete sibling'
+- source: aiml-common/lectures/vla/picovla/index.ipynb
+  notebook: vla/picovla/index.ipynb
+  code_cells: 20
+  environment: torch.dev.gpu
+  description: 'A small VLA cloned from demonstrations on a claw machine'
