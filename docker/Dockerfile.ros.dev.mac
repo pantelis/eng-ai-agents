@@ -193,7 +193,7 @@ RUN echo 'alias python="python3"' >> ~/.bashrc && \
 
 # Install UV for modern Python package management (as root)
 USER root
-COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
+COPY --from=ghcr.io/astral-sh/uv:0.13.17 /uv /uvx /bin/
 
 # Copy the constraint file
 RUN mkdir -p /etc/pip && \

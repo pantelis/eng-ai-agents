@@ -22,12 +22,12 @@ classifiers = [
     "Programming Language :: Python :: 3.12",
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
 ]
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 dependencies = [
     "datasets>=3.6.0",
-    "filterpy>=1.4.5",
+    "filterpy>=1.4.5,<2",
     "foxglove>=0.1.10",
-    "huggingface_hub>=0.30",
+    "huggingface_hub>=2.4",
     "ipykernel>=6.29.0",
     "jupyterlab>=4.3.4",
     "papermill>=2.6.0",
@@ -60,14 +60,16 @@ notebooks = [
     "scikit-image>=0.22.0",
     "gymnasium>=0.29.0",
     "minigrid>=2.3.0",
-    "ray[default]>=2.10.0",
+    # match the Ray cluster (2.60.1); a client of another version cannot connect
+    "ray[default]==2.60.1",
     "umap-learn>=0.5.0",
     "trl>=0.12.0",
     "peft>=0.19.0",
     "trackio",
-    "torchvision>=0.20.0",
-    # match the venv torch; the conda torchaudio is built for an older torch
-    "torchaudio>=2.5.0",
+    # keep these three equal to the versions in docker/Dockerfile.torch.dev.gpu
+    "torch==2.14.1",
+    "torchvision==0.29.1",
+    "torchaudio==2.11.0",
     # TrainingArguments(report_to=["tensorboard"]) in the GRPO notebooks
     "tensorboard>=2.15.0",
     "num2words>=0.5.13",
@@ -78,6 +80,8 @@ notebooks = [
     "duckdb>=1.1.0",
     "torchmetrics>=1.4.0",
     "newton[sim]==1.6.0",
+    # the version newton 1.6.0 was tested with here; newer warp goes with newer newton
+    "warp-lang==1.18.0",
     "rerun-sdk==0.41.0",
     "kaleido>=1.0.0",
 ]
@@ -101,8 +105,8 @@ dev = [
     "pre-commit>=4.0.0",
 ]
 
-[tool.uv]
-dev-dependencies = [
+[dependency-groups]
+dev = [
     "pytest>=9.0.3",
     "pytest-cov>=5.0.0", 
     "pytest-xdist>=3.0.0",
@@ -155,13 +159,13 @@ ignore = [
 
 [tool.ruff.lint.per-file-ignores]
 "__init__.py" = ["E402", "F401", "F403", "F811"]
-"src/eng-ai-agents/file_utils.py" = ["F401"]
-"src/eng-ai-agents/utils/dummy_*.py" = ["F401"]
+"src/eng_ai_agents/file_utils.py" = ["F401"]
+"src/eng_ai_agents/utils/dummy_*.py" = ["F401"]
 "tests/*" = ["S101", "ARG", "PLR2004"]
 
 [tool.ruff.lint.isort]
 lines-after-imports = 2
-known-first-party = ["eng-ai-agents"]
+known-first-party = ["eng_ai_agents"]
 force-single-line = false
 split-on-trailing-comma = true
 
@@ -207,7 +211,7 @@ minversion = "8.0"
 addopts = [
     "--strict-markers",
     "--strict-config",
-    "--cov=eng-ai-agents",
+    "--cov=eng_ai_agents",
     "--cov-report=term-missing",
     "--cov-report=html",
     "--cov-report=xml",
@@ -216,9 +220,8 @@ testpaths = ["tests"]
 python_files = ["test_*.py"]
 python_classes = ["Test*"]
 python_functions = ["test_*"]
-python_paths = ["src"]
+pythonpath = ["src"]
 doctest_optionflags = ["NUMBER", "NORMALIZE_WHITESPACE", "ELLIPSIS"]
-doctest_glob = "**/*.md"
 markers = [
     "flash_attn_test: marks tests related to flash attention (deselect with '-m \"not flash_attn_test\"')",
     "slow: marks tests as slow (deselect with '-m \"not slow\"')",
@@ -231,7 +234,7 @@ filterwarnings = [
 ]
 
 [tool.coverage.run]
-source = ["src/eng-ai-agents"]
+source = ["src/eng_ai_agents"]
 branch = true
 omit = [
     "*/tests/*",

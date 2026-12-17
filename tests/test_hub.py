@@ -100,7 +100,7 @@ def test_dataset_load_missing_builds_without_publishing(fake_hub, monkeypatch):
 
 
 def _http_error(status):
-    import httpx
+    from huggingface_hub.utils import httpx
     from huggingface_hub.errors import HfHubHTTPError
 
     request = httpx.Request("GET", "https://huggingface.co/x")
@@ -109,7 +109,7 @@ def _http_error(status):
 
 @pytest.mark.parametrize("kind", ["repo", "revision"])
 def test_download_missing_returns_none(monkeypatch, capsys, kind):
-    import httpx
+    from huggingface_hub.utils import httpx
     import huggingface_hub
     from huggingface_hub.errors import RepositoryNotFoundError, RevisionNotFoundError
 
@@ -168,7 +168,7 @@ def test_download_other_http_errors_propagate(monkeypatch, status):
 
 
 def _not_found(cls, status):
-    import httpx
+    from huggingface_hub.utils import httpx
 
     request = httpx.Request("GET", "https://huggingface.co/x")
     return cls("denied", response=httpx.Response(status, request=request))

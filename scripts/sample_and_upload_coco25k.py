@@ -222,8 +222,7 @@ def upload_to_hf(
 ) -> None:
     """
     Stage images + annotation into a local folder tree, then use
-    upload_large_folder() which handles chunking, retries, and resumability
-    automatically — the correct approach for 25k files.
+    upload_folder(), which huggingface_hub 2.x recommends for large folders too.
     """
     print(f"\n[5/5] Staging {len(image_paths)} images for upload ...")
     images_dest = upload_dir / "images"
@@ -245,8 +244,8 @@ def upload_to_hf(
     import shutil
     shutil.copy2(annotation_json, ann_dest / annotation_json.name)
 
-    print(f"  Uploading via upload_large_folder to {REPO_ID} ...")
-    api.upload_large_folder(
+    print(f"  Uploading via upload_folder to {REPO_ID} ...")
+    api.upload_folder(
         folder_path=str(upload_dir),
         repo_id=REPO_ID,
         repo_type=REPO_TYPE,

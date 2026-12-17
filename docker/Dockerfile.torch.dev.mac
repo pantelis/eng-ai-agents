@@ -7,7 +7,7 @@
 #       For GPU-accelerated training, run PyTorch natively on macOS.
 # =============================================================================
 
-FROM mcr.microsoft.com/vscode/devcontainers/python:dev-3.11-bookworm
+FROM mcr.microsoft.com/vscode/devcontainers/python:dev-3.12-bookworm
 
 # Build arguments
 ARG UV_EXTRA=cpu
@@ -95,7 +95,7 @@ RUN mkdir -p /etc/pip && \
     pip list --format=freeze > /etc/pip/constraint.txt
 
 # Install UV for modern Python package management
-COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
+COPY --from=ghcr.io/astral-sh/uv:0.13.17 /uv /uvx /bin/
 
 # Install Node.js (required for some Quarto extensions)
 RUN curl -fsSL https://deb.nodesource.com/setup_22.x | bash - \

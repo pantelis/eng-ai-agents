@@ -9,15 +9,15 @@ check_dirs := examples tests src utils
 VENV_DIR := $(or $(UV_PROJECT_ENVIRONMENT),.venv)
 VENV_PY := $(VENV_DIR)/bin/python
 UV := $(shell which uv)
-# Find Python 3.11+ (prefer conda, then /usr/local, then system)
+# Find Python 3.12+ (prefer conda, then /usr/local, then system)
 PYTHON := $(shell \
 	for cmd in /opt/conda/bin/python3 /usr/local/bin/python /usr/bin/python3; do \
-		if [ -x "$$cmd" ] && $$cmd --version 2>/dev/null | grep -qE "3\.(1[1-9]|[2-9][0-9])"; then \
+		if [ -x "$$cmd" ] && $$cmd --version 2>/dev/null | grep -qE "3\.(1[2-9]|[2-9][0-9])"; then \
 			echo $$cmd; \
 			exit 0; \
 		fi; \
 	done; \
-	command -v python3.12 2>/dev/null || command -v python3.11 2>/dev/null || echo python3)
+	command -v python3.13 2>/dev/null || command -v python3.12 2>/dev/null || echo python3)
 
 # Create venv with access to system packages (from stage 0 container)
 $(VENV_DIR)/bin/activate:
@@ -27,14 +27,13 @@ $(VENV_DIR)/bin/activate:
 venv: $(VENV_DIR)/bin/activate
 
 # Installation targets
+# The install targets install the versions in uv.lock. --inexact leaves other
+# packages you installed in place.
 install: venv
-	$(UV) pip install -e . 
-
-#$(CONSTRAINTS)
+	$(UV) sync --frozen --inexact --no-dev
 
 install-dev: venv
-	$(UV) pip install -e ".[dev]" 
-#$(CONSTRAINTS)
+	$(UV) sync --frozen --inexact
 
 
 # Development workflow targets
@@ -48,7 +47,7 @@ lint-check: venv
 	$(VENV_DIR)/bin/ruff check $(check_dirs)
 
 type-check: venv
-	$(VENV_DIR)/bin/mypy src/eng-ai-agents
+	$(VENV_DIR)/bin/mypy src/eng_ai_agents
 
 # Combined quality checks
 quality: lint-check type-check
@@ -75,17 +74,18 @@ test:
 	$(UV) run pytest
 
 test-cov:
-	$(UV) run pytest --cov=eng-ai-agents --cov-report=html --cov-report=term
+	$(UV) run pytest --cov=eng_ai_agents --cov-report=html --cov-report=term
 
 test-examples:
 	$(UV) run pytest examples/
 
 # Dependency management
-deps-update: venv
-	$(UV) pip compile pyproject.toml --upgrade $(CONSTRAINTS)
+# Move uv.lock to the newest allowed versions, then run make deps-sync
+deps-update:
+	$(UV) lock --upgrade
 
 deps-sync: venv
-	$(UV) pip compile pyproject.toml $(CONSTRAINTS) | $(UV) pip sync -
+	$(UV) sync --frozen --inexact
 
 deps-table-update: venv
 	$(VENV_PY) utils/update_dependency_table.py
@@ -112,24 +112,18 @@ venv-recreate:
 
 # Docker targets
 docker-build-gpu:
-	docker build -f docker/Dockerfile.nvidia.dgpu -t eng-ai-agents:gpu .
+	docker compose build torch.dev.gpu
 
 docker-build-cpu:
-	docker build -f docker/Dockerfile.cpu.amd64 -t eng-ai-agents:cpu .
+	docker compose build torch.dev.cpu
 
 docker-build: docker-build-gpu docker-build-cpu
 
 docker-run-gpu:
-	docker run --gpus all -it --rm \
-		-v $(PWD):/workspace \
-		-w /workspace \
-		eng-ai-agents:gpu
+	docker compose run --rm torch.dev.gpu bash
 
 docker-run-cpu:
-	docker run -it --rm \
-		-v $(PWD):/workspace \
-		-w /workspace \
-		eng-ai-agents:cpu
+	docker compose run --rm torch.dev.cpu bash
 
 # Development setup
 setup-dev: install-dev
@@ -143,13 +137,14 @@ ci-test: test-cov
 start:
 	$(MAKE) venv-recreate
 	$(MAKE) deps-sync
-	$(MAKE) install
 	$(VENV_PY) -m ipykernel install --user --name python3 --display-name "Python 3 (eng-ai-agents)"
 	@echo "To activate the virtual environment, run: source $(VENV_DIR)/bin/activate"
 
-# Install notebook dependencies and register kernel
+# Install the notebook dependencies from uv.lock and register the kernel.
+# --frozen keeps every container on the locked versions; --inexact leaves other
+# packages you installed in place.
 install-notebooks: venv
-	$(UV) pip install -e ".[notebooks]"
+	$(UV) sync --frozen --inexact --no-dev --extra notebooks
 	$(VENV_PY) -m ipykernel install --user --name python3 --display-name "Python 3 (eng-ai-agents)"
 
 # Notebook execution targets

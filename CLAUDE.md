@@ -20,8 +20,7 @@ Educational Docker-based development environment for AI/ML and robotics courses.
 ### Key Constraints
 - **Python environment setup** (`make start`, `make venv-recreate`) must run inside the container
 - The Makefile uses `uv` package manager which is only available in the container
-- Virtual environment at `.venv` has system-site-packages access to container-installed packages
-- UV package manager respects container constraints (`/etc/pip/constraint.txt`)
+- The make targets install the versions in `uv.lock` into `.venv-container` (`.venv` outside a container)
 
 ### Host vs. Container Operations
 - **Inside Container**: All make commands, Python development, package management
@@ -56,8 +55,8 @@ make test-cov                 # Pytest with coverage (HTML + terminal)
 
 ### Dependencies
 ```bash
-make deps-sync                # Sync dependencies from lock file
-make deps-update              # Update dependencies
+make deps-sync                # Install the core and dev dependencies from uv.lock
+make deps-update              # Move uv.lock to the newest allowed versions
 make venv-recreate            # Clean and recreate venv (MUST run in container)
 ```
 
@@ -100,13 +99,24 @@ the eaia site repo. Notebooks under `notebooks/` are published here by eaia's
   instructor-only and stay in eaia.
 
 ### Package Management
-Uses **UV** package manager with constraints from base Docker image (`/etc/pip/constraint.txt`). Virtual environment at `.venv` with system-site-packages access.
+Dependencies are declared in `pyproject.toml` and pinned in `uv.lock`. Every install target
+runs `uv sync --frozen --inexact`, so each container gets the locked versions, and packages you
+installed yourself stay in place. After changing `pyproject.toml`, run `uv lock` inside the
+container and commit `uv.lock` with it.
+
+Some versions are held on purpose, each with a comment in `pyproject.toml`:
+
+- torch, torchvision and torchaudio match the build in the `torch.dev.gpu` base image (CUDA 13.0).
+  gpu-node-1 and gpu-node-2 run driver 580; newer torch wheels are built for CUDA 13.2.
+- `ray` matches the version of the Ray cluster, because a client of another version cannot connect.
+- newton stays at 1.6.0, with the warp-lang it was tested with. Newton 1.7 to 1.9 change physics
+  defaults and remove APIs that the kinematics and VLA notebooks use.
 
 ## Code Style
 
 - **Formatter/Linter**: Ruff (line length: 119)
 - **Type Checker**: MyPy strict mode
-- **Python**: 3.11 or newer
+- **Python**: 3.12 or newer
 
 Key ruff rules enabled: E, W, F, I, C, N, UP, B, A, S, T20, SIM, ARG, PTH, PL, RUF
 
@@ -165,11 +175,11 @@ All output dirs are gitignored via `notebooks/**/output/`.
 ### Prerequisites (Inside Container)
 ```bash
 make start                    # Initial environment setup
-make install-notebooks        # Install notebook deps (matplotlib, sklearn, etc.) + register kernel
+make install-notebooks        # Install the notebooks extra from uv.lock and register the kernel
 ```
 
 ### Adding Notebook Dependencies
-Notebook-specific packages (matplotlib, seaborn, scikit-learn, etc.) live in `pyproject.toml` under `[project.optional-dependencies] notebooks`. Add new packages there and re-run `make install-notebooks`.
+Notebook-specific packages (matplotlib, seaborn, scikit-learn, etc.) live in `pyproject.toml` under `[project.optional-dependencies] notebooks`. Add new packages there, run `uv lock`, and re-run `make install-notebooks`.
 
 ## Port Mappings (configurable via .env)
 
