@@ -1,0 +1,26 @@
+# The claw machine runs next to the agent's container, so the agent reaches it only through its tools.
+services:
+  main:
+    depends_on:
+      claw:
+        condition: service_healthy
+  claw:
+    build:
+      context: ./claw
+    environment:
+      CLAW_SCENARIO: SCENARIO
+      CLAW_SEED: ${CLAW_SEED:?set CLAW_SEED}
+      CLAW_FOLDER: /session
+      CLAW_TRANSPORT: streamable-http
+      CLAW_ADDRESS: 0.0.0.0
+      CLAW_HOSTS: claw:8000
+    expose: ["8000"]
+    deploy:
+      resources:
+        reservations:
+          devices: [{ driver: nvidia, device_ids: ["${CLAW_GPU:?set CLAW_GPU}"], capabilities: [gpu] }]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('localhost', 8000), timeout=2).close()"]
+      interval: 5s
+      timeout: 5s
+      retries: 120
