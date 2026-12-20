@@ -69,7 +69,7 @@ accepted and round trip.
 
 **Extra keys in `meta/episodes`.** The public `save_episode` cannot write them. The metadata
 writer only emits episode_index, tasks, length, chunk and file indices, frame ranges and
-`stats/*`. A post-hoc rewrite is possible but rejected (see Decisions). When I added `layout_id`,
+`stats/*`. A post-hoc rewrite of `meta/episodes` is a rejected route. Do not rely on it; the episode fields go in `meta/clawgrab_episodes.parquet`. When I added `layout_id`,
 `episode_seed` (uint64, including a value above 2**63) and `split` columns to
 `meta/episodes/chunk-000/file-000.parquet` after `finalize()`, a reload exposed them in
 `meta.episodes` with the values intact.
@@ -81,8 +81,9 @@ clean relative POSIX path.
 **File count.** lerobot packs frames into a few large parquet files, rolling over at
 `data_files_size_in_mb` (default 100 MB, `DEFAULT_DATA_FILE_SIZE_IN_MB` in
 `datasets/utils.py`), with at most 1000 files per chunk. It never writes one file per frame.
-For about 66,000 frames of 64 x 64 PNGs (a few KB each, at most about 12 KB for noise), the
-total is under 1 GB, so roughly 1 to 10 data files plus one episodes file and four small meta
+These numbers are estimates, extrapolated from a 10-frame dataset and not measured at full
+size. For about 66,000 frames of 64 x 64 PNGs (a few KB each, at most about 12 KB for noise),
+the total is under 1 GB, so roughly 1 to 10 data files plus one episodes file and four small meta
 files. Hugging Face limits a repository to about 100,000 files, so this is far below the
 limit, even for all subsets (about 130,000 frames).
 
@@ -93,18 +94,28 @@ limit, even for all subsets (about 130,000 frames).
 2. **Episode table (ruling, supersedes the earlier plan):** do not rewrite `meta/episodes`,
    because lerobot owns that file and the rewrite is not an API. Put every ClawGrab
    per-episode field in our own file, `meta/clawgrab_episodes.parquet`, one row per episode
-   keyed by `episode_index`, written after `finalize()`. The fields are `split`, `layout_id`,
-   `episode_seed` (uint64), the reset arguments, `length`, `end_reason`, the counters,
-   `first_close_step`, `source`, `noise_rate`, `final_image` (PNG bytes) and `final_state`.
+   keyed by `episode_index`, written after `finalize()`. The fields are the agreed record
+   fields `schema_version`, `train_seed`, `episode`, `env_seed`, `layout_id`, `test`,
+   `delivered`, `length`, `max_length`, `end_reason`, `misses`, `slips`, `drops`, `wrong`,
+   `ever_closed`, `first_close_step`, `holding_at_end`, `final_claw`, `start_square` and
+   `final_square`, plus `split`, `episode_seed` (uint64), `source`, `noise_rate`,
+   `final_image` (PNG bytes) and `final_state`.
    Evidence: I wrote this file into `meta/` of the scratch dataset and reloaded with
    `LeRobotDataset`. The reload succeeded (10 frames), the file was still on disk, and
    lerobot did not touch it. With pyarrow, a `binary` column holding PNG bytes came back
    byte-identical and decoded to 64 x 64, a `list<float>` column came back as
    `[1.5, 1.5, ...]`, and a uint64 seed above 2**63 kept its value.
 3. **Subsets:** one repository with one folder per subset, using `subfolder=`. `create`
-   and the reader both support it. Do not create one repository per subset.
+   and the reader both support it locally. Do not create one repository per subset. Task 1
+   did not test the Hub, so see the caveat below.
 4. **Dependency:** require `lerobot[dataset]==0.7.1`.
 
 ## Caveats
 
 The file `meta/clawgrab_episodes.parquet` is ours, so a lerobot upgrade cannot change it. Add a reload test that checks it survives `LeRobotDataset` loading.
+
+Task 1 did not test the Hub. The subfolder layout and the file counts above are local
+results and estimates. A fresh private test repo is not allowed without the owner, so the
+first real upload (Task 8) must be followed at once by loading it back from the Hub with
+`LeRobotDataset(repo, subfolder=...)`. That upload must include
+`meta/clawgrab_episodes.parquet`, and the load must confirm the file is present.
