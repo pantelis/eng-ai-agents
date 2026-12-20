@@ -69,7 +69,7 @@ accepted and round trip.
 
 **Extra keys in `meta/episodes`.** The public `save_episode` cannot write them. The metadata
 writer only emits episode_index, tasks, length, chunk and file indices, frame ranges and
-`stats/*`. But the episodes table is a plain parquet file, and when I added `layout_id`,
+`stats/*`. A post-hoc rewrite is possible but rejected (see Decisions). When I added `layout_id`,
 `episode_seed` (uint64, including a value above 2**63) and `split` columns to
 `meta/episodes/chunk-000/file-000.parquet` after `finalize()`, a reload exposed them in
 `meta.episodes` with the values intact.
@@ -90,19 +90,21 @@ limit, even for all subsets (about 130,000 frames).
 
 1. **Images:** keep lerobot's behavior with `use_videos=False`. Frames are PNG bytes inside
    `data/*.parquet`, so no video encoding and no per-frame files. Videos are not needed.
-2. **Episode table:** use `meta/episodes`. After `finalize()`, rewrite
-   `meta/episodes/chunk-*/file-*.parquet` with the custom columns added (`split`, `layout_id`,
-   `episode_seed`, positions, target, template, and the rest). They survive a reload. Do this
-   as a post-processing step keyed on `episode_index`, and verify with a reload. Write the
-   final image and final state as extra columns there too, or fall back to
-   `meta/clawgrab_episodes.parquet` if a column type fails to round trip. Keep `episode_seed`
-   as uint64, which survived.
+2. **Episode table (ruling, supersedes the earlier plan):** do not rewrite `meta/episodes`,
+   because lerobot owns that file and the rewrite is not an API. Put every ClawGrab
+   per-episode field in our own file, `meta/clawgrab_episodes.parquet`, one row per episode
+   keyed by `episode_index`, written after `finalize()`. The fields are `split`, `layout_id`,
+   `episode_seed` (uint64), the reset arguments, `length`, `end_reason`, the counters,
+   `first_close_step`, `source`, `noise_rate`, `final_image` (PNG bytes) and `final_state`.
+   Evidence: I wrote this file into `meta/` of the scratch dataset and reloaded with
+   `LeRobotDataset`. The reload succeeded (10 frames), the file was still on disk, and
+   lerobot did not touch it. With pyarrow, a `binary` column holding PNG bytes came back
+   byte-identical and decoded to 64 x 64, a `list<float>` column came back as
+   `[1.5, 1.5, ...]`, and a uint64 seed above 2**63 kept its value.
 3. **Subsets:** one repository with one folder per subset, using `subfolder=`. `create`
    and the reader both support it. Do not create one repository per subset.
 4. **Dependency:** require `lerobot[dataset]==0.7.1`.
 
 ## Caveats
 
-The post-hoc rewrite of `meta/episodes` is not a lerobot API, so a lerobot upgrade could
-change the layout. Pin the version, and add a reload test. The rewrite must happen once, after
-`finalize()`, because lerobot keeps writing that file while episodes are being saved.
+The file `meta/clawgrab_episodes.parquet` is ours, so a lerobot upgrade cannot change it. Add a reload test that checks it survives `LeRobotDataset` loading.
