@@ -131,8 +131,14 @@ def normalized_score(score: float, start: str) -> float:
         start: "reference_start" or "random_start", the start the score was measured from.
 
     Returns:
-        (score - random) / (expert_bins - random), with both anchors from the same start.
+        (score - random) / (expert_bins - random), with both anchors from the same start. A score
+        below the random policy gives a negative value, and one above the expert gives more than 1.
+
+    Raises:
+        ValueError: when the expert rate equals the random rate, so the scale has no width.
     """
     cell = load_scores()[start]
     low, high = cell["random"]["delivered_rate"], cell["expert_bins"]["delivered_rate"]
+    if high == low:
+        raise ValueError(f"expert and random rates are equal ({high}) for {start}: no scale to normalize by")
     return (score - low) / (high - low)

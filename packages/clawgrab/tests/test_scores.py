@@ -48,7 +48,7 @@ def test_bootstrap_interval_brackets_rate():
 def test_card_has_sections_tags_and_numbers(table):
     """The card holds every datasheet heading, the tags, the license and the scores of the JSON."""
     counts = {"expert": {"episodes": 1400, "frames": 70000}, "expert-all": {"episodes": 2000, "frames": 110000},
-              "noisy-expert": {"episodes": 2000, "frames": 100000}}
+              "noisy-expert": {"episodes": 2000, "frames": 100000, "per_rate": 1000}}
     text = dataset_card(table, counts)
     for h in DATASHEET_HEADINGS:
         assert f"## {h}" in text
@@ -67,3 +67,23 @@ def test_stored_scores_anchor_normalization():
         assert all(data[start][p]["n"] == 500 for p in scores.POLICIES)
         assert scores.normalized_score(data[start]["expert_bins"]["delivered_rate"], start) == pytest.approx(1.0)
         assert scores.normalized_score(data[start]["random"]["delivered_rate"], start) == pytest.approx(0.0)
+
+
+def test_card_renders_counts_from_arguments(table):
+    """Counts that differ from the real run appear in the card, so none is hardcoded."""
+    counts = {"expert": {"episodes": 777, "frames": 31337}, "expert-all": {"episodes": 1234, "frames": 55555},
+              "noisy-expert": {"episodes": 888, "frames": 4242, "per_rate": 444}}
+    text = dataset_card(table, counts)
+    for needle in ("777", "31,337", "1,234 attempts", "55,555", "888", "4,242", "444 episodes"):
+        assert needle in text
+    assert "2,000" not in text and "1,000" not in text
+
+
+def test_normalized_score_below_random_and_degenerate(table, monkeypatch):
+    """A score below random is negative, and equal anchors raise ValueError."""
+    assert scores.normalized_score(0.0, "reference_start") < 0
+    flat = json.loads(scores.SCORES_PATH.read_text())
+    flat["reference_start"]["expert_bins"]["delivered_rate"] = flat["reference_start"]["random"]["delivered_rate"]
+    scores.SCORES_PATH.write_text(json.dumps(flat))
+    with pytest.raises(ValueError):
+        scores.normalized_score(0.5, "reference_start")

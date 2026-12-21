@@ -53,7 +53,8 @@ def dataset_card(scores: dict, counts: dict) -> str:
     Args:
         scores: dict from clawgrab.scores.reference_scores (the contents of reference_scores.json).
         counts: dict of subset name ("expert", "expert-all", "noisy-expert") to a dict with the keys
-            episodes and frames, the counts the recorder reports.
+            episodes and frames, the counts the recorder reports. "expert-all" episodes is the number
+            of attempts of the expert, and "noisy-expert" also needs per_rate, the episodes at each noise rate.
 
     Returns:
         the card as Markdown text, with its YAML front matter.
@@ -90,9 +91,9 @@ There are three subsets, each a LeRobot v3 dataset in its own folder of this rep
 
 | Subset | Episodes | Frames | Content |
 |---|---|---|---|
-| `expert` | {_n(sub["expert"]["episodes"])} | {_n(sub["expert"]["frames"])} | The delivered episodes of 2,000 attempts by the scripted expert. This is the default |
-| `expert-all` | {_n(sub["expert-all"]["episodes"])} | {_n(sub["expert-all"]["frames"])} | The same 2,000 attempts with the failures |
-| `noisy-expert` | {_n(sub["noisy-expert"]["episodes"])} | {_n(sub["noisy-expert"]["frames"])} | 1,000 episodes at each of the per-step noise rates 0.1 and 0.3, where the noise replaces the expert's tokens with random ones |
+| `expert` | {_n(sub["expert"]["episodes"])} | {_n(sub["expert"]["frames"])} | The delivered episodes of {_n(sub["expert-all"]["episodes"])} attempts by the scripted expert. This is the default |
+| `expert-all` | {_n(sub["expert-all"]["episodes"])} | {_n(sub["expert-all"]["frames"])} | The same {_n(sub["expert-all"]["episodes"])} attempts with the failures |
+| `noisy-expert` | {_n(sub["noisy-expert"]["episodes"])} | {_n(sub["noisy-expert"]["frames"])} | {_n(sub["noisy-expert"]["per_rate"])} episodes at each of the per-step noise rates 0.1 and 0.3, where the noise replaces the expert's tokens with random ones |
 
 Each frame holds the camera image before the action ({IMG} x {IMG} pixels, stored as PNG bytes), a 10-number state vector, the instruction as text and as word ids, the action as exact moves and as tokens, the reward, and the flags `terminated` and `truncated`. A move token is one of {N_BINS} bins per axis, and the grip token is 0 for open or 1 for closed.
 
@@ -104,11 +105,11 @@ The evaluation layouts are in `eval/validation.parquet` ({n_val} layouts) and `e
 
 ## Collection process
 
-A scripted expert, a short program that reads the position of the named square from the simulator, acted in the [Newton](https://github.com/newton-physics/newton) physics engine on the CPU. The expert aims a little to the right of the square's center, which imitates imperfect human aim, so some attempts miss or fail. Every random draw of an episode is keyed by the episode seed and the step, so an episode is the same whatever batch it ran in, and recording again gives the same files.
+A scripted expert, a short program that reads the position of the named square from the simulator, acted in the [Newton](https://github.com/newton-physics/newton) physics engine on the CPU. The expert aims a little to the right of the square's center, with a random offset drawn for every aim, so some attempts miss or fail. Every random draw of an episode is keyed by the episode seed and the step, so an episode is the same whatever batch it ran in, and recording again gives the same files.
 
 ## Uses
 
-Train a policy on `expert` or `expert-all` and evaluate it on the test layouts. Use `noisy-expert` to study learning from imperfect demonstrations. The data is not meant for real robots: it comes from one simulated machine with the same lighting and the same claw, and only the squares, the named color and the wording change.
+Train a policy on `expert` or `expert-all` and evaluate it on the test layouts. Use `noisy-expert` to study learning from imperfect demonstrations. The data is not meant for real robots: it comes from one simulated machine drawn as {IMG} x {IMG} pixel images with flat colors, and only the squares, the named color, the wording and (in the random start) the claw start change.
 
 ## Distribution
 
