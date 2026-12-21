@@ -42,6 +42,9 @@ lerobot-eval \
   --policy.path=<checkpoint> --eval.n_episodes=500 --eval.batch_size=10 --seed=0
 ```
 
+Always pass `--seed=0` and an explicit `--eval.batch_size`. lerobot-eval's default seed is
+1000, which is outside both evaluation sets, so every reset would raise.
+
 Read `env.py` before passing `--env.trust_remote_code=true`: lerobot runs it in its own
 process. `env.py` imports the `clawgrab` package (see `requirements.txt`). If the package is
 not installed, a copy of its `clawgrab/` source folder placed next to `env.py` also works.
@@ -78,9 +81,16 @@ with end reason `time_limit`. A square dropped outside the chute does not end th
 
 Every step's info holds `is_success`, `split`, `index` and `layout_id`. The last step adds
 `delivered`, `end_reason`, `length`, `misses`, `slips`, `drops`, `wrong`, `ever_closed`,
-`first_close_step` (-1 if the claw never closed) and `holding_at_end`, all scalars. The
-numeric fields also go into `info["metrics"]`, which lerobot-eval copies into the
-per-episode entries of its `eval_info.json`.
+`first_close_step` (-1 if the claw never closed) and `holding_at_end`, all scalars.
+
+Of all this, lerobot-eval keeps only `is_success` and `info["metrics"]` in the per-episode
+entries of its `eval_info.json`, and it stores the metrics as float32. On the last step the
+metrics are `index`, `length`, `misses`, `slips`, `drops`, `wrong`, `ever_closed`,
+`first_close_step`, `holding_at_end`, `delivered` and `end_reason_code` (0 delivered, 1
+wrong_square, 2 time_limit). The claw and square positions are not among them. To get
+`layout_id`, join (split, `index`) to `eval/<split>.parquet` of the `aegean-ai/clawgrab`
+dataset, which has a `layout_id` column for the reference start and a `layout_id_random`
+column for the random start.
 
 ## Reference scores
 

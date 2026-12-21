@@ -109,21 +109,22 @@ def episode_record(sim, spec, start_square, i=0):
 def metrics(record):
     """The numeric fields of an episode record, as LeRobot's per-step info["metrics"].
 
-    LeRobot keeps the last value of each metric in an episode and writes it to its
-    per-episode output, so the runner can rebuild the record from them.
+    LeRobot keeps the value of each metric at the episode's done step and writes it, as a
+    float32, to its per-episode output. Only is_success and these metrics reach that output.
+    The claw and square positions are not included; layout_id is found by joining
+    (split, index) to eval/<split>.parquet.
 
     Args:
         record: dict from episode_record.
 
     Returns:
-        dict of name to float: delivered, length, end_reason (index into END_REASONS), the
-        COUNTERS, and final_claw_x/z, start_square_x/z, final_square_x/z.
+        dict of name to float: index (record["episode"]), length, the COUNTERS, delivered, and
+        end_reason_code (0 delivered, 1 wrong_square, 2 time_limit, the index into END_REASONS).
     """
-    out = {"delivered": float(record["delivered"]), "length": float(record["length"]),
-           "end_reason": float(END_REASONS.index(record["end_reason"]))}
+    out = {"index": float(record["episode"]), "length": float(record["length"])}
     out.update({name: float(record[name]) for name in COUNTERS})
-    for name in ("final_claw", "start_square", "final_square"):
-        out[f"{name}_x"], out[f"{name}_z"] = (float(v) for v in record[name])
+    out["delivered"] = float(record["delivered"])
+    out["end_reason_code"] = float(END_REASONS.index(record["end_reason"]))
     return out
 
 
@@ -132,7 +133,8 @@ class ClawGrabGym(gym.Env):
 
     reset(seed=k) runs episode k of the split and start given here (by default the test split
     from the reference start). reset(options={"split", "index", "start"}) runs exactly that
-    episode, whatever seed is. reset() with neither runs the next index after the last one.
+    episode, whatever seed is. reset() with neither is allowed only on the train split, where
+    it runs the next index after the last one; on test and validation it raises ValueError.
 
     Args:
         split: split of the episodes that a seed selects, one of clawgrab.seeds.SPLITS.
@@ -208,7 +210,8 @@ class ClawGrabGym(gym.Env):
             (observation, info), info as in _info.
 
         Raises:
-            ValueError: for an index outside the split's evaluation set, or an unknown start.
+            ValueError: for an index outside the split's evaluation set, an unknown start, or
+                a reset without seed or index on the test or validation split.
         """
         super().reset(seed=seed)
         options = options or {}
@@ -219,6 +222,8 @@ class ClawGrabGym(gym.Env):
         elif seed is not None:
             index = int(seed)
         else:
+            if split in SIZES:
+                raise ValueError(f"reset on the {split} split needs a seed or options['index']")
             index = self._index + 1
         if index < 0 or index >= SIZES.get(split, np.inf):
             raise ValueError(f"index {index} is outside the {split} evaluation set of {SIZES[split]} layouts"
@@ -249,8 +254,8 @@ class ClawGrabGym(gym.Env):
             square is delivered. terminated is true on a delivery (named or wrong square),
             truncated at T_MAX without one. info holds is_success (true on the step the named
             square is delivered), split, index and layout_id; on the last step also the scalar
-            FINAL_INFO fields, and info["metrics"], the numeric fields of episode_record as
-            floats, which is the one channel through which LeRobot passes them on.
+            FINAL_INFO fields, and info["metrics"] (see metrics), the one channel through
+            which LeRobot passes them on.
         """
         if self.sim is None:
             raise RuntimeError("reset before step")

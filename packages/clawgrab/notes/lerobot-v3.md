@@ -194,11 +194,15 @@ once delivered). The split and the policy (checkpoint path or Hub id and revisio
 every row or in the run's header.
 
 lerobot-eval's own output gives `seed`, `success` and `sum_reward` per episode, and
-`metrics` with `delivered`, `length`, `end_reason` (index into `END_REASONS`), the counters,
-and `final_claw_x/z`, `start_square_x/z` and `final_square_x/z`. The fields that depend only
-on the layout are rebuilt from the seed: with `--seed=0` the seed is the layout index, so
-`sample_episode(split, index, random_start)` gives `env_seed`, and `layout_id` and `test`
-follow from it. `clawgrab.gym_env.episode_record` is the reference implementation of the row.
+`metrics` with `index`, `length`, `misses`, `slips`, `drops`, `wrong`, `ever_closed`,
+`first_close_step`, `holding_at_end`, `delivered` and `end_reason_code` (0 delivered, 1
+wrong_square, 2 time_limit). lerobot stores the metrics as float32, which is exact for these
+small integers. The claw and square positions (`final_claw`, `start_square`, `final_square`)
+do not reach the output, so a platform row lacks them unless the platform records them some
+other way. `layout_id` comes from joining (split, `index`) to `eval/<split>.parquet`
+(`layout_id` for the reference start, `layout_id_random` for the random start). `env_seed`
+and `test` follow from the same row and the task id. `clawgrab.gym_env.episode_record` is
+the reference implementation of the full row.
 
 Results pair by `layout_id`. Two policies are compared episode by episode on the same
 `layout_id`, and the reference and random starts of one layout share squares, target and
@@ -206,3 +210,8 @@ wording but differ in the start, so their `layout_id`s differ and they pair by
 (`split`, `episode`). A delivered rate is reported per task id with n and a 95% interval, and
 normalized with `reference_scores.json` (0 for the random policy, 1 for the scripted expert
 with bins, same start).
+
+**The `text` column.** The dataset's `text` feature (int64 word ids of the instruction,
+padded to 5) has no counterpart in the env. lerobot-eval passes only the instruction string,
+as `batch["task"]`. A policy trained on `text` must tokenize `batch["task"]` itself, with
+`clawgrab.constants.WORD_ID` and padding to `L_TEXT`.

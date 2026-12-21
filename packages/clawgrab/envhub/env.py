@@ -25,6 +25,7 @@ from clawgrab.gym_env import ACTION_NAMES, STATE_NAMES, ClawGrabGym
 
 SUITE = "clawgrab"
 TASKS = ("reference", "random")
+SPLITS = ("test", "validation")
 
 
 def _factory(split, start):
@@ -64,10 +65,18 @@ def make_env(n_envs=1, use_async_envs=False, split="test", start=None, **kwargs)
     Returns:
         {"clawgrab": {task: vector_env}} with task in TASKS, each an unwrapped
         gym.vector.SyncVectorEnv (or AsyncVectorEnv) of n_envs ClawGrabGym.
+
+    Raises:
+        ValueError: for a split outside SPLITS or a start outside TASKS.
+        TypeError: for an unknown option.
     """
     kwargs.pop("cfg", None)
     if kwargs:
         raise TypeError(f"unknown make_env options {sorted(kwargs)}")
+    if split not in SPLITS:
+        raise ValueError(f"split must be one of {SPLITS}, got {split!r}")
+    if start is not None and start not in TASKS:
+        raise ValueError(f"start must be None or one of {TASKS}, got {start!r}")
     tasks = TASKS if start is None else (start,)
     vector = gym.vector.AsyncVectorEnv if use_async_envs else gym.vector.SyncVectorEnv
     return {SUITE: {task: vector([_factory(split, task)] * n_envs) for task in tasks}}

@@ -5,7 +5,7 @@ import pytest
 from gymnasium.utils.env_checker import check_env
 
 from clawgrab.constants import COLOR_NAMES, IMG, T_MAX, TEMPLATES
-from clawgrab.env import ClawGrab
+from clawgrab.env import END_REASONS, ClawGrab
 from clawgrab.evalsets import eval_set
 from clawgrab.expert import expert_action, from_tokens, to_tokens
 from clawgrab.gym_env import FINAL_INFO, ClawGrabGym, instruction
@@ -47,7 +47,7 @@ def gym_rollout(env, options):
 
 def test_check_env_passes():
     """gymnasium's checker accepts the environment."""
-    env = ClawGrabGym()
+    env = ClawGrabGym(split="train")      # check_env calls reset() without a seed, allowed only on train
     check_env(env, skip_render_check=True)
     env.close()
 
@@ -130,7 +130,7 @@ def test_expert_matches_clawgrab(start):
         for name in ("misses", "slips", "drops"):
             assert last[name] == sim.__dict__[name][i], name
         assert last["first_close_step"] == sim.first_close[i]
-        assert [last["metrics"]["final_claw_x"], last["metrics"]["final_claw_z"]] == [float(v) for v in sim.claw[i]]
+        assert np.array_equal(env.sim.claw[0], sim.claw[i])
         delivered.append(last["delivered"])
     assert any(delivered)
 
@@ -147,7 +147,9 @@ def test_is_success_exactly_on_delivered():
         assert not any(info["is_success"] for info in infos[:-1])
         assert set(last) == {"is_success", "split", "index", "layout_id", "metrics", *FINAL_INFO}
         assert all(np.isscalar(v) for k, v in last.items() if k != "metrics")
-        assert last["metrics"]["delivered"] == float(last["delivered"])
+        assert last["metrics"] == {"index": float(i), "length": float(last["length"]),
+                                   **{k: float(last[k]) for k in FINAL_INFO if k not in ("end_reason", "length")},
+                                   "end_reason_code": float(END_REASONS.index(last["end_reason"]))}
     assert "delivered" in reasons and len(reasons) > 1
 
 
@@ -160,3 +162,14 @@ def test_truncated_at_t_max():
         assert not terminated
         assert truncated == (t == T_MAX - 1)
     assert info["end_reason"] == "time_limit" and not info["is_success"]
+
+
+@pytest.mark.parametrize("split", ["test", "validation"])
+def test_reset_without_seed_raises_on_eval_splits(split):
+    """reset() with neither seed nor index raises on test and validation; train runs the next index."""
+    with pytest.raises(ValueError):
+        ClawGrabGym(split=split).reset()
+    env = ClawGrabGym(split="train")
+    env.reset(seed=4)
+    _, info = env.reset()
+    assert info["index"] == 5

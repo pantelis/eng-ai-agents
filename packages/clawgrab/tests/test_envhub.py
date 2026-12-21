@@ -284,8 +284,14 @@ def test_lerobot_eval_on_local_folder_matches_clawgrab():
     episodes = task["metrics"]["per_episode"]
     assert [ep["seed"] for ep in episodes] == list(range(n))
     assert [ep["success"] for ep in episodes] == list(sim.end_reason == "delivered")
-    assert [ep["metrics"]["length"] for ep in episodes] == [float(t) for t in sim.t]
-    assert [ep["metrics"]["misses"] for ep in episodes] == [float(m) for m in sim.misses]
+    from clawgrab.env import END_REASONS
+
+    expected = [{"index": float(i), "length": float(sim.t[i]), "misses": float(sim.misses[i]),
+                 "slips": float(sim.slips[i]), "drops": float(sim.drops[i]), "wrong": float(sim.wrong[i]),
+                 "ever_closed": float(sim.first_close[i] >= 0), "first_close_step": float(sim.first_close[i]),
+                 "holding_at_end": float(sim.held[i] >= 0), "delivered": float(sim.end_reason[i] == "delivered"),
+                 "end_reason_code": float(END_REASONS.index(sim.end_reason[i]))} for i in range(n)]
+    assert [ep["metrics"] for ep in episodes] == expected
     assert policy.tasks == [instruction(s) for s in specs]
     assert 0 < info["overall"]["n_success"] < n
 
@@ -306,3 +312,10 @@ def test_envhub_reference_scores_agree_with_package():
             for key in ("delivered_rate", "mean_return", "n", "rate_ci95"):
                 assert hub[task]["test"][policy][key] == cell[key], (task, policy, key)
     assert hub["reference"]["test"]["expert_bins"]["delivered_rate"] == 0.704
+
+
+@pytest.mark.parametrize("kwargs", [{"split": "train"}, {"split": "dev"}, {"start": "reference_start"}])
+def test_make_env_rejects_bad_options(kwargs):
+    """make_env raises ValueError for a split or start it does not offer."""
+    with pytest.raises(ValueError):
+        load_env_module().make_env(n_envs=1, **kwargs)
