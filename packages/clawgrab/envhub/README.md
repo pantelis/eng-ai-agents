@@ -1,4 +1,5 @@
 ---
+sdk: static
 tags:
   - lerobot
   - envhub
@@ -46,8 +47,9 @@ Always pass `--seed=0` and an explicit `--eval.batch_size`. lerobot-eval's defau
 1000, which is outside both evaluation sets, so every reset would raise.
 
 Read `env.py` before passing `--env.trust_remote_code=true`: lerobot runs it in its own
-process. `env.py` imports the `clawgrab` package (see `requirements.txt`). If the package is
-not installed, a copy of its `clawgrab/` source folder placed next to `env.py` also works.
+process. `env.py` imports the `clawgrab` package. lerobot does not install it: run
+`pip install -r requirements.txt` first, which installs `clawgrab` from GitHub at the commit
+this release was built from, together with the pinned versions of the packages it needs.
 
 ## Tasks and seeds
 

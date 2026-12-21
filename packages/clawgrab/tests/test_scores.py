@@ -48,7 +48,8 @@ def test_bootstrap_interval_brackets_rate():
 def test_card_has_sections_tags_and_numbers(table):
     """The card holds every datasheet heading, the tags, the license and the scores of the JSON."""
     counts = {"expert": {"episodes": 1400, "frames": 70000}, "expert-all": {"episodes": 2000, "frames": 110000},
-              "noisy-expert": {"episodes": 2000, "frames": 100000, "per_rate": 1000, "rates": [0.02, 0.05]}}
+              "noisy-expert": {"episodes": 2000, "frames": 100000, "per_rate": 1000, "rates": [0.02, 0.05],
+                               "delivered_per_rate": {"0.02": 519, "0.05": 368}}}
     text = dataset_card(table, counts)
     for h in DATASHEET_HEADINGS:
         assert f"## {h}" in text
@@ -72,9 +73,11 @@ def test_stored_scores_anchor_normalization():
 def test_card_renders_counts_from_arguments(table):
     """Counts that differ from the real run appear in the card, so none is hardcoded."""
     counts = {"expert": {"episodes": 777, "frames": 31337}, "expert-all": {"episodes": 1234, "frames": 55555},
-              "noisy-expert": {"episodes": 888, "frames": 4242, "per_rate": 444, "rates": [0.07, 0.15]}}
+              "noisy-expert": {"episodes": 888, "frames": 4242, "per_rate": 444, "rates": [0.07, 0.15],
+                               "delivered_per_rate": {"0.07": 321, "0.15": 123}}}
     text = dataset_card(table, counts)
-    for needle in ("777", "31,337", "1,234 attempts", "55,555", "888", "4,242", "444 episodes", "0.07 and 0.15"):
+    for needle in ("777", "31,337", "1,234 attempts", "55,555", "888", "4,242", "444 episodes", "0.07 and 0.15",
+                   "321 delivered at rate 0.07", "123 at rate 0.15"):
         assert needle in text
     assert "2,000" not in text and "1,000" not in text
     assert "0.1 and" not in text and "0.3," not in text and "rates 0.1" not in text and "0.3, where" not in text

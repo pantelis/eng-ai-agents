@@ -54,14 +54,19 @@ def dataset_card(scores: dict, counts: dict) -> str:
         scores: dict from clawgrab.scores.reference_scores (the contents of reference_scores.json).
         counts: dict of subset name ("expert", "expert-all", "noisy-expert") to a dict with the keys
             episodes and frames, the counts the recorder reports. "expert-all" episodes is the number
-            of attempts of the expert, and "noisy-expert" also needs per_rate, the episodes at each noise rate, and rates, the list of noise rates.
+            of attempts of the expert, and "noisy-expert" also needs per_rate, the episodes at each noise rate,
+            rates, the list of noise rates, and delivered_per_rate, a dict of the rate as text (for example
+            "0.02") to the number of delivered episodes at that rate.
 
     Returns:
         the card as Markdown text, with its YAML front matter.
     """
     tags = "\n".join(f"- {t}" for t in TAGS)
     sub = counts
-    rates = " and ".join(f"{r:g}" for r in sub["noisy-expert"]["rates"])
+    noisy = sub["noisy-expert"]
+    rates = " and ".join(f"{r:g}" for r in noisy["rates"])
+    delivered = ", and ".join(f"{_n(noisy['delivered_per_rate'][str(r)])} at rate {r:g}" for r in noisy["rates"])
+    delivered = delivered.replace(" at rate", " delivered at rate", 1)
     n_val, n_test = SIZES["validation"], SIZES["test"]
     return f"""---
 license: cc-by-4.0
@@ -94,7 +99,7 @@ There are three subsets, each a LeRobot v3 dataset in its own folder of this rep
 |---|---|---|---|
 | `expert` | {_n(sub["expert"]["episodes"])} | {_n(sub["expert"]["frames"])} | The delivered episodes of {_n(sub["expert-all"]["episodes"])} attempts by the scripted expert. This is the default |
 | `expert-all` | {_n(sub["expert-all"]["episodes"])} | {_n(sub["expert-all"]["frames"])} | The same {_n(sub["expert-all"]["episodes"])} attempts with the failures |
-| `noisy-expert` | {_n(sub["noisy-expert"]["episodes"])} | {_n(sub["noisy-expert"]["frames"])} | {_n(sub["noisy-expert"]["per_rate"])} episodes at each of the per-step noise rates {rates}, where the noise replaces the expert's tokens with random ones |
+| `noisy-expert` | {_n(sub["noisy-expert"]["episodes"])} | {_n(sub["noisy-expert"]["frames"])} | {_n(sub["noisy-expert"]["per_rate"])} episodes at each of the per-step noise rates {rates}, where the noise replaces the expert's tokens with random ones. Of these, {delivered} |
 
 Each frame holds the camera image before the action ({IMG} x {IMG} pixels, stored as PNG bytes), a 10-number state vector, the instruction as text and as word ids, the action as exact moves and as tokens, the reward, and the flags `terminated` and `truncated`. A move token is one of {N_BINS} bins per axis, and the grip token is 0 for open or 1 for closed.
 

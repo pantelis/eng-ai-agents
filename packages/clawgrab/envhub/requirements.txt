@@ -1,6 +1,7 @@
-# Packages env.py imports. clawgrab is not on PyPI: install it from the eng-ai-agents
-# repository (packages/clawgrab) or place a copy of src/clawgrab next to env.py.
-clawgrab==6.0.0
+# Packages env.py imports. clawgrab is not on PyPI: it installs from the public eng-ai-agents
+# repository at a fixed commit. scripts/publish_v6.py replaces the commit placeholder with the full
+# commit id when it uploads this folder, so this copy is a template and does not install as is.
+clawgrab @ git+https://github.com/pantelis/eng-ai-agents@CLAWGRAB_COMMIT#subdirectory=packages/clawgrab
 lerobot[dataset]==0.7.1
 gymnasium==1.4.0
 numpy==2.5.4
