@@ -97,3 +97,22 @@ def test_expert_delivery_rate_matches_v5():
     rate = float((env.end_reason == "delivered").mean())
     print(f"v6 expert rate {rate:.3f}, v5 {rate_v5:.3f}")
     assert abs(rate - rate_v5) <= 0.03
+
+
+def test_noisy_episode_rows_depend_only_on_seed_and_step():
+    """noisy_episode gives a row the same result alone as in a batch, and keeps unreplaced rows."""
+    from clawgrab.expert import noise_draws, noisy_episode
+    rng = np.random.default_rng(0)
+    action = rng.uniform(-MAX_STEP, MAX_STEP, (40, 3)).astype(np.float32)
+    seeds = np.arange(40, dtype=np.uint64) * np.uint64(7919) + np.uint64(2**63 + 5)
+    t = rng.integers(0, 60, 40)
+    out = noisy_episode(action, 0.3, seeds, t)
+    hit, _ = noise_draws(0.3, seeds, t)
+    assert 0 < hit.sum() < 40
+    assert np.array_equal(out[~hit], action[~hit])
+    for i in range(40):
+        alone = noisy_episode(action[i:i + 1], 0.3, seeds[i:i + 1], t[i:i + 1])
+        assert np.array_equal(alone[0], out[i])
+    assert np.array_equal(noisy_episode(action, 0.0, seeds, t), action)
+    full = noisy_episode(action, 1.0, seeds, t)
+    assert np.array_equal(full, from_tokens(to_tokens(full)))

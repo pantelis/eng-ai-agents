@@ -116,3 +116,53 @@ def noisy(action, rate, rng):
         z = rng.integers(0, [N_BINS, N_BINS, 2], size=(k, 3))
         out[hit] = from_tokens(z)
     return out
+
+
+def noise_draws(rate, seeds, t):
+    """Per-episode noise draws: which rows are replaced, and the replacement tokens.
+
+    Row i uses its own generator np.random.default_rng([seeds[i], 3, t[i]]). It first draws a
+    uniform u, and the row is replaced when u < rate. It then draws the dx and dz bins from
+    0..N_BINS-1 and the grip from {0, 1}. The tokens are drawn for every row, so a row's result
+    does not depend on the other rows or on rate.
+
+    Args:
+        rate: probability that a row is replaced, 0 to 1.
+        seeds: uint64 array (n,), the episode seed of each row.
+        t: int array (n,), the step counter of each row's episode.
+
+    Returns:
+        hit: bool (n,), True where the row is replaced.
+        tokens: int (n, 3), the replacement tokens (dx bin, dz bin, grip).
+    """
+    n = len(seeds)
+    hit = np.zeros(n, bool)
+    tokens = np.zeros((n, 3), int)
+    for i in range(n):
+        rng = np.random.default_rng([int(seeds[i]), 3, int(t[i])])
+        hit[i] = rng.random() < rate
+        tokens[i] = rng.integers(0, [N_BINS, N_BINS, 2], size=3)
+    return hit, tokens
+
+
+def noisy_episode(action, rate, seeds, t):
+    """Replace whole rows of an action array by random token actions, with per-episode draws.
+
+    Unlike noisy, the draws of row i come only from (seeds[i], t[i]), see noise_draws, so an
+    episode gets the same noise alone as inside a batch.
+
+    Args:
+        action: float array (n, 3), (dx, dz, grip) per row.
+        rate: probability that a row is replaced, 0 to 1.
+        seeds: uint64 array (n,), the episode seed of each row.
+        t: int array (n,), the step counter of each row's episode.
+
+    Returns:
+        a new float32 array (n, 3); replaced rows are from_tokens of the drawn tokens, the
+        other rows are unchanged.
+    """
+    out = np.array(action, dtype=np.float32, copy=True)
+    hit, tokens = noise_draws(rate, seeds, t)
+    if hit.any():
+        out[hit] = from_tokens(tokens[hit])
+    return out
