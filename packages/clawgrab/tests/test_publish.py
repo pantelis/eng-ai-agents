@@ -100,3 +100,140 @@ def test_read_token_parses_env_file(tmp_path):
     env.write_text("OTHER=1\n")
     with pytest.raises(SystemExit):
         pub.read_token(env)
+
+
+def test_envhub_plan_checks_the_template(tmp_path, monkeypatch):
+    """A template without the placeholder raises ValueError instead of publishing an unpinned file."""
+    pub = load_publish()
+    folder = tmp_path / "envhub"
+    folder.mkdir()
+    for name in pub.ENVHUB_FILES:
+        (folder / name).write_text("x")
+    (folder / "requirements.txt").write_text("clawgrab==6.0.0\n")
+    monkeypatch.setattr(pub, "ENVHUB", folder)
+    with pytest.raises(ValueError, match="placeholder"):
+        pub.envhub_plan(COMMIT, tmp_path / "stage")
+
+
+def test_main_dry_run_uploads_nothing(tmp_path, monkeypatch, capsys):
+    """main() with --dry-run lists the files and never calls upload or read_token."""
+    pub = load_publish()
+    out = fake_output(tmp_path)
+    called = []
+    monkeypatch.setattr(pub, "upload", lambda *a, **k: called.append("upload"))
+    monkeypatch.setattr(pub, "read_token", lambda *a, **k: called.append("token"))
+    for argv in (["--target", "dataset", "--src", str(out)], ["--target", "envhub", "--code-commit", COMMIT],
+                 ["--target", "card", "--src", str(out)]):
+        monkeypatch.setattr("sys.argv", ["publish_v6.py", *argv, "--dry-run"])
+        pub.main()
+        assert "dry run: nothing uploaded" in capsys.readouterr().out
+    assert called == []
+
+
+def test_card_plan_is_only_the_readme(tmp_path):
+    """--target card plans README.md alone."""
+    pub = load_publish()
+    plan = pub.card_plan(fake_output(tmp_path), tmp_path / "stage")
+    assert [t for _, t in plan] == ["README.md"]
+
+
+class FakeApi:
+    """A stand-in for HfApi that records calls and holds a set of tags.
+
+    Args:
+        tags: names of the tags the repository already has.
+    """
+
+    def __init__(self, tags):
+        """Keep the tags and an empty call log.
+
+        Args:
+            tags: tag names.
+
+        Returns:
+            None.
+        """
+        self.tags, self.calls = list(tags), []
+
+    def create_repo(self, *a, **k):
+        """Record the call.
+
+        Args:
+            *a: positional arguments.
+            **k: keyword arguments.
+
+        Returns:
+            None.
+        """
+        self.calls.append("create_repo")
+
+    def list_repo_refs(self, *a, **k):
+        """Refs with the current tags.
+
+        Args:
+            *a: positional arguments.
+            **k: keyword arguments.
+
+        Returns:
+            an object with tags, each with name and target_commit.
+        """
+        from types import SimpleNamespace
+        return SimpleNamespace(tags=[SimpleNamespace(name=t, target_commit="tagobj") for t in self.tags])
+
+    def create_commit(self, *a, **k):
+        """Record the call.
+
+        Args:
+            *a: positional arguments.
+            **k: keyword arguments.
+
+        Returns:
+            an object with oid.
+        """
+        from types import SimpleNamespace
+        self.calls.append("create_commit")
+        return SimpleNamespace(oid="newcommit")
+
+    def create_tag(self, *a, tag, **k):
+        """Record the call and add the tag.
+
+        Args:
+            *a: positional arguments.
+            tag: tag name.
+            **k: keyword arguments.
+
+        Returns:
+            None.
+        """
+        self.calls.append("create_tag")
+        self.tags.append(tag)
+
+    def delete_tag(self, *a, tag, **k):
+        """Record the call and drop the tag.
+
+        Args:
+            *a: positional arguments.
+            tag: tag name.
+            **k: keyword arguments.
+
+        Returns:
+            None.
+        """
+        self.calls.append("delete_tag")
+        self.tags.remove(tag)
+
+
+def test_upload_refuses_an_existing_tag(tmp_path, monkeypatch):
+    """upload stops before any commit when v6 exists, and with move_tag it re-points v6."""
+    import huggingface_hub
+
+    pub = load_publish()
+    f = tmp_path / "README.md"
+    f.write_text("x")
+    api = FakeApi(["v6"])
+    monkeypatch.setattr(huggingface_hub, "HfApi", lambda token=None: api)
+    with pytest.raises(SystemExit, match="already has the tag"):
+        pub.upload([(f, "README.md")], "a/b", "dataset", "t", "m")
+    assert "create_commit" not in api.calls
+    assert pub.upload([(f, "README.md")], "a/b", "dataset", "t", "m", move_tag=True)[0] == "newcommit"
+    assert api.calls[-3:] == ["create_commit", "delete_tag", "create_tag"]

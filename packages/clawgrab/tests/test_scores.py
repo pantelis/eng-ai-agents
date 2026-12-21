@@ -94,3 +94,23 @@ def test_normalized_score_below_random_and_degenerate(table, tmp_path, monkeypat
     assert scores.load_scores() == flat
     with pytest.raises(ValueError):
         scores.normalized_score(0.5, "reference_start")
+
+
+def test_card_front_matter_has_configs_and_size(table):
+    """The front matter has size_categories from the frame total and one config per subset and eval."""
+    import yaml
+
+    counts = {"expert": {"episodes": 1442, "frames": 69537}, "expert-all": {"episodes": 2000, "frames": 103017},
+              "noisy-expert": {"episodes": 2000, "frames": 110604, "per_rate": 1000, "rates": [0.02, 0.05],
+                               "delivered_per_rate": {"0.02": 519, "0.05": 368}}}
+    meta = yaml.safe_load(dataset_card(table, counts).split("---")[1])
+    assert meta["size_categories"] == ["100K<n<1M"]
+    configs = {c["config_name"]: c for c in meta["configs"]}
+    assert list(configs) == ["expert", "expert-all", "noisy-expert", "eval"]
+    assert configs["expert"]["default"] is True
+    for sub in ("expert", "expert-all", "noisy-expert"):
+        assert configs[sub]["data_files"] == [{"split": "train", "path": f"{sub}/data/*/*.parquet"}]
+    assert configs["eval"]["data_files"] == [{"split": "validation", "path": "eval/validation.parquet"},
+                                             {"split": "test", "path": "eval/test.parquet"}]
+    small = {k: dict(v, frames=10) for k, v in counts.items()}
+    assert yaml.safe_load(dataset_card(table, small).split("---")[1])["size_categories"] == ["n<1K"]

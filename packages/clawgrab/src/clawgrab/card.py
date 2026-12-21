@@ -24,6 +24,47 @@ def _n(k):
     return f"{int(k):,}"
 
 
+SUBSET_NAMES = ("expert", "expert-all", "noisy-expert")
+SIZE_BOUNDS = ((1_000, "n<1K"), (10_000, "1K<n<10K"), (100_000, "10K<n<100K"), (1_000_000, "100K<n<1M"),
+               (10_000_000, "1M<n<10M"))
+
+
+def size_category(frames):
+    """Hugging Face size category of a dataset with this many rows.
+
+    Args:
+        frames: number of frames (rows) over all subsets.
+
+    Returns:
+        the category text, for example "100K<n<1M".
+    """
+    for bound, name in SIZE_BOUNDS:
+        if frames < bound:
+            return name
+    return "n>10M"
+
+
+def _configs():
+    """YAML lines of the configs block: one config per subset and one for the evaluation layouts.
+
+    Args:
+        None.
+
+    Returns:
+        the block as text. Each subset config reads <subset>/data/*/*.parquet as its train split
+        (the LeRobot v3 layout data/chunk-XXX/file-XXX.parquet), "expert" is the default, and
+        "eval" has the splits validation and test.
+    """
+    lines = ["configs:"]
+    for sub in SUBSET_NAMES:
+        lines += [f"- config_name: {sub}", "  data_files:", "  - split: train", f"    path: {sub}/data/*/*.parquet"]
+        if sub == "expert":
+            lines.append("  default: true")
+    lines += ["- config_name: eval", "  data_files:", "  - split: validation", "    path: eval/validation.parquet",
+              "  - split: test", "    path: eval/test.parquet"]
+    return "\n".join(lines)
+
+
 def _scores_table(scores):
     """Markdown table of the reference scores.
 
@@ -75,8 +116,11 @@ language:
 - en
 task_categories:
 - robotics
+size_categories:
+- {size_category(sum(sub[k]["frames"] for k in SUBSET_NAMES))}
 tags:
 {tags}
+{_configs()}
 ---
 
 # ClawGrab
