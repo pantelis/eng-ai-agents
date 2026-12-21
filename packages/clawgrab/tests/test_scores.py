@@ -58,3 +58,12 @@ def test_card_has_sections_tags_and_numbers(table):
     assert "license: cc-by-4.0" in text and "lerobot-eval" in text and "@misc" in text
     assert "0.700" in text and "1,400" in text
     assert "\u2014" not in text and "\u2013" not in text
+
+
+def test_stored_scores_anchor_normalization():
+    """The committed reference_scores.json has all cells with n = 500 and normalizes the expert to 1."""
+    data = scores.load_scores()
+    for start in scores.STARTS:
+        assert all(data[start][p]["n"] == 500 for p in scores.POLICIES)
+        assert scores.normalized_score(data[start]["expert_bins"]["delivered_rate"], start) == pytest.approx(1.0)
+        assert scores.normalized_score(data[start]["random"]["delivered_rate"], start) == pytest.approx(0.0)
