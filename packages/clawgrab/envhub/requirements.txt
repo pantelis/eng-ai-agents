@@ -1,0 +1,11 @@
+# Packages env.py imports. clawgrab is not on PyPI: install it from the eng-ai-agents
+# repository (packages/clawgrab) or place a copy of src/clawgrab next to env.py.
+clawgrab==6.0.0
+lerobot[dataset]==0.7.1
+gymnasium==1.4.0
+numpy==2.5.4
+torch==2.15.0
+warp-lang==1.19.0
+newton[sim]==1.6.0
+mujoco==3.12.0
+mujoco-warp==3.12.0
