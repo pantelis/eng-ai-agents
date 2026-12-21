@@ -1263,7 +1263,7 @@ notebooks:
   notebook: imitation-learning/distribution-shift/index.ipynb
   code_cells: 9
   environment: torch.dev.gpu
-  description: 'Two reasons why a cloned policy meets states it never saw'
+  description: Covariate shift and DAgger with PicoVLA-D on the ClawGrab task
 - source: aiml-common/lectures/vla/domain-randomization/index.ipynb
   notebook: vla/domain-randomization/index.ipynb
   code_cells: 14
@@ -1271,11 +1271,23 @@ notebooks:
   description: 'Training a policy on randomized environments and testing how well it generalizes'
 - source: aiml-common/lectures/vla/picovla-c/index.ipynb
   notebook: vla/picovla-c/index.ipynb
-  code_cells: 18
+  code_cells: 37
   environment: torch.dev.gpu
   description: 'A flow-matching VLA compared with its discrete sibling'
 - source: aiml-common/lectures/vla/picovla/index.ipynb
   notebook: vla/picovla/index.ipynb
-  code_cells: 20
+  code_cells: 22
   environment: torch.dev.gpu
-  description: 'A small VLA cloned from demonstrations on a claw machine'
+  description: PicoVLA-D cloned on the ClawGrab task, with and without FiLM, and one episode step by step
+- '---'
+- source: aiml-common/lectures/vla/scaling-learning/index.ipynb
+  notebook: vla/scaling-learning/index.ipynb
+  code_cells: 12
+  environment: torch.dev.gpu
+  description: 'What parallel machines, larger batches and more GPUs speed up'
+- '---'
+- source: aiml-common/lectures/vla/statistical-evaluation/index.ipynb
+  notebook: vla/statistical-evaluation/index.ipynb
+  code_cells: 11
+  environment: torch.dev.gpu
+  description: 'How many episodes and runs a claim needs'
