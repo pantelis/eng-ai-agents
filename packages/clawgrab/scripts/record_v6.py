@@ -4,7 +4,7 @@ The dataset goes to $RAYRUN_OUTPUT/clawgrab (or --out), one subfolder per subset
 
 - expert-all: train episodes 0..1999 of the expert, every outcome.
 - expert: the delivered episodes of expert-all, from the same recording pass.
-- noisy-expert: train episodes 2000..2999 at noise rate 0.1 and 3000..3999 at rate 0.3.
+- noisy-expert: train episodes 2000..2999 at noise rate 0.02 and 3000..3999 at rate 0.05.
 
 It also writes eval/validation.parquet (200 layouts) and eval/test.parquet (500 layouts), and
 prints the counts. With --smoke it records 20 episodes per subset instead.
@@ -24,7 +24,7 @@ from clawgrab.evalsets import SIZES, write_eval_set
 from clawgrab.layout import sample_episode
 from clawgrab.record import record_subsets
 
-NOISE = ((2000, 0.1), (3000, 0.3))   # (first train index, rate) of each noisy-expert block
+NOISE = ((2000, 0.02), (3000, 0.05))   # (first train index, rate) of each noisy-expert block
 
 
 def counts(folder):
@@ -91,6 +91,12 @@ def main():
     for sub in ("expert-all", "expert", "noisy-expert"):
         if (repo / sub / "meta" / "clawgrab_episodes.parquet").exists():
             summary[sub] = counts(repo / sub)
+    if "noisy-expert" in summary:
+        rows = pq.read_table(repo / "noisy-expert" / "meta" / "clawgrab_episodes.parquet").to_pylist()
+        summary["noisy-expert"]["rates"] = [rate for _, rate in NOISE]
+        summary["noisy-expert"]["per_rate"] = n_noisy
+        summary["noisy-expert"]["delivered_per_rate"] = {
+            str(rate): sum(r["end_reason"] == "delivered" for r in rows if r["noise_rate"] == rate) for _, rate in NOISE}
     summary["total_seconds"] = time.perf_counter() - t0
     text = json.dumps(summary, indent=2)
     print(text)
