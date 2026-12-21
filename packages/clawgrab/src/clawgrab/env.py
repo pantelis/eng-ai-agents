@@ -213,6 +213,44 @@ class ClawGrab:
         self.flags[j] = f
         return changed
 
+    def _freeze(self, mask):
+        """Save the box poses and velocities of ended episodes before the physics advances.
+
+        The worlds do not touch each other, so putting these values back after the step keeps an
+        ended episode exactly as it was (a square still falling stays where it was) and leaves the
+        other worlds unchanged.
+
+        Args:
+            mask: bool array (n,), the ended episodes.
+
+        Returns:
+            (mask, poses, velocities) with poses float32 (k, 3, 7) and velocities float32 (k, 3, 6)
+            of the k ended episodes, or None when no episode has ended.
+        """
+        if not mask.any():
+            return None
+        q = self._state.body_q.numpy().reshape(self.n, 3, 7)[mask].copy()
+        qd = self._state.body_qd.numpy().reshape(self.n, 3, 6)[mask].copy()
+        return mask.copy(), q, qd
+
+    def _thaw(self, frozen):
+        """Put back the box poses and velocities that _freeze saved.
+
+        Args:
+            frozen: the return value of _freeze.
+
+        Returns:
+            None.
+        """
+        if frozen is None:
+            return
+        mask, q, qd = frozen
+        all_q = self._state.body_q.numpy().reshape(self.n, 3, 7)
+        all_qd = self._state.body_qd.numpy().reshape(self.n, 3, 6)
+        all_q[mask], all_qd[mask] = q, qd
+        self._state.body_q.assign(all_q.reshape(-1, 7))
+        self._state.body_qd.assign(all_qd.reshape(-1, 6))
+
     # -- ClawGrab API -----------------------------------------------------------------------------
     def reset(self, mask=None):
         """Start the episodes selected by mask again from their specs.
@@ -381,7 +419,9 @@ class ClawGrab:
         self._q[h, self.held[h], 3:] = (0.0, 0.0, 0.0, 1.0)
         self._touched[h, self.held[h]] = True
         self._push(changed)
+        frozen = self._freeze(~active)
         self._simulate()
+        self._thaw(frozen)
         self._pull()
         named = delivered & (dropped == self.target) & active
         wrong = delivered & (dropped != self.target) & active

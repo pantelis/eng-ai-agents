@@ -318,3 +318,48 @@ def test_reset_clears_the_expert_aim(masked):
     again = _expert_actions(sim, slots)
     for i in slots:
         assert len(again[i]) == len(fresh[i]) and all(np.array_equal(a, b) for a, b in zip(again[i], fresh[i])), i
+
+
+def hold_then_release(env):
+    """Grab the named square, lift it to 0.75 and hold it there, opening the claw on the last step.
+
+    Args:
+        env: the ClawGrab batch.
+
+    Returns:
+        float array (n, 3) of actions (dx, dz, grip).
+    """
+    a = drive(env, env.target)
+    lifted = (env.held >= 0) & (env.claw[:, 1] >= 0.75)
+    a[lifted] = (0.0, 0.0, 1.0)
+    a[lifted & (env.t == T_MAX - 1), 2] = 0.0
+    return a
+
+
+def test_ended_episode_stays_frozen_while_a_square_falls():
+    """A slot that ends with a released square in the air keeps its state and image on later steps,
+    and a slot restarted beside it steps exactly as the same episode alone."""
+    falls, other = spec((0.3, 0.55, 0.8), target=1, index=0), spec((0.35, 0.6, 0.85), target=2, index=1)
+    env = ClawGrab([falls, other], device=DEVICE)
+    env._draw = staticmethod(forced)
+    restart = 30
+    for t in range(T_MAX):
+        env.step(hold_then_release(env))
+        if t == restart - 1:
+            env.reset(np.array([False, True]))
+    assert env.end_reason[0] == "time_limit" and env.held[0] == -1 and not env.done[1]
+    assert env.state()[0, 7] > 0.3                                   # square 1 (z at index 7) is still high in the air
+    state0, image0 = env.state()[0].copy(), env.observe()[0][0].copy()
+    alone = ClawGrab([other], device=DEVICE)
+    alone._draw = staticmethod(forced)
+    ref = rollout(alone, hold_then_release, steps=T_MAX)
+    # step the batch on: slot 0 must not change, slot 1 must follow the run of its episode alone
+    states, images = [], []
+    for _ in range(T_MAX - restart):
+        env.step(hold_then_release(env))
+        states.append(env.state()[1].copy()); images.append(env.observe()[0][1].copy())
+        assert np.array_equal(env.state()[0], state0)
+        assert np.array_equal(env.observe()[0][0], image0)
+    k = T_MAX - restart
+    assert np.array_equal(np.array(states), ref["state"][restart + 1:restart + 1 + k, 0])
+    assert np.array_equal(np.array(images), ref["images"][restart + 1:restart + 1 + k, 0])
