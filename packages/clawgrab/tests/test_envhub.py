@@ -49,6 +49,22 @@ def test_make_env_start_kwarg():
     assert (env.split, env.start) == ("validation", "random")
 
 
+def test_train_split_resets_without_a_seed():
+    """split="train" is offered, and a vector reset without a seed runs train indices 0, 1, 2 in turn.
+
+    lerobot 0.7.1 rollout sessions reset with seed=None, so they need a split that allows it; test and
+    validation still refuse such a reset.
+    """
+    envs = load_env_module().make_env(n_envs=1, split="train", start="reference")
+    vec = envs["clawgrab"]["reference"]
+    assert vec.get_attr("split") == ("train",)
+    indices = [int(vec.reset()[1]["index"][0]) for _ in range(3)]
+    assert indices == [0, 1, 2]
+    vec.close()
+    with pytest.raises(ValueError):
+        load_env_module().make_env(n_envs=1, split="test")["clawgrab"]["reference"].reset()
+
+
 def test_vector_env_episodes_follow_eval_set():
     """Seeds 0..3 of the vector envs are the first four layouts of the test set, per start."""
     envs = load_env_module().make_env(n_envs=4)
@@ -314,7 +330,7 @@ def test_envhub_reference_scores_agree_with_package():
     assert hub["reference"]["test"]["expert_bins"]["delivered_rate"] == 0.704
 
 
-@pytest.mark.parametrize("kwargs", [{"split": "train"}, {"split": "dev"}, {"start": "reference_start"}])
+@pytest.mark.parametrize("kwargs", [{"split": "dev"}, {"start": "reference_start"}])
 def test_make_env_rejects_bad_options(kwargs):
     """make_env raises ValueError for a split or start it does not offer."""
     with pytest.raises(ValueError):
