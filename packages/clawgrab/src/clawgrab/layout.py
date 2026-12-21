@@ -21,7 +21,8 @@ class EpisodeSpec:
         target: index of the named square, 0..2.
         template: index into TEMPLATES of the sentence form.
         start: claw start position (x, z).
-        random_start: True when start was drawn, False when it is the reference START.
+        random_start: True when start was drawn from the start stream default_rng([seed, 1]),
+            False when it is the reference START. The squares, target and template do not depend on it.
     """
 
     split: str
@@ -37,9 +38,11 @@ class EpisodeSpec:
 def sample_episode(split, index, random_start=False):
     """Draw the spec of an episode from its own generator.
 
-    The generator is np.random.default_rng(seed) with seed = episode_seed(split, index). The draws
-    come in this fixed order: square positions (rejection sampling until every pair is more than
-    0.14 apart, as on the page), the start if random_start, the target, the template.
+    The layout comes from np.random.default_rng(seed) with seed = episode_seed(split, index), in
+    this fixed order: square positions (rejection sampling until every pair is more than 0.14
+    apart, as on the page), the target, the template. A random start comes from its own stream,
+    np.random.default_rng([seed, 1]). So the reference-start and random-start episodes of an
+    index have the same squares, target and template, and differ only in the start.
 
     Args:
         split: split name, one of clawgrab.seeds.SPLITS.
@@ -55,12 +58,12 @@ def sample_episode(split, index, random_start=False):
         x = rng.uniform(0.25, 0.92, 3)
         if np.abs(x[:, None] - x[None] + 2 * np.eye(3)).min() > 0.14:
             break
-    if random_start:
-        start = rng.uniform([0.2, 0.35], [0.95, 0.9])
-    else:
-        start = START
     target = int(rng.integers(3))
     template = int(rng.integers(len(TEMPLATES)))
+    if random_start:
+        start = np.random.default_rng([seed, 1]).uniform([0.2, 0.35], [0.95, 0.9])
+    else:
+        start = START
     return EpisodeSpec(split, int(index), seed, tuple(float(v) for v in x), target, template,
                        tuple(float(v) for v in start), bool(random_start))
 

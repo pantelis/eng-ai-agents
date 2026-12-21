@@ -244,6 +244,15 @@ def test_layout_id_equal_iff_layout_equal():
         assert layout_id(moved) != layout_id(s), change
 
 
+def test_random_start_keeps_the_layout():
+    """The random-start episode of an index has the squares, target and template of the reference one."""
+    for i in range(500):
+        ref, rnd = sample_episode("test", i, False), sample_episode("test", i, True)
+        assert rnd.square_x == ref.square_x and rnd.target == ref.target and rnd.template == ref.template, i
+        assert rnd.start != ref.start and rnd.random_start and not ref.random_start, i
+        assert layout_id(rnd) != layout_id(ref), i
+
+
 def test_layouts_do_not_depend_on_batch_size():
     """The first 10 episodes look the same in batches of 10, 500 and 1000, and match their specs."""
     specs = [sample_episode("test", i) for i in range(1000)]
