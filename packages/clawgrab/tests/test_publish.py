@@ -244,3 +244,13 @@ def test_card_target_needs_a_new_tag(tmp_path, monkeypatch):
         monkeypatch.setattr("sys.argv", ["publish_v6.py", "--target", "card", "--src", str(out), *extra, "--dry-run"])
         with pytest.raises(SystemExit):
             pub.main()
+
+
+def test_envhub_target_takes_a_new_tag(tmp_path, monkeypatch, capsys):
+    """--target envhub --tag v6.1 plans the upload under v6.1; without --tag it stays v6."""
+    pub = load_publish()
+    for extra, tag in ((["--tag", "v6.1"], "v6.1"), ([], "v6")):
+        monkeypatch.setattr("sys.argv", ["publish_v6.py", "--target", "envhub", "--code-commit", COMMIT, *extra, "--dry-run"])
+        pub.main()
+        out = capsys.readouterr().out
+        assert f"space:aegean-ai/clawgrab-env@{tag}  env.py" in out and f"tag {tag}\n" in out

@@ -8,8 +8,9 @@ Two public repositories, each tagged v6:
 - --target card: README.md alone to the dataset's main branch, with a NEW tag (--tag) on that
   commit. A published tag is never moved, so v6 keeps the card it was released with.
 - Space aegean-ai/clawgrab-env: env.py, README.md and reference_scores.json of envhub/, and
-  requirements.txt with clawgrab pinned to a GitHub commit (--code-commit). lerobot 0.7.1
-  downloads an EnvHub hub_path as a Space, so the repository type is "space" (static SDK).
+  requirements.txt with clawgrab pinned to a GitHub commit (--code-commit), under the tag v6 or
+  a new tag given with --tag. lerobot 0.7.1 downloads an EnvHub hub_path as a Space, so the
+  repository type is "space" (static SDK).
 
 The token is the HF_TOKEN environment variable when set, else HF_TOKEN in the eng-ai-agents
 .env file (of the main checkout from a worktree). It is read here and never printed.
@@ -18,7 +19,7 @@ With --dry-run nothing is uploaded: every file and its target repository is list
 Usage:
   uv run python scripts/publish_v6.py --target dataset --src DIR [--dry-run]
   uv run python scripts/publish_v6.py --target card --src DIR --tag NAME [--dry-run]
-  uv run python scripts/publish_v6.py --target envhub --code-commit SHA [--dry-run]
+  uv run python scripts/publish_v6.py --target envhub --code-commit SHA [--tag NAME] [--dry-run]
 """
 
 import argparse
@@ -245,12 +246,13 @@ def main():
     p.add_argument("--target", choices=("dataset", "envhub", "card"), required=True)
     p.add_argument("--src", help="record_v6 output folder (holds clawgrab/), for --target dataset or card")
     p.add_argument("--code-commit", help="full eng-ai-agents commit for requirements.txt, for --target envhub")
-    p.add_argument("--tag", help="new tag for --target card (not v6: a published tag never moves)")
+    p.add_argument("--tag", help="new tag, required for --target card (not v6: a published tag never moves); "
+                   "for --target envhub it replaces the default v6")
     p.add_argument("--dry-run", action="store_true", help="list the files and targets, upload nothing")
     args = p.parse_args()
     if args.target == "card" and (not args.tag or args.tag == TAG):
         raise SystemExit(f"--target card needs --tag with a new tag name, not {TAG}")
-    tag = args.tag if args.target == "card" else TAG
+    tag = args.tag if args.target in ("card", "envhub") and args.tag else TAG
     stage = Path(tempfile.mkdtemp(prefix="clawgrab-publish-"))
     try:
         if args.target in ("dataset", "card"):

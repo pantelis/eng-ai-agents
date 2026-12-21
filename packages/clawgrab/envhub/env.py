@@ -6,8 +6,10 @@ builds the envs itself (LocalVectorEnv, no autoreset). One suite, "clawgrab", ha
 lerobot-eval seeds env i of batch b with seed + b * n_envs + i, and that seed is the episode
 index, so with --seed=0 the episodes run in the order of the published evaluation set.
 
-Options (--env.make_env_kwargs): split ("test" or "validation", default "test") and start
-("reference" or "random"; None keeps both tasks).
+Options (--env.make_env_kwargs): split ("test", "validation" or "train", default "test") and start
+("reference" or "random"; None keeps both tasks). On test and validation every reset needs a seed.
+On train a reset without a seed runs the next index, which is what a lerobot rollout session
+needs, because it resets with seed=None.
 """
 
 import gymnasium as gym
@@ -17,7 +19,7 @@ from clawgrab.gym_env import ACTION_NAMES, STATE_NAMES, ClawGrabGym
 
 SUITE = "clawgrab"
 TASKS = ("reference", "random")
-SPLITS = ("test", "validation")
+SPLITS = ("test", "validation", "train")
 
 
 def _factory(split, start):

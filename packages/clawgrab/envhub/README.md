@@ -11,11 +11,11 @@ task_ids:
 make_env_kwargs:
   split:
     default: test
-    allowed: [test, validation]
+    allowed: [test, validation, train]
   start:
     default: null
     allowed: [null, reference, random]
-seed: "layout index k of the split's published evaluation set; test has 500 layouts (k = 0..499), validation 200 (k = 0..199); any other k raises ValueError"
+seed: "layout index k of the split; test has 500 layouts (k = 0..499) and validation 200 (k = 0..199), and any other k raises ValueError; train takes any k >= 0, and a train reset without a seed runs the next index"
 max_episode_steps: 60
 fps: 10
 control_mode: delta
@@ -63,6 +63,13 @@ layout index within the split. With `--seed=0` the episodes run in the order of 
 evaluation set. A seed outside the set raises `ValueError`. `--eval.n_episodes` should divide
 by `--eval.batch_size`: lerobot runs whole batches and drops the extra episodes, and those
 extra seeds can fall outside the set.
+
+A reset without a seed raises `ValueError` on test and validation, so no evaluation layout runs
+by accident. A lerobot rollout session resets with `seed=None` when it opens and at every
+episode, so open sessions on the train split (`--env.make_env_kwargs='{"split": "train"}'`).
+There, a reset without a seed runs the next train layout, starting at index 0. Train index k
+is the layout that the dataset recorded as train episode k, so a session replays layouts the
+policy may have been trained on. Scores belong to test and validation runs with a seed.
 
 ## Observations, actions and the instruction
 
