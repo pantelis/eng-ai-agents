@@ -217,6 +217,9 @@ class ClawGrab:
     def reset(self, mask=None):
         """Start the episodes selected by mask again from their specs.
 
+        The scripted expert's aim (the attribute aim, made by expert_action) of the restarted
+        slots is cleared, so a restarted episode draws its aims as a fresh one does.
+
         Args:
             mask: bool array (n,), the slots to restart; None restarts all.
 
@@ -246,6 +249,8 @@ class ClawGrab:
         self.terminated[mask] = False
         self.truncated[mask] = False
         self.end_reason[mask] = ""
+        if hasattr(self, "aim"):                 # the scripted expert's aim belongs to one attempt
+            self.aim[mask] = np.nan
         self._push(True)
         self._pull()
 

@@ -272,3 +272,49 @@ def test_layouts_do_not_depend_on_batch_size():
         np.testing.assert_allclose(st10[i, 5::2], 0.0, atol=1e-6)
         np.testing.assert_allclose(st10[i, :2], START)
         np.testing.assert_array_equal(text10[i], TEXT_TABLE[direct.target, direct.template])
+
+
+def _expert_actions(sim, slots):
+    """Run the scripted expert with bins until the given slots have ended, keeping their actions.
+
+    Args:
+        sim: a ClawGrab batch, freshly built or reset.
+        slots: slot indices whose actions are kept.
+
+    Returns:
+        dict of slot to the list of its actions (float32 arrays (3,)), one per step it was running.
+    """
+    from clawgrab.expert import expert_action, from_tokens, to_tokens
+
+    out = {i: [] for i in slots}
+    for _ in range(T_MAX + 1):
+        if sim.done[slots].all():
+            break
+        a = from_tokens(to_tokens(expert_action(sim)))
+        for i in slots:
+            if not sim.done[i]:
+                out[i].append(a[i].copy())
+        sim.step(a)
+    return out
+
+
+@pytest.mark.parametrize("masked", [False, True])
+def test_reset_clears_the_expert_aim(masked):
+    """After reset, the same specs give the expert's actions of a fresh simulator, also when the
+    expert missed and re-aimed in the earlier run or ended with an aim set."""
+    specs = [sample_episode("train", i) for i in range(16)]
+    sim = ClawGrab(specs, device="cpu")
+    fresh = _expert_actions(sim, list(range(16)))
+    stale = np.flatnonzero(~np.isnan(sim.aim))
+    assert sim.misses.max() > 0 and len(stale) > 0          # the case the fix is about
+    slots = list(stale) if masked else list(range(16))
+    if masked:
+        mask = np.zeros(16, bool)
+        mask[slots] = True
+        sim.reset(mask)
+    else:
+        sim.reset()
+    assert np.isnan(sim.aim[slots]).all()
+    again = _expert_actions(sim, slots)
+    for i in slots:
+        assert len(again[i]) == len(fresh[i]) and all(np.array_equal(a, b) for a, b in zip(again[i], fresh[i])), i

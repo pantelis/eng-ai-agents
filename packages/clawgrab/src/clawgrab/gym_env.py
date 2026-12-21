@@ -237,8 +237,6 @@ class ClawGrabGym(gym.Env):
             self.sim.specs[0] = spec
             self.sim.seeds[0] = np.uint64(spec.seed)
             self.sim.reset()
-        if hasattr(self.sim, "aim"):
-            self.sim.aim[:] = np.nan                     # the scripted expert's aim belongs to one episode
         self._start_square = self.sim.goal()[0].copy()
         self.task_description = instruction(spec)
         return self._observe(), self._info()
