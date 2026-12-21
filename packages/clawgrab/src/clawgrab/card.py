@@ -155,7 +155,7 @@ The evaluation layouts are in `eval/validation.parquet` ({n_val} layouts) and `e
 
 ## Collection process
 
-A scripted expert, a short program that reads the position of the named square from the simulator, acted in the [Newton](https://github.com/newton-physics/newton) physics engine on the CPU. The expert aims a little to the right of the square's center, with a random offset drawn for every aim, so some attempts miss or fail. Every random draw of an episode is keyed by the episode seed and the step, so an episode is the same whatever batch it ran in, and recording again gives the same files.
+A scripted expert, a short program that reads the position of the named square from the simulator, acted in the [Newton](https://github.com/newton-physics/newton) physics engine on the CPU. The expert aims a little to the right of the square's center, with a random offset drawn for every aim, so some attempts miss or fail. Every random draw of an episode is keyed by the episode seed and the step, so an episode is the same whatever batch it ran in, and recording again with the same code gives the same data columns (actions, states, end reasons, layout ids).
 
 ## Uses
 

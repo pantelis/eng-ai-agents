@@ -5,22 +5,25 @@ Two public repositories, each tagged v6:
 - dataset aegean-ai/clawgrab: the recorded subsets and evaluation sets of a record_v6 job
   output (--src, the folder that holds clawgrab/ and record_v6_summary.json), with the card as
   README.md.
-- --target card: README.md alone to the dataset, with tag v6 moved to the new commit.
+- --target card: README.md alone to the dataset's main branch, with a NEW tag (--tag) on that
+  commit. A published tag is never moved, so v6 keeps the card it was released with.
 - Space aegean-ai/clawgrab-env: env.py, README.md and reference_scores.json of envhub/, and
   requirements.txt with clawgrab pinned to a GitHub commit (--code-commit). lerobot 0.7.1
   downloads an EnvHub hub_path as a Space, so the repository type is "space" (static SDK).
 
-The token is HF_TOKEN in the eng-ai-agents .env file (of the main checkout from a worktree). It is read here and never printed.
+The token is the HF_TOKEN environment variable when set, else HF_TOKEN in the eng-ai-agents
+.env file (of the main checkout from a worktree). It is read here and never printed.
 With --dry-run nothing is uploaded: every file and its target repository is listed instead.
 
 Usage:
   uv run python scripts/publish_v6.py --target dataset --src DIR [--dry-run]
-  uv run python scripts/publish_v6.py --target card --src DIR [--dry-run]
+  uv run python scripts/publish_v6.py --target card --src DIR --tag NAME [--dry-run]
   uv run python scripts/publish_v6.py --target envhub --code-commit SHA [--dry-run]
 """
 
 import argparse
 import json
+import os
 import re
 import shutil
 import tempfile
@@ -41,18 +44,24 @@ ENVHUB_FILES = ("env.py", "README.md", "reference_scores.json")
 SUBSETS = ("expert", "expert-all", "noisy-expert")
 
 
-def read_token(env_file):
-    """Read HF_TOKEN from a .env file without printing it.
+def read_token(env_file=None):
+    """The Hugging Face token: the HF_TOKEN environment variable when set, else HF_TOKEN in a .env file.
+
+    The token is never printed.
 
     Args:
-        env_file: path of the .env file.
+        env_file: path of the .env file, read only when the environment variable is not set;
+            None looks it up with find_env_file.
 
     Returns:
         the token text.
 
     Raises:
-        SystemExit: when the file has no HF_TOKEN.
+        SystemExit: when neither the environment nor the file has HF_TOKEN.
     """
+    if os.environ.get("HF_TOKEN"):
+        return os.environ["HF_TOKEN"]
+    env_file = find_env_file() if env_file is None else env_file
     for line in Path(env_file).read_text().splitlines():
         m = re.match(r"\s*(?:export\s+)?HF_TOKEN\s*=\s*(.*)$", line)
         if m:
@@ -190,7 +199,7 @@ def commit_on_github(commit):
         return False
 
 
-def upload(plan, repo_id, repo_type, token, message, move_tag=False):
+def upload(plan, repo_id, repo_type, token, message, tag=TAG):
     """Create the public repository, upload the files in one commit and tag it.
 
     Args:
@@ -199,14 +208,14 @@ def upload(plan, repo_id, repo_type, token, message, move_tag=False):
         repo_type: "dataset" or "space".
         token: Hugging Face token.
         message: commit message.
-        move_tag: when True an existing tag is deleted and created again on the new commit
-            (the card-only update); when False an existing tag stops the upload.
+        tag: name of the new tag on the upload commit; an existing tag of that name stops the
+            upload, because a published tag never moves.
 
     Returns:
         (commit id of the upload, id that the tag points at: the annotated tag object).
 
     Raises:
-        SystemExit: when the tag already exists and move_tag is False.
+        SystemExit: when the tag already exists.
     """
     from huggingface_hub import CommitOperationAdd, HfApi
 
@@ -214,16 +223,13 @@ def upload(plan, repo_id, repo_type, token, message, move_tag=False):
     extra = {"space_sdk": "static"} if repo_type == "space" else {}
     api.create_repo(repo_id, repo_type=repo_type, private=False, exist_ok=True, **extra)
     refs = api.list_repo_refs(repo_id, repo_type=repo_type)
-    tagged = any(t.name == TAG for t in refs.tags)
-    if tagged and not move_tag:
-        raise SystemExit(f"{repo_id} already has the tag {TAG}")
+    if any(t.name == tag for t in refs.tags):
+        raise SystemExit(f"{repo_id} already has the tag {tag}")
     ops = [CommitOperationAdd(path_in_repo=target, path_or_fileobj=str(local)) for local, target in plan]
     info = api.create_commit(repo_id, operations=ops, commit_message=message, repo_type=repo_type)
-    if tagged:
-        api.delete_tag(repo_id, tag=TAG, repo_type=repo_type)
-    api.create_tag(repo_id, tag=TAG, revision=info.oid, repo_type=repo_type, tag_message=f"ClawGrab {TAG}")
+    api.create_tag(repo_id, tag=tag, revision=info.oid, repo_type=repo_type, tag_message=f"ClawGrab {tag}")
     refs = api.list_repo_refs(repo_id, repo_type=repo_type)
-    return info.oid, next(t.target_commit for t in refs.tags if t.name == TAG)
+    return info.oid, next(t.target_commit for t in refs.tags if t.name == tag)
 
 
 def main():
@@ -239,8 +245,12 @@ def main():
     p.add_argument("--target", choices=("dataset", "envhub", "card"), required=True)
     p.add_argument("--src", help="record_v6 output folder (holds clawgrab/), for --target dataset or card")
     p.add_argument("--code-commit", help="full eng-ai-agents commit for requirements.txt, for --target envhub")
+    p.add_argument("--tag", help="new tag for --target card (not v6: a published tag never moves)")
     p.add_argument("--dry-run", action="store_true", help="list the files and targets, upload nothing")
     args = p.parse_args()
+    if args.target == "card" and (not args.tag or args.tag == TAG):
+        raise SystemExit(f"--target card needs --tag with a new tag name, not {TAG}")
+    tag = args.tag if args.target == "card" else TAG
     stage = Path(tempfile.mkdtemp(prefix="clawgrab-publish-"))
     try:
         if args.target in ("dataset", "card"):
@@ -252,8 +262,8 @@ def main():
             plan, repo_id, repo_type = envhub_plan(args.code_commit, stage), ENVHUB_REPO, "space"
         total = sum(local.stat().st_size for local, _ in plan)
         for local, target in plan:
-            print(f"{repo_type}:{repo_id}@{TAG}  {target}  <-  {local}  ({local.stat().st_size} bytes)")
-        print(f"{len(plan)} files, {total} bytes, to {repo_type} {repo_id}, tag {TAG}")
+            print(f"{repo_type}:{repo_id}@{tag}  {target}  <-  {local}  ({local.stat().st_size} bytes)")
+        print(f"{len(plan)} files, {total} bytes, to {repo_type} {repo_id}, tag {tag}")
         if args.target == "envhub":
             print("requirements.txt:\n" + dict((t, s) for s, t in plan)["requirements.txt"].read_text())
         if args.dry_run:
@@ -261,10 +271,9 @@ def main():
             return
         if args.target == "envhub" and not commit_on_github(args.code_commit):
             raise SystemExit(f"commit {args.code_commit} is not on github.com/{GITHUB_REPO}: push it first")
-        card = args.target == "card"
-        message = f"ClawGrab {TAG}: update the card" if card else f"ClawGrab {TAG}"
-        oid, tagged = upload(plan, repo_id, repo_type, read_token(find_env_file()), message, move_tag=card)
-        print(f"uploaded commit {oid}; tag {TAG} -> {tagged}")
+        message = f"ClawGrab {tag}: update the card" if args.target == "card" else f"ClawGrab {tag}"
+        oid, tagged = upload(plan, repo_id, repo_type, read_token(), message, tag=tag)
+        print(f"uploaded commit {oid}; tag {tag} -> {tagged}")
     finally:
         shutil.rmtree(stage, ignore_errors=True)
 

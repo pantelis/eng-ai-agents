@@ -10,14 +10,6 @@ Options (--env.make_env_kwargs): split ("test" or "validation", default "test") 
 ("reference" or "random"; None keeps both tasks).
 """
 
-import os
-import sys
-
-try:
-    import clawgrab  # noqa: F401
-except ImportError:                                   # a copy of the package next to this file
-    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-
 import gymnasium as gym
 
 from clawgrab.constants import IMG

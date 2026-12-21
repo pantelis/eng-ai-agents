@@ -114,3 +114,13 @@ def test_card_front_matter_has_configs_and_size(table):
                                              {"split": "test", "path": "eval/test.parquet"}]
     small = {k: dict(v, frames=10) for k, v in counts.items()}
     assert yaml.safe_load(dataset_card(table, small).split("---")[1])["size_categories"] == ["n<1K"]
+
+
+def test_card_states_the_repeatability_claim(table):
+    """The card claims equal data columns on re-recording, not equal files."""
+    counts = {"expert": {"episodes": 1, "frames": 1}, "expert-all": {"episodes": 1, "frames": 1},
+              "noisy-expert": {"episodes": 1, "frames": 1, "per_rate": 1, "rates": [0.02],
+                               "delivered_per_rate": {"0.02": 1}}}
+    text = dataset_card(table, counts)
+    assert "gives the same files" not in text
+    assert "recording again with the same code gives the same data columns" in text

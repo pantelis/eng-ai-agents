@@ -319,3 +319,9 @@ def test_make_env_rejects_bad_options(kwargs):
     """make_env raises ValueError for a split or start it does not offer."""
     with pytest.raises(ValueError):
         load_env_module().make_env(n_envs=1, **kwargs)
+
+
+def test_env_py_has_no_vendoring_fallback():
+    """env.py imports the installed package and does not edit sys.path."""
+    text = (ENVHUB / "env.py").read_text()
+    assert "sys.path" not in text and "copy of the package" not in text

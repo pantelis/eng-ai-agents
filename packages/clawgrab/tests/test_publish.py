@@ -91,15 +91,25 @@ def test_envhub_plan_needs_a_full_commit(tmp_path):
             pub.envhub_plan(bad, tmp_path)
 
 
-def test_read_token_parses_env_file(tmp_path):
-    """read_token finds HF_TOKEN with quotes, export and comments around it."""
+def test_read_token_parses_env_file(tmp_path, monkeypatch):
+    """Without HF_TOKEN set, read_token finds it in the file, with quotes, export and comments around it."""
     pub = load_publish()
+    monkeypatch.delenv("HF_TOKEN", raising=False)
     env = tmp_path / ".env"
     env.write_text("# c\nOTHER=1\nexport HF_TOKEN='hf_secret'\n")
     assert pub.read_token(env) == "hf_secret"
     env.write_text("OTHER=1\n")
     with pytest.raises(SystemExit):
         pub.read_token(env)
+
+
+def test_read_token_prefers_the_environment(tmp_path, monkeypatch, capsys):
+    """HF_TOKEN in the environment wins over the file, and the file need not exist."""
+    pub = load_publish()
+    monkeypatch.setenv("HF_TOKEN", "hf_from_env")
+    assert pub.read_token(tmp_path / "missing.env") == "hf_from_env"
+    out = capsys.readouterr()
+    assert "hf_from_env" not in out.out + out.err
 
 
 def test_envhub_plan_checks_the_template(tmp_path, monkeypatch):
@@ -123,7 +133,7 @@ def test_main_dry_run_uploads_nothing(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(pub, "upload", lambda *a, **k: called.append("upload"))
     monkeypatch.setattr(pub, "read_token", lambda *a, **k: called.append("token"))
     for argv in (["--target", "dataset", "--src", str(out)], ["--target", "envhub", "--code-commit", COMMIT],
-                 ["--target", "card", "--src", str(out)]):
+                 ["--target", "card", "--src", str(out), "--tag", "v6.1"]):
         monkeypatch.setattr("sys.argv", ["publish_v6.py", *argv, "--dry-run"])
         pub.main()
         assert "dry run: nothing uploaded" in capsys.readouterr().out
@@ -208,23 +218,9 @@ class FakeApi:
         self.calls.append("create_tag")
         self.tags.append(tag)
 
-    def delete_tag(self, *a, tag, **k):
-        """Record the call and drop the tag.
-
-        Args:
-            *a: positional arguments.
-            tag: tag name.
-            **k: keyword arguments.
-
-        Returns:
-            None.
-        """
-        self.calls.append("delete_tag")
-        self.tags.remove(tag)
-
 
 def test_upload_refuses_an_existing_tag(tmp_path, monkeypatch):
-    """upload stops before any commit when v6 exists, and with move_tag it re-points v6."""
+    """upload stops before any commit when the tag exists, creates a new tag otherwise, and never deletes one."""
     import huggingface_hub
 
     pub = load_publish()
@@ -235,5 +231,16 @@ def test_upload_refuses_an_existing_tag(tmp_path, monkeypatch):
     with pytest.raises(SystemExit, match="already has the tag"):
         pub.upload([(f, "README.md")], "a/b", "dataset", "t", "m")
     assert "create_commit" not in api.calls
-    assert pub.upload([(f, "README.md")], "a/b", "dataset", "t", "m", move_tag=True)[0] == "newcommit"
-    assert api.calls[-3:] == ["create_commit", "delete_tag", "create_tag"]
+    assert pub.upload([(f, "README.md")], "a/b", "dataset", "t", "m", tag="v6.1")[0] == "newcommit"
+    assert api.calls[-2:] == ["create_commit", "create_tag"] and api.tags == ["v6", "v6.1"]
+    assert "delete_tag" not in api.calls
+
+
+def test_card_target_needs_a_new_tag(tmp_path, monkeypatch):
+    """--target card requires --tag and refuses the tag v6."""
+    pub = load_publish()
+    out = fake_output(tmp_path)
+    for extra in ([], ["--tag", "v6"]):
+        monkeypatch.setattr("sys.argv", ["publish_v6.py", "--target", "card", "--src", str(out), *extra, "--dry-run"])
+        with pytest.raises(SystemExit):
+            pub.main()

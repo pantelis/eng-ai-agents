@@ -52,16 +52,40 @@ def _split_key(split):
     return np.uint64(int.from_bytes(hashlib.sha256(split.encode()).digest()[:8], "big"))
 
 
+def check_index(index):
+    """Check that an episode index is a non-negative integer, or an array of them.
+
+    Args:
+        index: int, numpy integer, or integer array.
+
+    Returns:
+        None.
+
+    Raises:
+        ValueError: for a bool, a float, a string or another non-integer value, or for a
+            negative index.
+    """
+    arr = np.asarray(index)
+    if isinstance(index, (bool, np.bool_)) or arr.dtype.kind not in "iu":
+        raise ValueError(f"episode index must be an integer, got {index!r}")
+    if (arr < 0).any():
+        raise ValueError(f"episode index must be at least 0, got {index!r}")
+
+
 def episode_seed(split, index):
     """Seed of an episode, a function of the split and the index only.
 
     Args:
         split: split name, one of SPLITS.
-        index: episode index within the split, int or integer array.
+        index: episode index within the split, a non-negative int or integer array.
 
     Returns:
         np.uint64 scalar, or a uint64 array shaped like index.
+
+    Raises:
+        ValueError: for an unknown split, or a negative or non-integer index.
     """
+    check_index(index)
     idx = np.asarray(index).astype(np.uint64)
     with np.errstate(over="ignore"):
         out = _splitmix64(_splitmix64(_split_key(split)) ^ idx)

@@ -51,7 +51,12 @@ def sample_episode(split, index, random_start=False):
 
     Returns:
         the EpisodeSpec.
+
+    Raises:
+        ValueError: for an unknown split, or an index that is negative, not an integer, or an array.
     """
+    if np.ndim(index) != 0:
+        raise ValueError(f"sample_episode takes one index, got {index!r}")
     seed = int(episode_seed(split, index))
     rng = np.random.default_rng(seed)
     while True:
