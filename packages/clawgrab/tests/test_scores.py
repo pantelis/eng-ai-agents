@@ -1,0 +1,60 @@
+"""Tests of the reference scores and the card."""
+
+import json
+
+import numpy as np
+import pytest
+
+from clawgrab import scores
+from clawgrab.card import DATASHEET_HEADINGS, TAGS, dataset_card
+
+
+@pytest.fixture
+def table(tmp_path, monkeypatch):
+    """Point the scores module at a small JSON file.
+
+    Args:
+        tmp_path: pytest temporary folder.
+        monkeypatch: pytest monkeypatch fixture.
+
+    Returns:
+        the dict that was written.
+    """
+    cell = lambda rate: {"delivered_rate": rate, "mean_return": rate, "n": 10, "rate_ci95": [rate - 0.1, rate + 0.1]}
+    data = {"n": 10, "split": "test", "reference_start": {"random": cell(0.1), "expert_bins": cell(0.7),
+                                                          "expert_exact": cell(0.8)},
+            "random_start": {"random": cell(0.2), "expert_bins": cell(0.6), "expert_exact": cell(0.7)}}
+    path = tmp_path / "scores.json"
+    path.write_text(json.dumps(data))
+    monkeypatch.setattr(scores, "SCORES_PATH", path)
+    return data
+
+
+def test_normalized_score_endpoints(table):
+    """The random rate maps to 0 and the expert-with-bins rate to 1, per start."""
+    assert scores.normalized_score(0.1, "reference_start") == pytest.approx(0.0)
+    assert scores.normalized_score(0.7, "reference_start") == pytest.approx(1.0)
+    assert scores.normalized_score(0.2, "random_start") == pytest.approx(0.0)
+    assert scores.normalized_score(0.6, "random_start") == pytest.approx(1.0)
+    assert scores.normalized_score(0.4, "reference_start") == pytest.approx(0.5)
+
+
+def test_bootstrap_interval_brackets_rate():
+    """The interval of a rate contains the rate and lies in [0, 1]."""
+    lo, hi = scores.bootstrap_interval(np.array([1] * 30 + [0] * 70))
+    assert 0 <= lo <= 0.3 <= hi <= 1
+
+
+def test_card_has_sections_tags_and_numbers(table):
+    """The card holds every datasheet heading, the tags, the license and the scores of the JSON."""
+    counts = {"expert": {"episodes": 1400, "frames": 70000}, "expert-all": {"episodes": 2000, "frames": 110000},
+              "noisy-expert": {"episodes": 2000, "frames": 100000}}
+    text = dataset_card(table, counts)
+    for h in DATASHEET_HEADINGS:
+        assert f"## {h}" in text
+    for t in TAGS:
+        assert f"- {t}" in text
+    assert "harbor" not in text.lower()
+    assert "license: cc-by-4.0" in text and "lerobot-eval" in text and "@misc" in text
+    assert "0.700" in text and "1,400" in text
+    assert "\u2014" not in text and "\u2013" not in text
