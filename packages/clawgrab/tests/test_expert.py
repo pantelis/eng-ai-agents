@@ -47,6 +47,43 @@ def test_noisy_rate_fraction():
     assert 0.25 < changed < 0.33
 
 
+def run_expert(specs, rng):
+    """Run the binned expert on the CPU until every episode ends or T_MAX.
+
+    Args:
+        specs: list of EpisodeSpec.
+        rng: None for per-episode aim draws, or a np.random.Generator.
+
+    Returns:
+        (end_reason, t) arrays of the batch: why each episode ended and its step count.
+    """
+    env = ClawGrab(specs, device="cpu")
+    for _ in range(T_MAX):
+        if env.done.all():
+            break
+        env.step(from_tokens(to_tokens(expert_action(env, rng))))
+    return env.end_reason.copy(), env.t.copy()
+
+
+def test_expert_is_batch_independent():
+    """Episodes 0..249 alone end as they do inside the 500 batch: reason, length, delivered flag."""
+    specs = eval_set("test", 500)[:500]
+    reason_all, t_all = run_expert(specs, None)
+    reason_half, t_half = run_expert(specs[:250], None)
+    assert np.array_equal(reason_all[:250], reason_half)
+    assert np.array_equal(t_all[:250], t_half)
+    assert np.array_equal(reason_all[:250] == "delivered", reason_half == "delivered")
+
+
+def test_expert_per_episode_rate_matches_v5():
+    """With rng=None the expert on the 500 test layouts delivers within 0.03 of the v5 rate."""
+    rate_v5 = float(np.load(GOLDEN)["v5_expert_rate"])
+    reason, _ = run_expert(eval_set("test", 500)[:500], None)
+    rate = float((reason == "delivered").mean())
+    print(f"v6 expert rate (rng=None) {rate:.3f}, v5 {rate_v5:.3f}")
+    assert abs(rate - rate_v5) <= 0.03
+
+
 def test_expert_delivery_rate_matches_v5():
     """The expert with bins on the 500 test layouts delivers within 0.03 of the v5 rate."""
     rate_v5 = float(np.load(GOLDEN)["v5_expert_rate"])

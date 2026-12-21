@@ -15,6 +15,7 @@ _GOLDEN = 0x9E3779B97F4A7C15
 KIND_CONST = {
     "catch": np.uint64(_GOLDEN ^ 1),
     "slip": np.uint64(_GOLDEN ^ 2),
+    "aim": np.uint64(_GOLDEN ^ 3),
 }
 _C1 = np.uint64(0xBF58476D1CE4E5B9)
 _C2 = np.uint64(0x94D049BB133111EB)
@@ -73,7 +74,7 @@ def uniform(seed, step, kind):
     Args:
         seed: episode seed, uint64 scalar or array (broadcasts with step).
         step: step number within the episode, int scalar or array.
-        kind: "catch" or "slip", which draw this is.
+        kind: "catch", "slip" or "aim", which draw this is.
 
     Returns:
         float64 array in [0, 1), the broadcast shape of seed and step.

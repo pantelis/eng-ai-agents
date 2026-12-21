@@ -3,19 +3,25 @@
 import numpy as np
 
 from clawgrab.constants import CHUTE_X, MAX_STEP, N_BINS, SIDE
+from clawgrab.seeds import uniform
 
 
-def expert_action(env, rng, bias=(0.0, 0.04), tolerance=0.01):
+def expert_action(env, rng=None, bias=(0.0, 0.04), tolerance=0.01):
     """Scripted expert who aligns the claw by eye.
 
     Before each descent the scripted expert picks an aim point to the right of the named square's
     center, off by a random amount in the interval bias, and stops correcting x once above it.
     After a missed catch it opens, rises and aims again. It carries the square at height 0.75 to
-    the chute. The only random draw is the aim error, one per new aim.
+    the chute. The only random draw is the aim error, one per new aim (also after a miss).
+
+    With rng=None (the default) the draw of an episode is u = uniform(seed, t, "aim"), a function
+    of that episode's seed and step counter t only, so an episode behaves the same whatever else
+    is in the batch. With a generator passed, one rng.uniform(*bias, k) call serves the k new aims
+    of the step, as on the page, so outcomes depend on the batch; this keeps the v5 comparison possible.
 
     Args:
         env: the ClawGrab batch.
-        rng: generator of the aiming error.
+        rng: None for per-episode draws keyed by (seed, t), or a np.random.Generator for the page's batch draw.
         bias: interval (low, high) of the aiming error.
         tolerance: the scripted expert starts its descent once it is this close to its aim point.
 
@@ -44,7 +50,11 @@ def expert_action(env, rng, bias=(0.0, 0.04), tolerance=0.01):
     # free and open: pick an aim point, align, descend, close
     ready = free & ~env.closed
     new = ready & np.isnan(env.aim)
-    env.aim[new] = rng.uniform(*bias, new.sum())
+    if rng is None:
+        u = uniform(env.seeds[new], env.t[new], "aim")
+        env.aim[new] = bias[0] + (bias[1] - bias[0]) * u
+    else:
+        env.aim[new] = rng.uniform(*bias, new.sum())
     tx = g[:, 0] + env.aim
     far = ready & (np.abs(tx - x) > tolerance)
     a[far, 0] = np.clip(tx - x, -MAX_STEP, MAX_STEP)[far]
