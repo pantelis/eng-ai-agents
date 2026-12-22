@@ -4,7 +4,8 @@
 # Usage, from the packages/ folder of the repository: core_v6.sh SEED OUT
 # OUT gets one folder per policy with the checkpoint, training.json and the scores eval-reference and
 # eval-random on the 500 test layouts. A finished step is skipped, so a stopped run can continue.
-# ENVHUB is the environment Space. The variables CLONE, PPO, GRPO, EPISODES and BATCH shorten a trial run.
+# ENVHUB is the environment Space. The variables CLONE, PPO, GRPO, CLONE32K, PPO400K, GRPO4,
+# EPISODES and BATCH shorten a trial run.
 set -euo pipefail
 seed=${1:?usage: core_v6.sh SEED OUT} out=${2:?usage: core_v6.sh SEED OUT}
 envhub=${ENVHUB:-aegean-ai/clawgrab-env@e5039c9ca61b95748a6ef9b74ef1b3e150b72413}
@@ -31,9 +32,14 @@ step() {  # step NAME ARGUMENTS...: train into OUT/NAME, unless it is there
   step picovla-c clone --policy picovla_c ${CLONE:-}
   step ppo ppo --start "$out/film" ${PPO:---set max_steps=819200 --set lr=3e-5}
   step grpo grpo --start "$out/film" ${GRPO:---set group=16}
+  # the settings behind the numbers of the PicoVLA-C and GRPO pages: a longer and wider PicoVLA-C, and PPO and
+  # GRPO with the same learning rate and number of simulator steps
+  step picovla-c-32k clone --policy picovla_c ${CLONE32K:---updates 32000 --set d_act=256}
+  step ppo-400k ppo --start "$out/film" ${PPO400K:-}
+  step grpo-g4 grpo --start "$out/film" ${GRPO4:---set group=4}
 }
 
-for name in film nofilm picovla-c ppo grpo; do
+for name in film nofilm picovla-c ppo grpo picovla-c-32k ppo-400k grpo-g4; do
   for start in reference random; do
     scores=$out/$name/eval-$start
     [ -f "$scores/eval_info.json" ] && continue
