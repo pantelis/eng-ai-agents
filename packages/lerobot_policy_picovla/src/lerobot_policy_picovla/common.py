@@ -15,6 +15,7 @@ from lerobot.utils.constants import ACTION, OBS_IMAGE
 
 # the words of the ClawGrab instructions in the order of their ids; id 0 is the padding
 VOCABULARY = ("<pad>", "block", "blue", "get", "grab", "green", "one", "pick", "red", "square", "the", "up")
+IMAGE_SIZE = 64  # pixels; the networks have one position for each of the 64 patches of such an image
 
 
 @dataclass
@@ -38,7 +39,7 @@ class PicoVLAConfig(PreTrainedConfig):
     layers: int = 3
     heads: int = 4
     use_film: bool = True
-    image_size: int = 64
+    image_size: int = IMAGE_SIZE
     text_length: int = 5
     vocabulary: list[str] = field(default_factory=lambda: list(VOCABULARY))
     max_step: float = 0.05
@@ -56,6 +57,10 @@ class PicoVLAConfig(PreTrainedConfig):
 
     def __post_init__(self) -> None:
         super().__post_init__()
+        if self.image_size != IMAGE_SIZE:
+            raise ValueError(
+                f"{self.type} reads images of {IMAGE_SIZE} pixels a side, got image_size={self.image_size}"
+            )
         if not self.input_features:
             shape = (3, self.image_size, self.image_size)
             self.input_features = {OBS_IMAGE: PolicyFeature(FeatureType.VISUAL, shape)}

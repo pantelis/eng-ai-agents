@@ -46,12 +46,16 @@ class PicoVLADPolicy(PicoVLAPolicy):
         """The next action as a chunk of one, (B, 1, 3)."""
         h = self.model.context(*self.inputs(batch))
         z = self.model.act(h, self.config.greedy, self.config.temperature)
-        return torch.cat([self.centers[z[:, :2]], z[:, 2:].float()], 1)[:, None]
+        return self.actions(z)[:, None]
 
     @torch.no_grad()
     def select_action(self, batch: dict[str, Any], **kwargs: Any) -> torch.Tensor:
         """The next action (B, 3): dx, dz and grip."""
         return self.predict_action_chunk(batch, **kwargs)[:, 0]
+
+    def actions(self, z: torch.Tensor) -> torch.Tensor:
+        """Claw actions (B, 3) at the centers of the bins of the tokens z (B, 3)."""
+        return torch.cat([self.centers[z[:, :2]], z[:, 2:].float()], 1)
 
     def to_tokens(self, action: torch.Tensor) -> torch.Tensor:
         """Tokens (B, 3) of claw actions (B, 3)."""
