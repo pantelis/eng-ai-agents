@@ -313,7 +313,8 @@ def grpo(policy: PicoVLADPolicy, settings: GRPOSettings, seed: int) -> list[dict
         img_b, txt_b, z_b, lp_b, episode = (torch.cat([r[k] for r in rows]) for k in range(5))
         a = torch.as_tensor(adv_ep, device=dev, dtype=torch.float32)[episode]
         kls: list[float] = []
-        for _ in range(s.epochs):
+        # without a signal there is no update: AdamW would still move the weights by its momentum and weight decay
+        for _ in range(s.epochs if adv_ep.any() else 0):
             for j in torch.randperm(len(z_b), device=dev).split(s.minibatch):
                 h = policy.model.context(img_b[j].float() / 255, txt_b[j])
                 objective, kl = surrogate(log_prob(policy, h, z_b[j], s.temp), lp_b[j], a[j], s.clip)
@@ -323,7 +324,13 @@ def grpo(policy: PicoVLADPolicy, settings: GRPOSettings, seed: int) -> list[dict
                 break
         it += 1
         if it % s.eval_every == 0 or used >= s.max_steps:
-            row = _row(used, time.time() - start, float(ret.mean()), delivery(policy), float(np.mean(kls)))
+            row = _row(
+                used,
+                time.time() - start,
+                float(ret.mean()),
+                delivery(policy),
+                float(np.mean(kls)) if kls else float("nan"),
+            )
             delivered, failed = np.mean(same, 0)
             history.append({**row, "all_delivered_share": float(delivered), "all_failed_share": float(failed)})
             same = []

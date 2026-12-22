@@ -108,6 +108,25 @@ def test_reinforcement_changes_the_policy(tmp_path, few_layouts, method, setting
     assert method == "grpo" or not torch.equal(old[f"model.{changed}"], new[f"model.{changed}"])
 
 
+def test_grpo_leaves_the_policy_alone_when_every_group_ends_the_same(monkeypatch, few_layouts):
+    """Weight decay and momentum must not move the policy when no episode carries a signal."""
+    policy = PicoVLADPolicy(PicoVLADConfig(d=32, layers=1, device="cpu"))
+    before = {k: v.clone() for k, v in policy.state_dict().items()}
+
+    class Failing(reinforcement.TrainingClaw):
+        """No episode counts as delivered."""
+
+        def step(self, action):
+            result = super().step(action)
+            self.end_reason[:] = ""
+            return result
+
+    monkeypatch.setattr(reinforcement, "TrainingClaw", Failing)
+    history = reinforcement.grpo(policy, reinforcement.GRPOSettings(max_steps=100, n_envs=4, group=2), 0)
+    assert history[-1]["all_failed_share"] == 1 and np.isnan(history[-1]["approx_kl"])
+    assert all(torch.equal(before[k], v) for k, v in policy.state_dict().items())
+
+
 def test_grpo_learns_from_groups_that_end_differently(monkeypatch, few_layouts):
     """With mixed returns the update raises the probability of the actions of the delivered episodes."""
     policy = PicoVLADPolicy(PicoVLADConfig(d=32, layers=1, device="cpu"))

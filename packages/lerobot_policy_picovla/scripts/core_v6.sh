@@ -10,8 +10,9 @@ seed=${1:?usage: core_v6.sh SEED OUT} out=${2:?usage: core_v6.sh SEED OUT}
 envhub=${ENVHUB:-aegean-ai/clawgrab-env@e5039c9ca61b95748a6ef9b74ef1b3e150b72413}
 # clawgrab pins torch 2.15.0, whose CUDA build may need a newer driver than the 580 of gpu-node-1 and
 # gpu-node-2. The check below stops the run instead of training on the CPU. The packages are editable
-# because uv can reuse an older build of a local folder.
-run=(uv run --no-project --python 3.12
+# because uv can reuse an older build of a local folder. --isolated keeps out the packages of the Python
+# environment that a Ray worker has on its PATH.
+run=(uv run --isolated --no-project --python 3.12
      --with-editable ./lerobot_policy_picovla --with-editable ./clawgrab
      --with "lerobot[dataset,evaluation]==0.7.1")
 train=("${run[@]}" python -m lerobot_policy_picovla.train)

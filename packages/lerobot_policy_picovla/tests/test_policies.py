@@ -174,3 +174,9 @@ def test_lerobot_finds_the_plugin_in_a_new_process():
     )
     subprocess.run([sys.executable, "-c", code], check=True)
     register_third_party_plugins()  # a second registration in one process does no harm
+
+
+@pytest.mark.parametrize("config", [PicoVLACConfig, PicoVLADConfig])
+def test_an_image_size_the_network_cannot_read_is_refused(config):
+    with pytest.raises(ValueError, match="image_size=128"):
+        config(image_size=128, device="cpu")
