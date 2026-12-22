@@ -48,6 +48,9 @@ PPO and GRPO practice on layouts of the train split that the demonstrations do n
 training seed has its own. They measure progress on the 200 validation layouts. Keep the 500 test layouts
 for the final evaluation below, and train at least 5 seeds before you compare two policies.
 
+`scripts/core_v6.sh SEED OUT` trains all five policies for one seed and scores each on the test layouts. Run it
+from the `packages/` folder on a machine with one free GPU. It skips the steps that are already done.
+
 ## Evaluate
 
 ```bash
