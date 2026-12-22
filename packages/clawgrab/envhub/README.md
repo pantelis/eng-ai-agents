@@ -15,6 +15,9 @@ make_env_kwargs:
   start:
     default: null
     allowed: [null, reference, random]
+  drawing:
+    default: false
+    allowed: [false, true]
 seed: "layout index k of the split; test has 500 layouts (k = 0..499) and validation 200 (k = 0..199), and any other k raises ValueError; train takes any k >= 0, and a train reset without a seed runs the next index"
 max_episode_steps: 60
 fps: 10
@@ -81,6 +84,22 @@ policy may have been trained on. Scores belong to test and validation runs with 
 
 The instruction reaches the policy as the batch's `task` string. It changes per episode and is
 the same text as the `task` of the `aegean-ai/clawgrab` dataset.
+
+### A drawing for people
+
+The camera image is small, and it is made for the policy. To watch an episode, pass
+`"drawing": true` in `make_env_kwargs`. The environment then returns a second camera,
+`observation.images.drawing`, a sharp (512, 512, 3) uint8 drawing of the same moment. The option is
+off by default, and the physics, the camera image and the scores are the same with and without it.
+
+LeRobot gives the cameras of an environment with several of them longer names, so the camera image
+is then called `observation.images.image`. A policy trained on `observation.image` needs a rename
+map, for example `--rename_map='{"observation.images.image": "observation.image"}'`. Leave the
+option off for evaluations.
+
+In the drawing the cable is always midway between the fingers, and a held square sits in the middle
+of the claw. After an off-center catch the real position differs by up to half a square. The camera
+image and `observation.state` tell you how far off center the catch was.
 
 ## Episode ends and info
 
