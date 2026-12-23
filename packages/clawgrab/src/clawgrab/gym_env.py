@@ -2,8 +2,10 @@
 
 The observation is a dict with "pixels" (IMG x IMG x 3 uint8, height x width x channel) and
 "agent_pos" (the 10 state values). LeRobot maps them to observation.image and
-observation.state, the dataset's names. The instruction is the attribute task_description,
-which LeRobot reads after every reset and step and passes to the policy as the batch's "task".
+observation.state, the dataset's names. With drawing=True, "pixels" is a dict of that image
+("image") and a sharp drawing for a person who watches ("drawing"). The instruction is the
+attribute task_description, which LeRobot reads after every reset and step and passes to the
+policy as the batch's "task".
 The action is (dx, dz, grip), the dataset's "action".
 
 The physics runs on the CPU and is built on the first reset, not in the constructor, so a
@@ -15,6 +17,7 @@ import numpy as np
 from gymnasium import spaces
 
 from clawgrab.constants import COLOR_NAMES, MAX_STEP, IMG, T_MAX, TEMPLATES
+from clawgrab.drawing import SIZE, draw
 from clawgrab.env import END_REASONS, ClawGrab
 from clawgrab.evalsets import SIZES
 from clawgrab.layout import layout_id, sample_episode
@@ -140,25 +143,31 @@ class ClawGrabGym(gym.Env):
         split: split of the episodes that a seed selects, one of clawgrab.seeds.SPLITS.
         start: start rule that a seed selects, "reference" or "random".
         render_mode: None or "rgb_array" (render returns the last camera image).
+        drawing: also return the drawing of clawgrab.drawing, as a second camera. The camera image,
+            the physics and the scores are the same with and without it.
     """
 
     metadata = {"render_modes": ["rgb_array"], "render_fps": 10}
 
-    def __init__(self, split="test", start="reference", render_mode=None):
+    def __init__(self, split="test", start="reference", render_mode=None, drawing=False):
         """Declare the spaces; the simulator is built on the first reset.
 
         Args:
             split: split selected by a seed.
             start: start rule selected by a seed.
             render_mode: None or "rgb_array".
+            drawing: also return the drawing, for a person who watches.
 
         Returns:
             None.
         """
         start_name(start)
         self.split, self.start, self.render_mode = split, start, render_mode
+        self.drawing = drawing
+        image = spaces.Box(0, 255, (IMG, IMG, 3), np.uint8)
         self.observation_space = spaces.Dict({
-            "pixels": spaces.Box(0, 255, (IMG, IMG, 3), np.uint8),
+            "pixels": spaces.Dict({"image": image, "drawing": spaces.Box(0, 255, (SIZE, SIZE, 3), np.uint8)})
+            if drawing else image,
             "agent_pos": spaces.Box(-np.inf, np.inf, (len(STATE_NAMES),), np.float32),
         })
         self.action_space = spaces.Box(np.array([-MAX_STEP, -MAX_STEP, 0.0], np.float32),
@@ -168,7 +177,7 @@ class ClawGrabGym(gym.Env):
         self.spec_ = None
         self.task_description = ""
         self._index = -1
-        self._obs = None
+        self._image = None
         self._start_square = None
 
     def _observe(self):
@@ -178,11 +187,15 @@ class ClawGrabGym(gym.Env):
             None.
 
         Returns:
-            dict with "pixels" uint8 (IMG, IMG, 3) and "agent_pos" float32 (10,).
+            dict with "pixels" uint8 (IMG, IMG, 3), or the dict of both pictures with drawing=True, and
+            "agent_pos" float32 (10,).
         """
         images, _ = self.sim.observe()
-        self._obs = {"pixels": to_pixels(images)[0], "agent_pos": self.sim.state()[0].copy()}
-        return {k: v.copy() for k, v in self._obs.items()}
+        self._image = to_pixels(images)[0]
+        pixels, state = self._image.copy(), self.sim.state()[0].copy()
+        if self.drawing:
+            pixels = {"image": pixels, "drawing": draw(state)}
+        return {"pixels": pixels, "agent_pos": state}
 
     def _info(self):
         """Info fields known from the reset on: the episode's identity. All values are scalars.
@@ -278,7 +291,7 @@ class ClawGrabGym(gym.Env):
         Returns:
             uint8 array (IMG, IMG, 3), or None before the first reset.
         """
-        return None if self._obs is None else self._obs["pixels"].copy()
+        return None if self._image is None else self._image.copy()
 
     def close(self):
         """Drop the simulator.
