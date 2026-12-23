@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
 <title>ClawGrab for LeRobot</title>
-<meta name="description" content="A small simulated claw machine for robot learning, with recorded episodes, scores and one command to evaluate a policy.">
+<meta name="description" content="ClawGrab is a small simulated claw machine for robot learning. It has recorded episodes, scores and one command for evaluating a policy.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
 <link rel="stylesheet" href="style.css">
@@ -15,13 +15,13 @@
 <header class="band hero">
   <div class="text">
     <h1>ClawGrab</h1>
-    <p class="lede">A small simulated claw machine for robot learning. Your policy sees one camera picture and one sentence, and has 60 steps to drop the named square into the chute.</p>
-    <p class="actions"><a class="button" href="#evaluate" target="_self">Score your policy</a> <a class="button quiet" href="#episodes" target="_self">Watch in Rerun</a></p>
-    <p class="note">The machine replays recorded test episodes of PicoVLA-D after GRPO, failures included.</p>
+    <p class="lede">ClawGrab is a small simulated claw machine for robot learning. Your policy gets one camera image and one sentence. It has 60 steps to put the named square in the chute.</p>
+    <p class="actions"><a class="button" href="#evaluate" target="_self">Evaluate your policy</a> <a class="button quiet" href="#episodes" target="_self">View episodes in Rerun</a></p>
+    <p class="note">This replay uses recorded test episodes from PicoVLA-D after GRPO. It shows failures too.</p>
   </div>
   <figure class="cabinet">
     <figcaption id="sentence" class="marquee">grab the red square</figcaption>
-    <canvas id="machine" role="img" aria-label="Replay of a recorded episode: a claw above three colored squares, with a chute at the left"></canvas>
+    <canvas id="machine" role="img" aria-label="Recorded episode with a claw above three colored squares and a chute on the left"></canvas>
     <div class="panel">
       <button id="play" type="button">Pause</button>
       <span id="count">Step 0 of 60</span>
@@ -32,64 +32,64 @@
 
 <main>
 <section class="band" id="episodes">
-  <h2>Step through 36 episodes in Rerun</h2>
-  <p>Three policies play the first six test layouts from both starts. The layouts follow the published order, so none was picked for its result.</p>
+  <h2>Review 36 episodes in Rerun</h2>
+  <p>You can review three policies on the first six test layouts from both starts. The layouts appear in published order. They were not chosen for their results.</p>
   <div class="pickers">
     <fieldset id="policy"><legend>Policy</legend></fieldset>
-    <fieldset id="start"><legend>Claw starts</legend></fieldset>
+    <fieldset id="start"><legend>Starting position</legend></fieldset>
     <fieldset id="layout"><legend>Test layout</legend></fieldset>
   </div>
   <p id="summary" aria-live="polite"></p>
   <div class="viewer" id="viewer">
     <canvas id="poster" aria-hidden="true"></canvas>
-    <button id="open" type="button" class="button">Open this episode in Rerun</button>
+    <button id="open" type="button" class="button">Open the selected episode in Rerun</button>
   </div>
-  <p class="note">The viewer loads from app.rerun.io, about 9 MB the first time. On a phone, <a id="full" href="https://app.rerun.io">open it in its own tab</a>.</p>
+  <p class="note">Rerun loads from app.rerun.io. The first download is about 9 MB. On a phone, <a id="full" href="https://app.rerun.io">open it in its own tab</a>.</p>
 </section>
 
 <section class="band tint" id="scores">
-  <h2>The best policies match the expert, until the claw starts elsewhere</h2>
-  <p>All eight policies trained with the claw above the chute. From there, five of them score at or above the scripted expert. From a random start, none delivers more than one square in five.</p>
-  <div class="legend"><span><i class="ref"></i>Starts above the chute</span><span><i class="ran"></i>Random start</span><span class="how">A dot is one training seed. The bar is the 95% interval of the interquartile mean over five seeds.</span></div>
+  <h2>Starting position changes the score</h2>
+  <p>All eight policies were trained from above the chute. From that start, five score at or above the scripted expert. From a random start, none delivers more than one square in five.</p>
+  <div class="legend"><span><i class="ref"></i>Starts above the chute</span><span><i class="ran"></i>Random start</span><span class="how">Each dot represents one training seed. Each bar shows the 95% interval of the interquartile mean over five seeds.</span></div>
   <div id="chart"></div>
-  <details><summary>Show the scores as a table</summary><div class="scroll"><table id="table"></table></div></details>
+  <details><summary>View the scores in a table</summary><div class="scroll"><table id="table"></table></div></details>
   <div class="columns">
-    <p>Each seed runs the 500 test layouts once per start. A score is the share of episodes that end with the named square in the chute. The scripted expert reads the square's position from the simulator and still misses, because it aims with a random error. Random actions score 0%.</p>
-    <p>GRPO with groups of 4 has the highest mean from the trained start, but its lead over PPO with the same number of steps is not settled: 3.9 points, with a 95% t interval from -1.6 to 9.4.</p>
+    <p>For each seed, the policy runs all 500 test layouts once from each start. The score is the share of episodes that finish with the named square in the chute. The scripted expert reads the square's position from the simulator. It can still miss because it aims with a random error. Random actions score 0%.</p>
+    <p>GRPO with groups of 4 has the highest mean from the trained start. Its lead over PPO with the same number of steps is not settled: 3.9 points, with a 95% t interval from -1.6 to 9.4.</p>
   </div>
 </section>
 
 <section class="band" id="evaluate">
-  <h2>Score your policy</h2>
-  <p>LeRobot 0.7.1 loads this Space as an environment. Install it with the packages that the environment needs. The last package holds the PicoVLA policies, so you can try the commands before your own policy is ready.</p>
+  <h2>Evaluate your policy</h2>
+  <p>LeRobot 0.7.1 loads this Space as an environment. Install LeRobot and the packages required by the environment. The last package contains the PicoVLA policies, which you can use before your own policy is ready.</p>
   <div class="code"><button type="button">Copy</button><pre tabindex="0"><code>REPO=git+https://github.com/pantelis/eng-ai-agents@5c2d64fe09fa50ccaade20d427950fb1d18f7b3d
 pip install "lerobot[evaluation]==0.7.1" \
   "clawgrab @ $REPO#subdirectory=packages/clawgrab" \
   "lerobot_policy_picovla @ $REPO#subdirectory=packages/lerobot_policy_picovla"</code></pre></div>
-  <p>Then run the 500 test layouts. LeRobot executes <a href="https://huggingface.co/spaces/aegean-ai/clawgrab-env/blob/v6.2/env.py">env.py</a> from this Space on your computer, so read it first.</p>
+  <p>Next, run the 500 test layouts. Read <a href="https://huggingface.co/spaces/aegean-ai/clawgrab-env/blob/v6.2/env.py">env.py</a> first because LeRobot executes that file from this Space on your computer.</p>
   <div class="code"><button type="button">Copy</button><pre tabindex="0"><code>lerobot-eval --policy.path=aegean-ai/picovla-d-clawgrab-v6-grpo-g4 \
   --env.type=envhub --env.hub_path=aegean-ai/clawgrab-env@v6.2 \
   --env.task=clawgrab --env.trust_remote_code=true \
   --env.make_env_kwargs='{"split": "test", "start": "reference"}' \
   --eval.n_episodes=500 --eval.batch_size=50 --seed=0</code></pre></div>
-  <p>Change <code>reference</code> to <code>random</code> for the second test. Always pass <code>--seed=0</code>: the seed selects the layout, and LeRobot's default lies outside the test set.</p>
+  <p>For the second test, change <code>reference</code> to <code>random</code>. Always pass <code>--seed=0</code>. The seed selects the layout, and LeRobot's default lies outside the test set.</p>
   <dl>
-    <div><dt>The policy reads</dt><dd>A 64 x 64 camera picture and the sentence. The claw and square positions are also there, as 10 numbers.</dd></div>
-    <div><dt>The policy sends</dt><dd>A move of up to 0.05 along each axis, and grip open or closed, 10 times per simulated second.</dd></div>
-    <div><dt>The episode ends</dt><dd>When any square drops into the chute, or after 60 steps. Only the named square counts.</dd></div>
-    <div><dt>To compare results</dt><dd>Test both starts, train at least five seeds, and use the last checkpoint. Choose settings on the 200 validation layouts.</dd></div>
+    <div><dt>Policy input</dt><dd>The policy receives a 64 x 64 camera image and the sentence. It also receives the claw and square positions as 10 numbers.</dd></div>
+    <div><dt>Policy output</dt><dd>The policy sends a move of up to 0.05 along each axis and sets the grip to open or closed. It does this 10 times per simulated second.</dd></div>
+    <div><dt>Episode end</dt><dd>The episode ends when any square drops into the chute or after 60 steps. Only the named square counts.</dd></div>
+    <div><dt>Comparing results</dt><dd>Test both starts and train at least five seeds. Use the last checkpoint. Choose your settings on the 200 validation layouts.</dd></div>
   </dl>
 </section>
 </main>
 
 <footer class="band">
   <nav aria-label="Resources">
-    <a href="https://huggingface.co/datasets/aegean-ai/clawgrab"><b>Dataset</b>1,442 expert demonstrations in LeRobot format, more with failures and noise, and the test layouts</a>
-    <a href="https://huggingface.co/aegean-ai/picovla-d-clawgrab-v6-grpo-g4"><b>Best mean score</b>PicoVLA-D after GRPO. The chart links all eight policies, each with five seeds</a>
-    <a href="https://huggingface.co/spaces/aegean-ai/clawgrab-env/blob/main/README.md"><b>Reference</b>Every option, observation and episode field of the environment</a>
-    <a href="https://github.com/pantelis/eng-ai-agents/tree/main/packages/clawgrab"><b>Source code</b>The simulator, the scripted expert and the recorder</a>
+    <a href="https://huggingface.co/datasets/aegean-ai/clawgrab"><b>Dataset</b>Get 1,442 expert demonstrations in LeRobot format and the test layouts. The dataset also has demonstrations with failures and noise</a>
+    <a href="https://huggingface.co/aegean-ai/picovla-d-clawgrab-v6-grpo-g4"><b>Policy with the best mean score</b>See PicoVLA-D after GRPO. The chart links to all eight policies, with five seeds for each policy</a>
+    <a href="https://huggingface.co/spaces/aegean-ai/clawgrab-env/blob/main/README.md"><b>Environment reference</b>Read about every environment option, observation and episode field</a>
+    <a href="https://github.com/pantelis/eng-ai-agents/tree/main/packages/clawgrab"><b>Source code</b>Read the simulator code. The scripted expert and recorder are there too</a>
   </nav>
-  <p>Made by Aegean AI for its course book. It is a simulation, and its policies do not work on a real robot. The dataset is licensed CC BY 4.0.</p>
+  <p>Aegean AI made ClawGrab for its course book. This is a simulation. Its policies do not work on a real robot. The dataset uses the CC BY 4.0 license.</p>
 </footer>
 <script src="episodes.js"></script>
 <script src="scores.js"></script>
