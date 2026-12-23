@@ -1,8 +1,8 @@
 {
 const $ = id => document.getElementById(id);
 const LAST_STEP = 60, STEP_MS = 100, HOLD_MS = 1600;
-const NAMES = {"grpo-g4": "PicoVLA-D, GRPO", "bc": "PicoVLA-D, cloned", "expert": "Scripted expert"};
-const STARTS = {"reference": "Above the chute", "random": "At random"};
+const NAMES = {"grpo-g4": "PicoVLA-D after GRPO", "bc": "PicoVLA-D, cloned", "expert": "Scripted expert"};
+const STARTS = {"reference": "Above the chute", "random": "Random start"};
 const SQUARES = [["#d55e00", "#a84a00"], ["#009e73", "#007a59"], ["#0072b2", "#00588a"]];
 const SIDE = 0.08, CHUTE = 0.15, FLOOR = 0.02;
 
@@ -114,7 +114,7 @@ function pick() {
 }
 $("open").addEventListener("click", () => {
   const frame = document.createElement("iframe");
-  frame.title = "Rerun viewer with the chosen episode";
+  frame.title = "Rerun viewer for the selected episode";
   frame.allow = "fullscreen";
   opened = true;
   $("viewer").replaceChildren(frame);
@@ -153,7 +153,7 @@ $("chart").addEventListener("pointermove", ev => {
   if (!plot) return;
   const p = SCORES[plot.dataset.i];
   tip.innerHTML = [["Above the chute", p.reference], ["Random start", p.random]].map(([n, d]) =>
-    `<p><b>${pct(d.mean)}</b> ${n}, ${d.low} to ${d.high}</p>`).join("");
+    `<p>${n}: <b>${pct(d.mean)}</b>, interval ${d.low} to ${d.high}</p>`).join("");
   tip.style.left = Math.min(ev.clientX + 14, innerWidth - tip.offsetWidth - 8) + "px";
   tip.style.top = Math.max(8, ev.clientY - tip.offsetHeight - 14) + "px";
 });
