@@ -1,5 +1,6 @@
 services:
   torch.dev.gpu:
+    image: ${IMAGE_PREFIX:-${COMPOSE_PROJECT_NAME}-}torch.dev.gpu:${IMAGE_TAG:-latest}
     build:
       context: .
       dockerfile: docker/Dockerfile.torch.dev.gpu
@@ -44,6 +45,7 @@ services:
     networks:
       - ai-agents-network
   torch.dev.cpu:
+    image: ${IMAGE_PREFIX:-${COMPOSE_PROJECT_NAME}-}torch.dev.cpu:${IMAGE_TAG:-latest}
     build:
       context: .
       dockerfile: docker/Dockerfile.torch.dev.cpu
@@ -81,6 +83,7 @@ services:
     networks:
       - ai-agents-network
   nerfstudio.dev.gpu:
+    image: ${IMAGE_PREFIX:-${COMPOSE_PROJECT_NAME}-}nerfstudio.dev.gpu:${IMAGE_TAG:-latest}
     build:
       context: .
       dockerfile: docker/Dockerfile.nerfstudio.dev.gpu
@@ -108,6 +111,7 @@ services:
     networks:
       - ai-agents-network
   gsplat.dev.gpu:
+    image: ${IMAGE_PREFIX:-${COMPOSE_PROJECT_NAME}-}gsplat.dev.gpu:${IMAGE_TAG:-latest}
     build:
       context: .
       dockerfile: docker/Dockerfile.gsplat.dev.gpu
@@ -136,6 +140,7 @@ services:
     networks:
       - ai-agents-network
   ros.dev.gpu:
+    image: ${IMAGE_PREFIX:-${COMPOSE_PROJECT_NAME}-}ros.dev.gpu:${IMAGE_TAG:-latest}
     build:
       context: .
       dockerfile: docker/Dockerfile.ros.dev.gpu
