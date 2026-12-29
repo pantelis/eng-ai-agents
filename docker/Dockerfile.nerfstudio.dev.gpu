@@ -1,4 +1,7 @@
-FROM dromni/nerfstudio:1.1.4
+# Empty by default. Set it to the address of a pull-through cache, with a slash at the end, to pull through it.
+ARG REGISTRY_PREFIX=
+
+FROM ${REGISTRY_PREFIX}docker.io/dromni/nerfstudio:1.1.4
 
 # Upgrade nerfstudio to Blackwell-compatible fork (PR #3653)
 # Adds torch-2.8.0+cu128 / sm_120 support for RTX 50XX / Blackwell GPUs
