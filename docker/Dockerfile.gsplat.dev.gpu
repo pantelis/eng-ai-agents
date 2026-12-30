@@ -1,4 +1,7 @@
-FROM pytorch/pytorch:2.7.1-cuda12.8-cudnn9-devel
+# Empty by default. Set it to the address of a pull-through cache, with a slash at the end, to pull through it.
+ARG REGISTRY_PREFIX=
+
+FROM ${REGISTRY_PREFIX}docker.io/pytorch/pytorch:2.7.1-cuda12.8-cudnn9-devel
 
 # gsplat distributes a py3-none-any wheel that JIT-compiles CUDA kernels
 # at first import, so nvcc (from the -devel image) is required.

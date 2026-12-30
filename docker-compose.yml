@@ -1,9 +1,11 @@
 services:
   torch.dev.gpu:
+    image: ${IMAGE_PREFIX:-${COMPOSE_PROJECT_NAME}-}torch.dev.gpu:${IMAGE_TAG:-latest}
     build:
       context: .
       dockerfile: docker/Dockerfile.torch.dev.gpu
       args:
+        REGISTRY_PREFIX: ${REGISTRY_PREFIX:-}
         UV_EXTRA: ${UV_EXTRA:-cpu}
         WORKSPACE_DIR: ${WORKSPACE_DIR:-/workspaces/eng-ai-agents}
         WORKSPACE_USER: ${WORKSPACE_USER:-vscode}
@@ -43,10 +45,12 @@ services:
     networks:
       - ai-agents-network
   torch.dev.cpu:
+    image: ${IMAGE_PREFIX:-${COMPOSE_PROJECT_NAME}-}torch.dev.cpu:${IMAGE_TAG:-latest}
     build:
       context: .
       dockerfile: docker/Dockerfile.torch.dev.cpu
       args:
+        REGISTRY_PREFIX: ${REGISTRY_PREFIX:-}
         UV_EXTRA: cpu
         WORKSPACE_DIR: ${WORKSPACE_DIR:-/workspaces/eng-ai-agents}
         WORKSPACE_USER: ${WORKSPACE_USER:-vscode}
@@ -79,9 +83,12 @@ services:
     networks:
       - ai-agents-network
   nerfstudio.dev.gpu:
+    image: ${IMAGE_PREFIX:-${COMPOSE_PROJECT_NAME}-}nerfstudio.dev.gpu:${IMAGE_TAG:-latest}
     build:
       context: .
       dockerfile: docker/Dockerfile.nerfstudio.dev.gpu
+      args:
+        REGISTRY_PREFIX: ${REGISTRY_PREFIX:-}
     container_name: eng-ai-agents-nerfstudio
     volumes:
       - .:${WORKSPACE_DIR:-/workspaces/eng-ai-agents}
@@ -104,9 +111,12 @@ services:
     networks:
       - ai-agents-network
   gsplat.dev.gpu:
+    image: ${IMAGE_PREFIX:-${COMPOSE_PROJECT_NAME}-}gsplat.dev.gpu:${IMAGE_TAG:-latest}
     build:
       context: .
       dockerfile: docker/Dockerfile.gsplat.dev.gpu
+      args:
+        REGISTRY_PREFIX: ${REGISTRY_PREFIX:-}
     container_name: eng-ai-agents-gsplat
     shm_size: 8g
     volumes:
@@ -130,10 +140,12 @@ services:
     networks:
       - ai-agents-network
   ros.dev.gpu:
+    image: ${IMAGE_PREFIX:-${COMPOSE_PROJECT_NAME}-}ros.dev.gpu:${IMAGE_TAG:-latest}
     build:
       context: .
       dockerfile: docker/Dockerfile.ros.dev.gpu
       args:
+        REGISTRY_PREFIX: ${REGISTRY_PREFIX:-}
         UV_EXTRA: ${UV_EXTRA:-cpu}
         WORKSPACE_DIR: ${WORKSPACE_DIR:-/workspaces/eng-ai-agents}
         WORKSPACE_USER: ${WORKSPACE_USER:-vscode}

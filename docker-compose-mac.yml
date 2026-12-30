@@ -16,6 +16,7 @@ services:
       context: .
       dockerfile: docker/Dockerfile.torch.dev.mac
       args:
+        REGISTRY_PREFIX: ${REGISTRY_PREFIX:-}
         UV_EXTRA: ${UV_EXTRA:-cpu}
         WORKSPACE_DIR: ${WORKSPACE_DIR:-/workspaces/eng-ai-agents}
         WORKSPACE_USER: ${WORKSPACE_USER:-vscode}
@@ -53,6 +54,7 @@ services:
       context: .
       dockerfile: docker/Dockerfile.ros.dev.mac
       args:
+        REGISTRY_PREFIX: ${REGISTRY_PREFIX:-}
         UV_EXTRA: ${UV_EXTRA:-cpu}
         WORKSPACE_DIR: ${WORKSPACE_DIR:-/workspaces/eng-ai-agents}
         WORKSPACE_USER: ${WORKSPACE_USER:-vscode}

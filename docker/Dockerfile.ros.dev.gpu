@@ -1,8 +1,13 @@
 ARG ROS_DISTRO=${ROS_DISTRO:-jazzy}
-ARG FROM_IMAGE=osrf/ros:${ROS_DISTRO}-desktop-full
+# Empty by default. Set it to the address of a pull-through cache, with a slash at the end, to pull through it.
+ARG REGISTRY_PREFIX=
+
+ARG FROM_IMAGE=${REGISTRY_PREFIX}docker.io/osrf/ros:${ROS_DISTRO}-desktop-full
 ARG UV_EXTRA=gpu
 ARG WORKSPACE_DIR=/workspaces/eng-ai-agents
 ARG WORKSPACE_USER=vscode
+
+FROM ${REGISTRY_PREFIX}ghcr.io/astral-sh/uv:0.13.17 AS uv
 
 FROM ${FROM_IMAGE} AS builder
 
@@ -208,7 +213,7 @@ RUN ln -s ~/.Xauthority:ro ~/.Xauthority
 
 # Install uv for modern Python package management (as root)
 USER root
-COPY --from=ghcr.io/astral-sh/uv:0.13.17 --chown=${USERNAME}: /uv /uvx /bin/
+COPY --from=uv --chown=${USERNAME}: /uv /uvx /bin/
 
 # Copy the constraint file - we respect the existing package versions
 RUN mkdir -p /etc/pip
