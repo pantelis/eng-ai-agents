@@ -1,0 +1,29 @@
+[project]
+name = "gsm8k_eval"
+version = "0.1.0"
+description = "Scores a language model on the 1,319 test problems of GSM8K"
+requires-python = ">=3.12"
+# The same versions as the notebooks of this repository (uv.lock at its root)
+dependencies = [
+    "datasets==5.2.0",
+    "huggingface-hub",
+    "peft==0.22.0",
+    "torch==2.14.1",
+    "transformers==5.27.1",
+]
+
+[project.scripts]
+gsm8k-eval = "gsm8k_eval.cli:main"
+
+[dependency-groups]
+dev = ["pytest"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/gsm8k_eval"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
