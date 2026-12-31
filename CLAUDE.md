@@ -83,6 +83,7 @@ Switch services by editing the `"service"` field in `.devcontainer/devcontainer.
 - `docs/` - Quarto documentation (qmd + ipynb)
 - `ros_ws/` - ROS 2 workspace with colcon build system
 - `docker/` - Dockerfile variants (torch/ros, gpu/cpu, dev/prod)
+- `.aeos/` - cards that describe ClawGrab to Aegean AI OS. Nothing here reads them, see `.aeos/README.md`
 
 ### Relationship to the eaia site repo
 
