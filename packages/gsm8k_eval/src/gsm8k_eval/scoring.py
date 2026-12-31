@@ -9,7 +9,9 @@ from decimal import Decimal
 NEXT_QUESTION = ("\nQuestion:", "\n[Question]")
 
 NUMBER = r"-?\$?(?:\d[\d,]*(?:\.\d+)?|\.\d+)"
-AFTER_HASHES = re.compile(rf"####\s*({NUMBER})")
+# The number has to end there: 42/2, 42e3 and 42 + 3 are not the answer 42
+NUMBER_ENDS = r"(?=[%.,;:!?)]*(?:\s|$))(?![ \t]*[-+*/^=\u00d7\u00f7][ \t]*[\d(])"
+AFTER_HASHES = re.compile(rf"####\s*({NUMBER}){NUMBER_ENDS}")
 IN_ANSWER_TAG = re.compile(rf"<answer>\s*({NUMBER})\s*</answer>")
 ANY_NUMBER = re.compile(NUMBER)
 

@@ -28,6 +28,7 @@ def generate(
     batch_size: int,
     max_new_tokens: int,
     stop_at_next_question: bool,
+    add_special_tokens: bool,
     on_batch: Callable[[int], None] = lambda _done: None,
 ) -> list[tuple[str, bool]]:
     """Return for each prompt the new text and whether it ended before the token limit."""
@@ -45,8 +46,9 @@ def generate(
     results: list[tuple[str, bool]] = [("", False)] * len(prompts)
     for start in range(0, len(order), batch_size):
         indices = order[start : start + batch_size]
-        # A chat template already wrote the special tokens, and the plain prompt needs none for Qwen
-        batch = tokenizer([prompts[i] for i in indices], return_tensors="pt", padding=True).to(model.device)
+        batch = tokenizer(
+            [prompts[i] for i in indices], return_tensors="pt", padding=True, add_special_tokens=add_special_tokens
+        ).to(model.device)
         output = model.generate(**batch, max_new_tokens=max_new_tokens, pad_token_id=tokenizer.pad_token_id, **stop)
         new_tokens = output[:, batch["input_ids"].shape[1] :]
         for index, tokens in zip(indices, new_tokens, strict=True):

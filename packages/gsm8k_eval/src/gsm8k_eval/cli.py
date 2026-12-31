@@ -110,6 +110,8 @@ def main(arguments: list[str] | None = None) -> None:
         batch_size=options.batch_size,
         max_new_tokens=max_new_tokens,
         stop_at_next_question=options.prompt_format == PLAIN,
+        # The chat template has already written them
+        add_special_tokens=options.prompt_format == PLAIN,
         on_batch=lambda done: print(
             f"{done} of {len(prompts)} problems, {time.monotonic() - started:.0f} s", flush=True
         ),

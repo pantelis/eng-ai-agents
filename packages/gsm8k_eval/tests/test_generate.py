@@ -18,7 +18,8 @@ class Tokenizer:
     pad_token_id = 0
     padding_side = "right"
 
-    def __call__(self, prompts, **_options):
+    def __call__(self, prompts, *, add_special_tokens, **_options):
+        self.added_special_tokens = add_special_tokens
         width = max(map(len, prompts))
         assert self.padding_side == "left"
         return Batch(input_ids=torch.tensor([[0] * (width - len(p)) + [ord(c) for c in p] for p in prompts]))
@@ -42,10 +43,14 @@ class Model:
 
 
 def test_answers_keep_the_order_of_the_prompts():
-    answers = generate(
-        Model(), Tokenizer(), ["a", "long b", "mid c"], batch_size=2, max_new_tokens=3, stop_at_next_question=False
-    )
-    assert answers == [("aaa", False), ("bb", True), ("ccc", False)]
+    tokenizer = Tokenizer()
+    options = {"batch_size": 2, "max_new_tokens": 3, "stop_at_next_question": False, "add_special_tokens": False}
+    assert generate(Model(), tokenizer, ["a", "long b", "mid c"], **options) == [
+        ("aaa", False),
+        ("bb", True),
+        ("ccc", False),
+    ]
+    assert tokenizer.added_special_tokens is False
 
 
 def test_settings_shipped_with_a_model_are_dropped():
