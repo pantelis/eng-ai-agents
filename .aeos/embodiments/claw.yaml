@@ -1,0 +1,21 @@
+title: Claw
+picture: claw
+exists: [simulated]
+about: The claw of a claw machine. It moves sideways, up and down, and it opens and closes.
+joints:
+  - {title: Sideways, about: Across the machine, low: 0.03, high: 0.97, unit: of the width}
+  - {title: Up and down, about: "Down to the floor, or to the square below it", low: 0.02, high: 0.95, unit: of the width}
+limits:
+  - In one step it moves at most 0.05 of the width of the machine in each direction. A second has 10 steps.
+  - It holds one square at a time. A square that it caught off center slips more easily.
+senses:
+  - {title: Camera, about: "64 × 64 pixels, 10 times a second. It shows the whole machine"}
+  - {title: State, about: "The positions of the claw and the three squares, whether it is closed, and what it holds"}
+actions:
+  - {title: Move, about: "How far to go sideways and up or down, 10 times a second"}
+  - {title: Grip, about: Open or closed}
+calibration_note: A simulated body needs no calibration.
+files:
+  - {title: Description, about: "Its size, speed and grip, in the code of the simulator", place: GitHub, link: https://github.com/pantelis/eng-ai-agents/blob/main/packages/clawgrab/src/clawgrab/constants.py}
+recordings:
+  - {environment: clawgrab, data: Demonstrations}

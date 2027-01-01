@@ -1,0 +1,22 @@
+title: ClawGrab
+kind: simulation
+picture: claw
+task: Grab the colored square that the instruction names and drop it into the chute.
+embodiment: Claw
+simulators: [aegean-ai/clawgrab-env]
+try_it: Start ClawGrab and grab the red square.
+notebook: https://colab.research.google.com/github/pantelis/eng-ai-agents/blob/main/packages/clawgrab/colab/clawgrab_on_colab.ipynb
+tests:
+  - {title: Reference start, settings: {split: test, start: reference}}
+  - {title: Random start, settings: {split: test, start: random}}
+models: ["aegean-ai/picovla-*-clawgrab-*"]
+data:
+  - {title: Simulator, about: The claw machine with its physics, place: Hugging Face, link: https://huggingface.co/spaces/aegean-ai/clawgrab-env}
+  - title: Demonstrations
+    about: 4,000 episodes by the scripted expert, half of them with added noise
+    place: Hugging Face
+    link: https://huggingface.co/datasets/aegean-ai/clawgrab
+  - title: Test layouts
+    about: 500 for the score and 200 for choosing settings
+    place: Hugging Face
+    link: https://huggingface.co/datasets/aegean-ai/clawgrab
